@@ -732,19 +732,27 @@ Public Class CivilEngineeringAssistant
         Dim readable = documents.Where(Function(doc) doc.Chunks.Count > 0).ToList()
         Dim scanned = documents.Where(Function(doc) doc.NeedsOcr).ToList()
         Dim failed = documents.Where(Function(doc) doc.ReadError.Length > 0).ToList()
+        Dim withoutAccents = readable.Where(Function(doc) doc.OcrLanguage.Length > 0 AndAlso Not ScannedPdfReader.Is_Vietnamese(doc.OcrLanguage)).ToList()
         Dim status = readable.Count.ToString() & " tài liệu sẵn sàng"
+        If withoutAccents.Count > 0 Then status &= " · " & withoutAccents.Count.ToString() & " OCR thiếu dấu"
         If scanned.Count > 0 Then status &= " · " & scanned.Count.ToString() & " cần OCR"
         If failed.Count > 0 Then status &= " · " & failed.Count.ToString() & " lỗi đọc"
         libraryStatus.Text = status
-        libraryStatus.Foreground = DirectCast(FindResource(If(scanned.Count + failed.Count > 0, "KCS_WarningDarkColor", "Ui_TextMuted")), Brush)
+        libraryStatus.Foreground = DirectCast(FindResource(If(scanned.Count + failed.Count + withoutAccents.Count > 0, "KCS_WarningDarkColor", "Ui_TextMuted")), Brush)
 
         Dim tip As New System.Text.StringBuilder(library.Folder)
         For Each doc In readable
             tip.AppendLine().Append("✓ ").Append(doc.Title).Append(If(doc.Superseded, " (đã có bản mới hơn)", ""))
+            If doc.OcrLanguage.Length > 0 Then
+                tip.Append(If(ScannedPdfReader.Is_Vietnamese(doc.OcrLanguage), " (đọc bằng OCR)", " (OCR thiếu dấu tiếng Việt)"))
+            End If
         Next
         For Each doc In scanned
-            tip.AppendLine().Append("⚠ ").Append(doc.Title).Append(" — bản scan, cần OCR")
+            tip.AppendLine().Append("⚠ ").Append(doc.Title).Append(" — bản scan, Windows chưa có bộ OCR")
         Next
+        If withoutAccents.Count > 0 Then
+            tip.AppendLine().AppendLine().Append("Cài gói OCR tiếng Việt của Windows rồi bấm ↻ để đọc lại có dấu.")
+        End If
         For Each doc In failed
             tip.AppendLine().Append("✗ ").Append(doc.Title).Append(" — ").Append(doc.ReadError)
         Next

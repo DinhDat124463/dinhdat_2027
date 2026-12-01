@@ -58,7 +58,8 @@ Friend NotInheritable Class DocumentAnalyst
             .Message = EmployeeCatalog.DocumentAnalystName & " đang phân tích nội dung và kiểm tra nguồn trích dẫn."
         }).ConfigureAwait(False)
         Dim excerpts = passages.Select(Function(passage, index) New With {
-            .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .clause = passage.Clause, .text = passage.Text})
+            .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .clause = passage.Clause,
+            .ocr = library.ContainsKey(passage.Document.Id) AndAlso library(passage.Document.Id).OcrLanguage.Length > 0, .text = passage.Text})
         Dim input = JObject.FromObject(New With {
             .stage = "analyze_documents", .task = order.Task, .expectedOutput = order.ExpectedOutput,
             .project = order.ProjectName, .passages = excerpts})

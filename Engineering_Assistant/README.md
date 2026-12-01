@@ -45,7 +45,8 @@ Thư viện là một thư mục chứa tiêu chuẩn (TCVN, QCVN…), mẫu thu
 2. Chờ dòng trạng thái báo **… tài liệu sẵn sàng**. Di chuột lên nút để xem từng tài liệu và tình trạng của nó.
 3. Hỏi trong bất kỳ chat nào, ví dụ "Hệ số độ tin cậy tải trọng gió theo TCVN 2737?". Nhân viên Điều phối giao cho Nhân viên Phân tích hồ sơ tìm trong thư viện; câu trả lời kèm nguồn dạng `TCVN 2737:2023 · Điều 10.1.6 · Trang 28`.
 
-- Đọc PDF có lớp văn bản, TXT và MD. PDF scan được báo **cần OCR** và chưa dùng để trả lời.
+- Đọc PDF có lớp văn bản, TXT và MD. PDF scan (chỉ có ảnh trang, ví dụ TCVN 5574:2018) được đọc bằng **OCR có sẵn trong Windows**; lần đầu mất khoảng 1 phút cho 200 trang, các lần sau dùng lại chỉ mục. Câu trả lời dựa trên bản OCR được ghi rõ để kỹ sư đối chiếu số liệu với bản gốc.
+- OCR tiếng Việt cần gói ngôn ngữ OCR tiếng Việt của Windows. Mở PowerShell bằng quyền Administrator và chạy `Add-WindowsCapability -Online -Name "Language.OCR~~~vi-VN~0.0.1.0"`, hoặc thêm tiếng Việt trong **Settings → Time & language → Language & region**. Khi chưa có gói này, ứng dụng dùng OCR tiếng Anh và báo **OCR thiếu dấu**; sau khi cài, bấm **↻** để đọc lại có dấu.
 - Đặt số hiệu và năm trong tên tệp, ví dụ `TCVN 2737-2023 Tai trong.pdf` hoặc `TCVN 5574_2018.pdf`. Khi có nhiều bản của cùng tiêu chuẩn, bản cũ được đánh dấu **đã có bản mới hơn** và chỉ dùng khi được hỏi đúng bản đó.
 - Chỉ mục lưu ở tệp ẩn `.cea-index.json` trong thư mục thư viện để đồng nghiệp dùng chung không phải đọc lại; nếu thư mục chỉ đọc, chỉ mục được lưu riêng trên máy. Lần mở sau chỉ đọc lại tệp mới hoặc đã sửa. Sau khi thêm tài liệu, bấm nút **↻** cạnh thư viện.
 

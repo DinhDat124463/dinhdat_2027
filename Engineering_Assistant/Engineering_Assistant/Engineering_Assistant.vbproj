@@ -67,6 +67,32 @@
     </Reference>
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <PackageReference Include="System.Memory" Version="4.6.3" />
+    <!-- Windows OCR and PDF rendering (WinRT), taken from the metadata that ships with Windows 10/11. -->
+    <Reference Include="System.Runtime" />
+    <Reference Include="Windows.Foundation">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Foundation.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Data">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Data.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Graphics">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Graphics.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Media">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Media.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Storage">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Storage.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Globalization">
+      <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Globalization.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -109,6 +135,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Compile Include="Knowledge\KnowledgeLibrary.vb" />
+    <Compile Include="Knowledge\ScannedPdfReader.vb" />
     <Compile Include="Storage\ChatHistoryStore.vb" />
     <Compile Include="Storage\ChatAttachmentStore.vb" />
     <Compile Include="Storage\ChatStorageLocation.vb" />

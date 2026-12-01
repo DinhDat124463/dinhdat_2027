@@ -29,6 +29,8 @@ Public NotInheritable Class LibraryDocument
     Public Property PageCount As Integer
     Public Property Chunks As New List(Of LibraryChunk)
     Public Property ReadError As String = String.Empty
+    ''' <summary>OCR language used for a scanned PDF ("vi", "en-US"…); empty when the PDF had a text layer.</summary>
+    Public Property OcrLanguage As String = String.Empty
 
     ''' <summary>Set after loading: a newer edition of the same standard is in the library.</summary>
     <JsonIgnore> Public Property Superseded As Boolean
@@ -75,7 +77,7 @@ End Class
 ''' </summary>
 Public NotInheritable Class KnowledgeLibrary
     Friend Const IndexFileName As String = ".cea-index.json"
-    Private Const FormatVersion As Integer = 2
+    Private Const FormatVersion As Integer = 3
     Private Const ChunkLength As Integer = 1400
     Private Shared ReadOnly SupportedExtensions As String() = {".pdf", ".txt", ".md"}
     Private Shared ReadOnly CodePattern As New Regex(
@@ -152,6 +154,7 @@ Public NotInheritable Class KnowledgeLibrary
         Dim files = Directory.EnumerateFiles(folder, "*.*", SearchOption.AllDirectories).
             Where(Function(file) SupportedExtensions.Contains(Path.GetExtension(file).ToLowerInvariant())).
             OrderBy(Function(file) file, StringComparer.OrdinalIgnoreCase).ToList()
+        Dim ocrLanguage = ScannedPdfReader.Best_Language()
         Dim documents As New List(Of LibraryDocument)
         Dim changed As Boolean = previous.Count <> files.Count
         For index = 0 To files.Count - 1
@@ -159,21 +162,33 @@ Public NotInheritable Class KnowledgeLibrary
             Dim info As New FileInfo(files(index))
             Dim relative = info.FullName.Substring(folder.Length).TrimStart(Path.DirectorySeparatorChar)
             Dim known As LibraryDocument = Nothing
-            If previous.TryGetValue(relative, known) AndAlso known.Length = info.Length AndAlso known.LastWriteUtc = info.LastWriteTimeUtc Then
+            If previous.TryGetValue(relative, known) AndAlso known.Length = info.Length AndAlso known.LastWriteUtc = info.LastWriteTimeUtc AndAlso
+               Not Needs_New_Ocr(known, ocrLanguage) Then
                 known.FullPath = info.FullName
                 documents.Add(known)
                 Continue For
             End If
             changed = True
             progress?.Report("Đang đọc " & (index + 1).ToString() & "/" & files.Count.ToString() & ": " & info.Name)
-            documents.Add(Read_Document(info, relative, token))
+            documents.Add(Read_Document(info, relative, ocrLanguage, progress, token))
         Next
         Mark_Superseded(documents)
         If changed Then Save_Index(documents, indexPath, fallbackPath)
         Return New LibrarySnapshot(folder, documents)
     End Function
 
-    Private Shared Function Read_Document(info As FileInfo, relative As String, token As CancellationToken) As LibraryDocument
+    ''' <summary>
+    ''' A scanned PDF is read again when OCR became possible, or when Vietnamese OCR was installed after
+    ''' it had been read with another language (which loses the diacritics).
+    ''' </summary>
+    Private Shared Function Needs_New_Ocr(known As LibraryDocument, ocrLanguage As String) As Boolean
+        If ocrLanguage Is Nothing OrElse String.Equals(known.OcrLanguage, ocrLanguage, StringComparison.OrdinalIgnoreCase) Then Return False
+        If known.NeedsOcr Then Return True
+        Return known.OcrLanguage.Length > 0 AndAlso ScannedPdfReader.Is_Vietnamese(ocrLanguage)
+    End Function
+
+    Private Shared Function Read_Document(info As FileInfo, relative As String, ocrLanguage As String,
+                                          progress As IProgress(Of String), token As CancellationToken) As LibraryDocument
         Dim document As New LibraryDocument With {
             .Id = Library_Id(relative),
             .RelativePath = relative, .Length = info.Length, .LastWriteUtc = info.LastWriteTimeUtc, .FullPath = info.FullName}
@@ -190,6 +205,17 @@ Public NotInheritable Class KnowledgeLibrary
                         clause = Add_Chunks(document, page.Number, text, clause)
                     Next
                 End Using
+                If document.Chunks.Count = 0 AndAlso document.PageCount > 0 AndAlso ocrLanguage IsNot Nothing Then
+                    ' Scanned standard: no text layer, so recognize the page images with Windows OCR.
+                    document.OcrLanguage = ocrLanguage
+                    clause = String.Empty
+                    ScannedPdfReader.Read_Pages(info.FullName, ocrLanguage,
+                        Sub(page, total, text)
+                            progress?.Report("OCR trang " & page.ToString() & "/" & total.ToString() & ": " & info.Name)
+                            If page <= 2 Then firstPages.AppendLine(text)
+                            clause = Add_Chunks(document, page, text, clause)
+                        End Sub, token)
+                End If
             Else
                 Dim text = File.ReadAllText(info.FullName, Encoding.UTF8)
                 document.PageCount = 1

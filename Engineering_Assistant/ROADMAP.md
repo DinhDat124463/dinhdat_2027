@@ -22,7 +22,8 @@ Mục tiêu: một trợ lý mà **kỹ sư kết cấu dám dùng kết quả �
 - [x] **Lập chỉ mục local**: đọc PDF có lớp văn bản, tách theo trang và điều khoản, lưu chỉ mục cạnh thư viện; chỉ đọc lại tệp đã đổi.
 - [x] **Tìm kiếm**: trả về các đoạn liên quan nhất kèm tài liệu, trang, điều khoản.
 - [x] **Phiên bản**: nhận biết bản sửa đổi mới thay thế bản cũ (theo số hiệu và năm trong tên tệp).
-- [ ] **OCR** cho PDF scan (TCVN 5574:2018, TCVN 10304:2025 hiện chưa có lớp văn bản).
+- [x] **OCR** cho PDF scan bằng Windows OCR (TCVN 5574:2018, TCVN 10304:2025).
+- [ ] Cài gói OCR tiếng Việt trên các máy dùng thư viện để bản OCR có dấu.
 - [ ] Kiểm tra đầu-cuối qua chat với ChatGPT / Claude bằng bộ câu hỏi chấm điểm.
 - Xong khi: hỏi "hệ số độ tin cậy tải trọng gió theo TCVN 2737" nhận được câu trả lời đúng, kèm điều khoản và trang.
 

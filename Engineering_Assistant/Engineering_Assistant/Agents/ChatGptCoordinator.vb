@@ -43,7 +43,7 @@ Friend NotInheritable Class ChatGptCoordinator
                 If Not library.TryGetValue(doc.Id, entry) Then Return JObject.FromObject(New With {.id = doc.Id, .name = doc.Name, .source = "project"})
                 Return JObject.FromObject(New With {
                     .id = doc.Id, .name = doc.Name, .source = "library", .standard = entry.Code, .year = entry.Year,
-                    .superseded = entry.Superseded, .needsOcr = entry.NeedsOcr})
+                    .superseded = entry.Superseded, .needsOcr = entry.NeedsOcr, .ocr = entry.OcrLanguage.Length > 0})
             End Function)
         Dim available = EmployeeCatalog.Employees.Where(Function(employee) employee.Enabled AndAlso employees.ContainsKey(employee.Id))
         Dim catalog = available.Select(Function(employee) New With {
