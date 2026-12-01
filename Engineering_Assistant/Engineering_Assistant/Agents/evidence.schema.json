@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sufficient": { "type": "boolean" },
+    "text": { "type": "string" },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "integer" },
+          "quote": { "type": "string" }
+        },
+        "required": ["source", "quote"]
+      }
+    }
+  },
+  "required": ["sufficient", "text", "citations"]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": { "type": "string", "enum": ["answer", "clarify", "delegate"] },
+    "text": { "type": "string" },
+    "documentIds": { "type": "array", "items": { "type": "string" } },
+    "keywords": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["action", "text", "documentIds", "keywords"]
+}

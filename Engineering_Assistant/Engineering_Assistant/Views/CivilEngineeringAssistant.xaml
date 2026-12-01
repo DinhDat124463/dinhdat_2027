@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Civil Engineering Assistant"
         Width="1120" Height="680" MinWidth="800" MinHeight="480"
-        AllowsTransparency="True" Background="Transparent"
-        ResizeMode="CanResizeWithGrip" WindowStartupLocation="CenterScreen" WindowStyle="None" Closing="Save_Before_Closing"
+        AllowsTransparency="False" Background="{DynamicResource Ui_Surface}"
+        ResizeMode="CanResize" WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow" Closing="Save_Before_Closing"
         Icon="/kcs_common_wpf;component/Assets/Images/Global/favicon.ico"
         FontFamily="Segoe UI" FontSize="14" Language="vi-VN" FocusManager.FocusedElement="{Binding ElementName=requestInput}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
@@ -150,8 +150,23 @@
                     <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                         <Setter Property="Opacity" Value="1" />
                     </DataTrigger>
+                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                        <Setter Property="Opacity" Value="1" />
+                    </DataTrigger>
                     <Trigger Property="IsKeyboardFocused" Value="True">
                         <Setter Property="Opacity" Value="1" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Ui_ChipButton" TargetType="Button" BasedOn="{StaticResource Ui_OutlineButton}">
+                <Setter Property="Padding" Value="12,7" />
+                <Setter Property="Margin" Value="4" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{StaticResource Ui_TextColor}" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource Ui_AccentSoft}" />
+                        <Setter Property="BorderBrush" Value="#A5D6A7" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
@@ -342,6 +357,142 @@
                 </Setter>
             </Style>
 
+            <Style x:Key="Ui_ComboItem" TargetType="ComboBoxItem">
+                <Setter Property="Padding" Value="10,7" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Foreground" Value="{StaticResource Ui_TextColor}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="bd" CornerRadius="6" Padding="{TemplateBinding Padding}" Background="Transparent">
+                                <DockPanel>
+                                    <TextBlock x:Name="check" DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="11"
+                                               Margin="12,0,0,0" Foreground="{StaticResource Ui_Accent}" Visibility="Hidden" />
+                                    <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </DockPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource Ui_Hover}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="check" Property="Visibility" Value="Visible" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Ui_ComboBox" TargetType="ComboBox">
+                <Setter Property="Foreground" Value="{StaticResource Ui_TextColor}" />
+                <Setter Property="Background" Value="{StaticResource Ui_Surface}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Ui_Border}" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="10,0,30,0" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource Ui_ComboItem}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <ToggleButton Focusable="False" ClickMode="Press"
+                                              Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="bd" CornerRadius="8" BorderThickness="1"
+                                                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+                                                <TextBlock Text="&#xE70D;" Style="{StaticResource Icon}" FontSize="10" HorizontalAlignment="Right"
+                                                           Margin="0,0,11,0" Foreground="{StaticResource Ui_TextMuted}" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource Ui_Hover}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter Margin="{TemplateBinding Padding}" IsHitTestVisible="False"
+                                                  HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}" />
+                                <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade"
+                                       IsOpen="{TemplateBinding IsDropDownOpen}">
+                                    <Border Margin="0,4,10,12" Padding="4" CornerRadius="10" MaxHeight="320"
+                                            MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                            Background="{StaticResource Ui_Surface}" BorderBrush="{StaticResource Ui_Border}" BorderThickness="1"
+                                            Effect="{StaticResource Ui_SoftShadow}">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Project row: chevron + header, chats indented below when expanded. -->
+            <Style x:Key="Ui_ProjectExpander" TargetType="Expander">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Expander">
+                            <DockPanel>
+                                <ToggleButton DockPanel.Dock="Top" Cursor="Hand"
+                                              Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                              IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="hd" CornerRadius="8" Padding="0,1,2,1" Background="Transparent">
+                                                <DockPanel>
+                                                    <TextBlock x:Name="chevron" DockPanel.Dock="Left" Text="&#xE76C;" Style="{StaticResource Icon}"
+                                                               FontSize="9" Width="18" Margin="2,0,0,0" Foreground="{StaticResource Ui_TextMuted}"
+                                                               RenderTransformOrigin="0.5,0.5">
+                                                        <TextBlock.RenderTransform>
+                                                            <RotateTransform Angle="0" />
+                                                        </TextBlock.RenderTransform>
+                                                    </TextBlock>
+                                                    <ContentPresenter VerticalAlignment="Center" />
+                                                </DockPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="hd" Property="Background" Value="{StaticResource Ui_Hover}" />
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="chevron" Property="RenderTransform">
+                                                        <Setter.Value>
+                                                            <RotateTransform Angle="90" />
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter x:Name="body" Visibility="Collapsed" />
+                            </DockPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsExpanded" Value="True">
+                                    <Setter TargetName="body" Property="Visibility" Value="Visible" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <!-- Fixture for the interface preview. The file list, comparison and excerpt share these records. -->
             <XmlDataProvider x:Key="PreviewData" XPath="/Project" IsAsynchronous="False">
                 <x:XData>
@@ -401,12 +552,22 @@
                 </Border>
             </DataTemplate>
             <DataTemplate x:Key="CoordinatorReplyTemplate">
-                <StackPanel HorizontalAlignment="Left" MaxWidth="620" Margin="0,2,16,14">
-                    <TextBlock Text="Agent điều phối · Bản thử" Margin="0" FontWeight="SemiBold"
-                               Foreground="{StaticResource KCS_TextLink}" />
-                    <TextBlock Text="{Binding Text}" Margin="0,4,0,0" TextWrapping="Wrap"
-                               AutomationProperties.Name="Phản hồi của agent điều phối thử" />
-                </StackPanel>
+                <Grid HorizontalAlignment="Left" Margin="0,4,24,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="32" Height="32" CornerRadius="16" VerticalAlignment="Top" Margin="0,0,12,0"
+                            Background="{StaticResource Ui_TitleBar}">
+                        <TextBlock Text="&#xE99A;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                    </Border>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding AgentName}" Margin="0,7,0,0" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Ui_TextMuted}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Text}" Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="22"
+                                   Foreground="{StaticResource Ui_TextColor}" AutomationProperties.Name="Phản hồi của agent điều phối" />
+                    </StackPanel>
+                </Grid>
             </DataTemplate>
             <DataTemplate x:Key="ExampleReplyTemplate">
                 <Grid Margin="0,4,24,18">
@@ -483,43 +644,20 @@
     </Window.Resources>
 
     <Grid>
-        <!-- The shadow sits on its own layer so the effect does not rasterize the window's text. -->
-        <Border Margin="8" CornerRadius="10" Background="{StaticResource Ui_Surface}" Effect="{StaticResource Ui_SoftShadow}" />
-        <Border x:Name="borMain" Margin="8" CornerRadius="10" BorderThickness="1" ClipToBounds="True"
-                Background="{StaticResource Ui_Surface}" BorderBrush="#C9D3CB">
+        <Border x:Name="borMain" Background="{StaticResource Ui_Surface}">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="36" />
                     <RowDefinition Height="*" />
-                    <RowDefinition Height="132" />
+                    <RowDefinition Height="Auto" MinHeight="120" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="0.30*" MinWidth="210" MaxWidth="264" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="0.30*" MinWidth="210" />
+                    <ColumnDefinition Width="*" MinWidth="340" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Title bar -->
-                <Border Grid.ColumnSpan="3" Background="{StaticResource Ui_TitleBar}" CornerRadius="9,9,0,0" MouseDown="Border_MouseDown">
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Width="20" Height="20" Margin="0,0,10,0"
-                                Style="{StaticResource KCS_CloseButton}" Click="Close_Window"
-                                AutomationProperties.Name="Đóng cửa sổ" ToolTip="Đóng" />
-                        <Button DockPanel.Dock="Right" Width="20" Height="20" Margin="0,0,8,0"
-                                Style="{StaticResource KCS_MinimizeButton}" Click="Minimize_Window"
-                                AutomationProperties.Name="Thu nhỏ cửa sổ" ToolTip="Thu nhỏ" />
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="24" Height="24" Margin="12,0,0,0" CornerRadius="6" Background="#33FFFFFF">
-                                <Image Height="16" Width="16" Source="/kcs_common_wpf;component/Assets/Images/Global/favicon.ico" />
-                            </Border>
-                            <TextBlock x:Name="lblForm_Title" Margin="10,0,0,0" FontWeight="SemiBold"
-                                       Foreground="White" Text="Civil Engineering Assistant" />
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-
                 <!-- Sidebar -->
-                <Border Grid.Row="1" Grid.RowSpan="2" Padding="12,14,10,10" CornerRadius="0,0,0,9"
+                <Border Grid.Row="0" Grid.RowSpan="2" Padding="12,14,10,10"
                         Background="{StaticResource Ui_SidebarBg}"
                         BorderBrush="{StaticResource Ui_Border}" BorderThickness="0,0,1,0">
                     <DockPanel>
@@ -536,17 +674,21 @@
                         <Border DockPanel.Dock="Bottom" Margin="0,10,0,0" Padding="0,8,0,0"
                                 BorderBrush="{StaticResource Ui_Border}" BorderThickness="0,1,0,0">
                             <StackPanel>
-                                <Button x:Name="chooseHistoryFolder" Padding="8,6" HorizontalContentAlignment="Left"
+                                <Button x:Name="chooseHistoryFolder" Padding="8,7" HorizontalContentAlignment="Stretch"
                                         Style="{StaticResource Ui_GhostButton}" Click="Choose_History_Folder"
-                                        AutomationProperties.Name="Chọn nơi lưu chat">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" Margin="0,0,10,0" Foreground="{StaticResource Ui_TextMuted}" />
-                                        <TextBlock Text="Chọn nơi lưu chat…" Style="{StaticResource Ui_Text}" FontSize="13" />
-                                    </StackPanel>
+                                        ToolTip="Chọn thư mục khác để lưu lịch sử chat" AutomationProperties.Name="Chọn nơi lưu chat">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="Đổi…" Style="{StaticResource Ui_Text}" FontSize="12" FontWeight="SemiBold"
+                                                   Margin="8,0,0,0" Foreground="{StaticResource Ui_Accent}" />
+                                        <TextBlock DockPanel.Dock="Left" Text="&#xE8B7;" Style="{StaticResource Icon}" Margin="0,0,10,0" Foreground="{StaticResource Ui_TextMuted}" />
+                                        <StackPanel>
+                                            <TextBlock Text="Thư mục lưu chat" Style="{StaticResource Ui_Text}" FontSize="12" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="historyFolderPath" Margin="0,1,0,0" FontSize="11"
+                                                       TextTrimming="CharacterEllipsis" Foreground="{StaticResource Ui_TextMuted}"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </StackPanel>
+                                    </DockPanel>
                                 </Button>
-                                <TextBlock x:Name="historyFolderPath" Margin="32,0,4,2" FontSize="11"
-                                           TextTrimming="CharacterEllipsis" Foreground="{StaticResource Ui_TextMuted}"
-                                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
                             </StackPanel>
                         </Border>
 
@@ -579,13 +721,13 @@
                                     </StackPanel>
                                 </Border>
 
-                                <ListBox x:Name="projectList" BorderThickness="0" Background="Transparent" Margin="0,2,0,12"
-                                         HorizontalContentAlignment="Stretch" IsSynchronizedWithCurrentItem="False"
-                                         ItemContainerStyle="{StaticResource Ui_NavItem}"
-                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="Select_Project"
+                                <ItemsControl x:Name="projectList" Margin="0,2,0,12"
                                          AutomationProperties.Name="Danh sách dự án">
-                                    <ListBox.ItemTemplate>
+                                    <ItemsControl.ItemTemplate>
                                         <DataTemplate>
+                                          <Expander IsExpanded="{Binding IsExpanded, Mode=TwoWay}" Style="{StaticResource Ui_ProjectExpander}"
+                                                    Margin="0,1" AutomationProperties.Name="{Binding Name}">
+                                            <Expander.Header>
                                             <DockPanel>
                                                 <Button DockPanel.Dock="Right" Style="{StaticResource Ui_ItemMoreButton}" Click="Show_Item_Menu"
                                                         ToolTip="Tuỳ chọn dự án" AutomationProperties.Name="{Binding Name, StringFormat='Tuỳ chọn dự án {0}'}">
@@ -605,16 +747,36 @@
                                                         </ContextMenu>
                                                     </Button.ContextMenu>
                                                 </Button>
-                                                <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="6" Margin="4,4,10,4"
+                                                <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="6" Margin="2,4,10,4"
                                                         Background="{StaticResource Ui_AccentSoft}">
                                                     <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource Ui_Accent}" />
                                                 </Border>
-                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Foreground="{StaticResource Ui_TextColor}"
+                                                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="6,0,2,0" FontSize="11"
+                                                           Foreground="{StaticResource Ui_TextMuted}" Text="{Binding Chats.Count}"
+                                                           ToolTip="Số đoạn chat trong dự án" />
+                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource Ui_TextColor}"
                                                            TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
                                             </DockPanel>
+                                            </Expander.Header>
+                                            <StackPanel Margin="20,2,0,6">
+                                                <Button HorizontalContentAlignment="Left" Padding="8,6" Margin="0,0,0,1"
+                                                        Style="{StaticResource Ui_GhostButton}" Foreground="{StaticResource Ui_Accent}"
+                                                        Click="Start_Project_Chat" AutomationProperties.Name="Chat mới trong dự án">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="11" Margin="2,0,10,0" />
+                                                        <TextBlock Text="Chat mới trong dự án" Style="{StaticResource Ui_Text}" FontSize="13" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <ListBox ItemsSource="{Binding Chats}" SelectedItem="{Binding SelectedChat, Mode=TwoWay}"
+                                                         Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch"
+                                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                         ItemTemplate="{StaticResource ChatTitleTemplate}" ItemContainerStyle="{StaticResource Ui_NavItem}"
+                                                         SelectionChanged="Select_Project_Chat" AutomationProperties.Name="{Binding Name, StringFormat='Chat trong {0}'}" />
+                                            </StackPanel>
+                                          </Expander>
                                         </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
 
                                 <Border BorderBrush="{StaticResource Ui_Border}" BorderThickness="0,1,0,0" Padding="6,12,0,0">
                                     <StackPanel Orientation="Horizontal">
@@ -622,14 +784,6 @@
                                         <TextBlock x:Name="historyHeading" Style="{StaticResource Ui_SectionTitle}" />
                                     </StackPanel>
                                 </Border>
-                                <Button x:Name="newProjectChat" HorizontalContentAlignment="Left" Margin="0,6,0,0" Padding="8,7"
-                                        Style="{StaticResource Ui_GhostButton}" Foreground="{StaticResource Ui_Accent}"
-                                        Visibility="Collapsed" Click="Start_Project_Chat" AutomationProperties.Name="Chat mới trong dự án">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,10,0" />
-                                        <TextBlock Text="Chat mới trong dự án" Style="{StaticResource Ui_Text}" FontWeight="SemiBold" FontSize="13" />
-                                    </StackPanel>
-                                </Button>
                                 <Border x:Name="chatActionPanel" Style="{StaticResource Ui_Card}" Visibility="Collapsed" Margin="0,8">
                                     <StackPanel>
                                         <TextBlock x:Name="chatActionHeading" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"
@@ -662,14 +816,57 @@
                     </DockPanel>
                 </Border>
 
+                <GridSplitter x:Name="sidebarSplitter" Grid.Column="0" Grid.RowSpan="2"
+                              Width="6" HorizontalAlignment="Right" VerticalAlignment="Stretch" Cursor="SizeWE"
+                              ResizeDirection="Columns" ResizeBehavior="CurrentAndNext"
+                              ShowsPreview="False" Panel.ZIndex="1"
+                              ToolTip="Kéo để chỉnh độ rộng danh sách chat"
+                              AutomationProperties.Name="Chỉnh độ rộng danh sách chat">
+                    <!-- Invisible grab strip over the sidebar's 1px border; tints on hover so it can be found. -->
+                    <GridSplitter.Style>
+                        <Style TargetType="GridSplitter">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#A5D6A7" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </GridSplitter.Style>
+                </GridSplitter>
+
                 <!-- Conversation -->
-                <Grid Grid.Row="1" Grid.Column="1">
+                <Grid Grid.Row="0" Grid.Column="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Border Padding="20,12,16,12" BorderBrush="{StaticResource Ui_Border}" BorderThickness="0,0,0,1">
                         <DockPanel>
+                            <!-- AI account: which provider answers, and the sign-in for it, kept together. -->
+                            <Border DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0" Padding="3" CornerRadius="10"
+                                    Background="{StaticResource Ui_SidebarBg}" BorderBrush="{StaticResource Ui_Border}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE945;" Style="{StaticResource Icon}" FontSize="13" Margin="8,0,2,0"
+                                               Foreground="{StaticResource Ui_Accent}" ToolTip="Trợ lý AI" />
+                                    <ComboBox x:Name="aiProvider" SelectedIndex="0" Width="104" Height="28" Style="{StaticResource Ui_ComboBox}"
+                                              Background="Transparent" BorderBrush="Transparent" FontWeight="SemiBold"
+                                              ToolTip="Nhà cung cấp AI trả lời tin nhắn"
+                                              SelectionChanged="Select_AI_Provider" AutomationProperties.Name="Nhà cung cấp AI">
+                                        <ComboBoxItem Content="ChatGPT" />
+                                        <ComboBoxItem Content="Claude" />
+                                    </ComboBox>
+                                    <Border Width="1" Margin="2,5" Background="{StaticResource Ui_Border}" />
+                                    <Button x:Name="chatGptLogin" Padding="10,5" Margin="2,0,0,0" Style="{StaticResource Ui_GhostButton}"
+                                            Click="Sign_In_ChatGPT" AutomationProperties.Name="Đăng nhập nhà cung cấp AI"
+                                            ToolTip="Đăng nhập bằng công cụ chính thức của nhà cung cấp đã chọn.">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,8,0" />
+                                            <TextBlock x:Name="chatGptLoginText" Text="Đăng nhập" Style="{StaticResource Ui_Text}" FontSize="13" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
                             <Button x:Name="showDocuments" DockPanel.Dock="Right" Padding="12,6" Margin="10,0,0,0" VerticalAlignment="Center"
                                     Style="{StaticResource Ui_OutlineButton}" Click="Show_Documents" AutomationProperties.Name="Hồ sơ dự án">
                                 <StackPanel Orientation="Horizontal">
@@ -690,14 +887,37 @@
                         </DockPanel>
                     </Border>
                     <ScrollViewer x:Name="conversationScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <ItemsControl x:Name="messageList" MaxWidth="720" Margin="24,20,24,8"
-                                      ItemTemplate="{StaticResource MessageTemplate}" AutomationProperties.Name="Nội dung cuộc trò chuyện" />
+                        <StackPanel MaxWidth="760" Margin="24,20,24,8">
+                            <ItemsControl x:Name="messageList"
+                                          ItemTemplate="{StaticResource MessageTemplate}" AutomationProperties.Name="Nội dung cuộc trò chuyện" />
+                            <!-- Shown while the agent is still answering the open chat. -->
+                            <StackPanel x:Name="replyIndicator" Orientation="Horizontal" Margin="0,0,0,16" Visibility="Collapsed"
+                                        AutomationProperties.Name="Agent đang soạn phản hồi" AutomationProperties.LiveSetting="Polite">
+                                <Border Width="32" Height="32" CornerRadius="16" Margin="0,0,12,0" Background="{StaticResource Ui_TitleBar}">
+                                    <TextBlock Text="&#xE99A;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                </Border>
+                                <Border Padding="14,8" CornerRadius="16" Background="{StaticResource Ui_SidebarBg}" VerticalAlignment="Center">
+                                    <TextBlock Text="Agent đang soạn phản hồi…" FontSize="13" Foreground="{StaticResource Ui_TextMuted}">
+                                        <TextBlock.Triggers>
+                                            <EventTrigger RoutedEvent="Loaded">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.35" Duration="0:0:0.8"
+                                                                         AutoReverse="True" RepeatBehavior="Forever" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </TextBlock.Triggers>
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
                     </ScrollViewer>
                 </Grid>
 
                 <!-- Details pane -->
-                <Border x:Name="detailsPane" Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" Width="272" Visibility="Collapsed"
-                        Padding="14,12" CornerRadius="0,0,9,0" Background="{StaticResource Ui_SidebarBg}"
+                <Border x:Name="detailsPane" Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Width="272" Visibility="Collapsed"
+                        Padding="14,12" Background="{StaticResource Ui_SidebarBg}"
                         BorderBrush="{StaticResource Ui_Border}" BorderThickness="1,0,0,0">
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
@@ -718,10 +938,35 @@
                                 </TabItem.Header>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <StackPanel Margin="0,12,0,0">
-                                        <StackPanel x:Name="emptyDocuments" HorizontalAlignment="Center" Margin="0,24,0,0">
+                                        <Button x:Name="addProjectPdf" Margin="0,0,0,10" Padding="10,8" HorizontalContentAlignment="Center"
+                                                Style="{StaticResource Ui_OutlineButton}" BorderBrush="#A5D6A7" Foreground="{StaticResource Ui_Accent}"
+                                                Click="Add_Project_Pdf" ToolTip="Cho phép agent đọc PDF này trong dự án đang chọn"
+                                                AutomationProperties.Name="Thêm PDF vào hồ sơ dự án">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" />
+                                                <TextBlock Text="Thêm PDF…" Style="{StaticResource Ui_Text}" FontSize="13" FontWeight="SemiBold" />
+                                            </StackPanel>
+                                        </Button>
+                                        <ItemsControl x:Name="projectPdfList">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource Ui_Card}" Margin="0,0,0,6" Padding="10,8" ToolTip="{Binding FilePath}">
+                                                        <DockPanel>
+                                                            <Image DockPanel.Dock="Left" Width="24" Height="24" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                                   Source="/kcs_common_wpf;component/Assets/Images/Filetype/file_pdf.png" />
+                                                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center"
+                                                                       Foreground="{StaticResource Ui_TextColor}" />
+                                                        </DockPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <StackPanel x:Name="emptyDocuments" HorizontalAlignment="Center" Margin="8,20,8,0">
                                             <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="30" Foreground="#C2CAD1" />
-                                            <TextBlock Text="Dự án này chưa có hồ sơ." TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0"
-                                                       FontSize="13" Foreground="{StaticResource Ui_TextMuted}" />
+                                            <TextBlock Text="Chưa có hồ sơ" TextAlignment="Center" Margin="0,10,0,0"
+                                                       FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Ui_TextColor}" />
+                                            <TextBlock Text="Thêm PDF bản vẽ hoặc thuyết minh để agent tra cứu khi trả lời." TextWrapping="Wrap"
+                                                       TextAlignment="Center" Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource Ui_TextMuted}" />
                                         </StackPanel>
                                         <ItemsControl x:Name="documentList" ItemsSource="{Binding XPath=Documents/Document}">
                                             <ItemsControl.ItemTemplate>
@@ -840,7 +1085,7 @@
                 </Border>
 
                 <!-- Composer -->
-                <Grid x:Name="composer" Grid.Row="2" Grid.Column="1" Margin="10,4" VerticalAlignment="Center">
+                <Grid x:Name="composer" Grid.Row="1" Grid.Column="1" Margin="10,4" VerticalAlignment="Center">
                     <StackPanel MaxWidth="720" Margin="24,0" VerticalAlignment="Center">
                         <StackPanel x:Name="welcomeHeading" Margin="0,0,0,24">
                             <Border Width="56" Height="56" CornerRadius="16" Background="{StaticResource Ui_TitleBar}" HorizontalAlignment="Center">
@@ -850,10 +1095,34 @@
                                        FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Ui_TextColor}" />
                             <TextBlock Text="Hỏi về bản vẽ, thuyết minh hoặc đối chiếu hồ sơ của dự án." TextAlignment="Center"
                                        TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource Ui_TextMuted}" />
+                            <!-- Each suggestion fills the composer; nothing is sent until the user presses Enter. -->
+                            <WrapPanel HorizontalAlignment="Center" Margin="0,18,0,0">
+                                <Button Style="{StaticResource Ui_ChipButton}" Click="Use_Suggestion"
+                                        Tag="Đối chiếu mác bê tông cột giữa bản vẽ kết cấu và thuyết minh.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" Foreground="{StaticResource Ui_Accent}" />
+                                        <TextBlock Text="Đối chiếu bản vẽ và thuyết minh" Style="{StaticResource Ui_Text}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Ui_ChipButton}" Click="Use_Suggestion"
+                                        Tag="Tóm tắt các điểm chính trong hồ sơ dự án.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8FD;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" Foreground="{StaticResource Ui_Accent}" />
+                                        <TextBlock Text="Tóm tắt hồ sơ" Style="{StaticResource Ui_Text}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Ui_ChipButton}" Click="Use_Suggestion"
+                                        Tag="Liệt kê vật liệu sử dụng cho kết cấu, kèm trang trích dẫn.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" Foreground="{StaticResource Ui_Accent}" />
+                                        <TextBlock Text="Tra vật liệu kết cấu" Style="{StaticResource Ui_Text}" />
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
                         </StackPanel>
                         <Grid>
                             <Border CornerRadius="16" Background="{StaticResource Ui_Surface}" Effect="{StaticResource Ui_SoftShadow}" />
-                            <Border CornerRadius="16" Padding="16,8,8,8" BorderThickness="1" Background="{StaticResource Ui_Surface}">
+                            <Border CornerRadius="16" Padding="16,10,10,8" BorderThickness="1" Background="{StaticResource Ui_Surface}">
                                 <Border.Style>
                                     <Style TargetType="Border">
                                         <Setter Property="BorderBrush" Value="{StaticResource Ui_Border}" />
@@ -865,19 +1134,31 @@
                                     </Style>
                                 </Border.Style>
                                 <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <Grid Margin="0,0,10,0">
-                                        <TextBox x:Name="requestInput" Margin="0" Padding="0,5" MinHeight="46" MaxHeight="72"
+                                    <Grid Grid.ColumnSpan="2" Margin="0,0,6,4">
+                                        <TextBox x:Name="requestInput" Margin="0" Padding="0,2" MinHeight="26" MaxHeight="96"
                                                  BorderThickness="0" Background="Transparent" AcceptsReturn="True" TextWrapping="Wrap"
                                                  VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" PreviewKeyDown="Message_KeyDown"
                                                  TextChanged="Update_Message_Input" AutomationProperties.Name="Nội dung tin nhắn" />
-                                        <TextBlock x:Name="inputHint" Text="Nhắn cho Civil Engineering Assistant…" Margin="2,5,0,0" FontSize="14"
+                                        <TextBlock x:Name="inputHint" Text="Nhắn cho Civil Engineering Assistant…" Margin="2,2,0,0" FontSize="14"
                                                    VerticalAlignment="Top" IsHitTestVisible="False" Foreground="#9AA3AD" />
                                     </Grid>
-                                    <Button x:Name="sendMessage" Grid.Column="1" VerticalAlignment="Bottom" IsEnabled="False"
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="-6,0,0,0">
+                                        <TextBlock Text="&#xE950;" Style="{StaticResource Icon}" FontSize="12" Margin="6,0,4,0"
+                                                   Foreground="{StaticResource Ui_TextMuted}" ToolTip="Model AI" />
+                                        <ComboBox x:Name="aiModel" IsEditable="False" MinWidth="130" Height="28" Style="{StaticResource Ui_ComboBox}"
+                                                  Background="Transparent" BorderBrush="Transparent" Foreground="{StaticResource Ui_TextMuted}"
+                                                  ToolTip="Chọn model trong danh sách. Mặc định dùng model do công cụ chọn."
+                                                  AutomationProperties.Name="Model AI" />
+                                    </StackPanel>
+                                    <Button x:Name="sendMessage" Grid.Row="1" Grid.Column="1" VerticalAlignment="Bottom" IsEnabled="False"
                                             Style="{StaticResource Ui_SendButton}" ToolTip="Enter để gửi · Shift+Enter để xuống dòng"
                                             AutomationProperties.Name="Gửi" Click="Send_Message_Click">
                                         <TextBlock Text="&#xE724;" Style="{StaticResource Icon}" FontSize="15" Margin="2,1,0,0" />
@@ -885,9 +1166,14 @@
                                 </Grid>
                             </Border>
                         </Grid>
-                        <TextBlock x:Name="storageStatus" Text="Lịch sử chat được lưu tự động." TextAlignment="Center" Margin="0,8,0,0"
-                                   FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
-                                   Foreground="{StaticResource KCS_TextSecondaryColor}" />
+                        <DockPanel Margin="6,8,6,0">
+                            <TextBlock DockPanel.Dock="Right" FontSize="11" Margin="12,0,0,0" Foreground="{StaticResource Ui_TextMuted}">
+                                <Run Text="Enter" FontWeight="SemiBold" /><Run Text=" gửi  ·  " /><Run Text="Shift+Enter" FontWeight="SemiBold" /><Run Text=" xuống dòng" />
+                            </TextBlock>
+                            <TextBlock x:Name="storageStatus" Text="Lịch sử chat được lưu tự động." FontSize="11" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                       Foreground="{StaticResource KCS_TextSecondaryColor}" />
+                        </DockPanel>
                     </StackPanel>
                 </Grid>
             </Grid>

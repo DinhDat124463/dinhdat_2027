@@ -4,18 +4,22 @@ Civil Engineering Assistant là ứng dụng WPF dành cho kỹ sư xây dựng.
 
 ## Giao diện chat
 
-Thanh bên trái chứa **Chat mới**, danh sách **Dự án** và lịch sử chat của phạm vi đang chọn. Vùng chính hiển thị tên phạm vi, nội dung cuộc trò chuyện và ô soạn tin. Khi chat còn trống, ô soạn nằm giữa màn hình. Sau tin đầu tiên, ô soạn chuyển xuống dưới để nhường chỗ cho các lượt trao đổi.
+Cửa sổ dùng thanh tiêu đề và viền mặc định của Windows, hỗ trợ thu nhỏ, phóng to, kéo di chuyển và đóng bằng các nút hệ thống.
+
+Kéo đường phân cách dọc giữa thanh bên và vùng hội thoại sang trái hoặc phải để chỉnh độ rộng danh sách dự án và chat.
+
+Thanh bên trái chứa **Chat mới**, các thư mục **Dự án** có thể mở rộng hoặc thu gọn, và lịch sử **Chat cá nhân**. Mỗi dự án hiển thị các đoạn chat ngay bên dưới tên dự án, thụt vào một cấp. Vùng chính hiển thị tên phạm vi, nội dung cuộc trò chuyện và ô soạn tin. Khi chat còn trống, ô soạn nằm giữa màn hình. Sau tin đầu tiên, ô soạn chuyển xuống dưới để nhường chỗ cho các lượt trao đổi.
 
 | Thao tác | Kết quả |
 | --- | --- |
 | Bấm **Chat mới** | Mở ô soạn của một chat cá nhân mới, kể cả khi đang xem dự án. |
 | Bấm dấu **＋** cạnh **Dự án**, nhập tên rồi bấm **Tạo** | Tạo dự án và mở chat đầu tiên trong dự án đó. |
-| Chọn tên dự án | Hiện lịch sử riêng của dự án và mở chat có hoạt động gần nhất. Dự án còn trống mở thẳng ô soạn. |
-| Bấm **⋯** cạnh tên dự án, chọn **Đổi tên** | Nhập tên mới rồi bấm **Lưu tên** hoặc nhấn **Enter**. Các cuộc trò chuyện, hồ sơ minh họa và bản nháp vẫn thuộc cùng dự án. |
+| Bấm tên hoặc mũi tên cạnh dự án | Mở rộng hoặc thu gọn danh sách chat bên trong dự án. Chọn một chat để tiếp tục trao đổi. |
+| Bấm **⋯** cạnh tên dự án, chọn **Đổi tên** | Nhập tên mới rồi bấm **Lưu tên** hoặc nhấn **Enter**. Các cuộc trò chuyện, danh sách PDF và bản nháp vẫn thuộc cùng dự án. |
 | Bấm **⋯** cạnh tên dự án, chọn **Xoá dự án…** | Kiểm tra tên rồi bấm **Xoá** để xoá dự án cùng mọi đoạn chat và bản nháp bên trong. Bấm **Hủy** để quay lại. Nếu đang xem dự án vừa xoá, ứng dụng mở ô soạn cá nhân. |
-| Bấm **Chat mới trong dự án** | Bắt đầu một chủ đề khác thuộc dự án đang chọn. |
+| Bấm **Chat mới trong dự án** bên trong một thư mục dự án | Bắt đầu một chủ đề khác thuộc đúng dự án đó. |
 | Chọn một chat trong lịch sử | Hiện lại toàn bộ các tin nhắn theo thứ tự gửi và bản nháp đang soạn của chat đó. |
-| Nhấn **Enter** hoặc bấm **Gửi** | Lưu tin nhắn và gửi cho agent điều phối thử. **Shift+Enter** để xuống dòng. |
+| Nhấn **Enter** hoặc bấm **Gửi** | Lưu tin nhắn và gửi cho nhà cung cấp, model đang chọn. **Shift+Enter** để xuống dòng. |
 | Bấm **⋯** cạnh tên chat, chọn **Đổi tên** | Nhập tên mới rồi bấm **Lưu tên** hoặc nhấn **Enter**. Lịch sử và vị trí của chat trong dự án được giữ lại. |
 | Bấm **⋯** cạnh tên chat, chọn **Xoá đoạn chat…** | Kiểm tra tên được hiển thị rồi bấm **Xoá** để xoá toàn bộ hội thoại, hoặc **Hủy** để quay lại. |
 
@@ -25,7 +29,7 @@ Một chat xuất hiện trong lịch sử khi có tin nhắn đầu tiên. Dòn
 
 Ứng dụng tự lưu chat cá nhân, dự án và lịch sử chat của từng dự án vào cùng một tệp `history.json`. Các thao tác gửi tin, đổi tên và xoá được ghi ngay. Khi đóng cửa sổ bình thường, ứng dụng cũng lưu các bản nháp đang soạn.
 
-Khi mở lại ứng dụng, chọn một chat trong **Chat cá nhân**, hoặc chọn tên dự án rồi chọn chat trong **Chat trong dự án**. Gửi tin nhắn để tiếp tục chính hội thoại đó. Các chat có thể trùng tiêu đề vì ứng dụng nhận diện từng chat bằng mã riêng.
+Khi mở lại ứng dụng, chọn một chat trong **Chat cá nhân**, hoặc mở rộng thư mục dự án rồi chọn đoạn chat bên dưới tên dự án. Gửi tin nhắn để tiếp tục chính hội thoại đó. Các chat có thể trùng tiêu đề vì ứng dụng nhận diện từng chat bằng mã riêng.
 
 ### Chọn thư mục lưu
 
@@ -38,59 +42,47 @@ Bấm **Chọn nơi lưu chat…** ở cuối thanh bên trái và chọn một 
 
 Sau khi đổi thành công, các lần gửi, sửa và xoá tiếp theo được ghi vào thư mục mới. Bản ở thư mục cũ vẫn có thể mở lại. Bản Debug và Release cùng ghi nhớ lựa chọn của tài khoản Windows qua tệp `%LOCALAPPDATA%\CivilEngineeringAssistant\storage-folder.txt`.
 
-## Kiểm tra agent điều phối thử
+## Chọn tài khoản và model
 
-Agent chạy ngay trên máy. Mỗi phản hồi có nhãn **Agent điều phối · Bản thử**, nhắc lại tin vừa nhận, ghi phạm vi đang dùng và đếm các tin đã có trong đoạn chat. Bên dưới số đếm là trích đoạn của tối đa ba tin gần nhất, kèm người gửi. Agent nhận đủ các tin trước đó trong chính đoạn chat này.
+Cài Codex cho Windows hoặc đặt `codex.exe` trong `PATH` của tài khoản Windows. Mở Civil Engineering Assistant và bấm **Đăng nhập ChatGPT** ở góc trên bên phải. Nếu Codex đã đăng nhập bằng ChatGPT, ứng dụng xác nhận kết nối ngay. Lần đầu, Codex mở trình duyệt để bạn đăng nhập. Sau đó, mở một đoạn chat và bấm **Gửi**. Phản hồi mới mang nhãn **Agent điều phối · ChatGPT**. [Đăng nhập Codex bằng ChatGPT](https://developers.openai.com/codex/auth)
 
-1. Bấm **Chat mới**, gửi **Rà bản vẽ KC-07** và chờ phản hồi. Phạm vi là **Chat cá nhân**, số tin trước đó là **0**.
-2. Trong cùng đoạn chat, gửi **Tiếp tục tầng 2**. Số tin trước đó là **2**, gồm tin đầu của bạn và phản hồi đầu của agent.
-3. Chọn một dự án, bấm **Chat mới trong dự án** và gửi **Rà mặt bằng tầng 3**. Trong hai giây agent xử lý, bấm **Chat mới** để chuyển về cá nhân. Khi chọn lại đoạn chat trong dự án, bạn sẽ thấy phản hồi ghi đúng tên dự án và lịch sử ban đầu là **0**.
-4. Đóng rồi mở lại ứng dụng, chọn đoạn chat cũ và gửi thêm tin để kiểm tra cả lời bạn lẫn lời agent đã lưu.
+Phiên bản này dùng `codex exec` và phiên đăng nhập do Codex quản lý. Bạn cần kết nối Internet và tài khoản có quyền dùng Codex. Các lượt xử lý tính vào hạn mức Codex của tài khoản. Ứng dụng không yêu cầu API key. [Chạy Codex từ ứng dụng khác](https://developers.openai.com/codex/noninteractive)
 
-### Điểm nối trong WPF
+Ở góc trên bên phải, chọn **ChatGPT** hoặc **Claude** và đăng nhập tài khoản tương ứng. Chọn **Model** trong ô soạn tin, ngay bên trái nút **Gửi**. **Mặc định** dùng cấu hình mặc định của công cụ. Danh sách ChatGPT lấy từ danh mục model do Codex lưu trên máy. Claude có các tên `sonnet`, `opus`, `haiku`, được Claude Code phân giải theo phiên bản và tài khoản. Ô model chỉ cho chọn trong danh sách. Model đã lưu từ phiên bản trước được giữ lại khi mở ứng dụng. Quyền sử dụng từng model phụ thuộc tài khoản. [Model trong Claude Code](https://code.claude.com/docs/en/model-config)
 
-`CivilEngineeringAssistant.Send_Message_Async()` gọi agent sau khi `Save_Changes(...)` ghi thành công tin của kỹ sư. Cả phím **Enter** và nút **Gửi** đều đi qua hàm này. WPF gọi `IChatCoordinator.Process_Message_Async(request As CoordinatorRequest, cancellationToken As CancellationToken) As Task(Of CoordinatorReply)`. Bản đang dùng là `TestChatCoordinator`.
+Để dùng Claude, cài Claude Code bản Windows từ Anthropic, chọn **Claude** rồi bấm **Đăng nhập Claude**. Hoàn tất đăng nhập tài khoản trong cửa sổ Claude Code và trình duyệt, sau đó gửi tin trong WPF. Ứng dụng gọi `claude -p` với phiên đăng nhập của chính người dùng. [Cài Claude Code](https://code.claude.com/docs/en/setup) · [Cách chạy Claude Code trong sản phẩm](https://code.claude.com/docs/en/legal-and-compliance)
 
-### Dữ liệu cho một lượt gửi
+Lựa chọn nhà cung cấp và model dùng chung cho các chat, được lưu khi gửi, đăng nhập hoặc đóng cửa sổ vào `ai-settings.json` cạnh tệp ghi nhớ nơi lưu chat. Chuyển nhà cung cấp đặt model về **Mặc định**. Mỗi lượt gửi giữ nguyên lựa chọn tại thời điểm gửi, kể cả hai bước đọc hồ sơ và tổng hợp. Lựa chọn mới áp dụng từ lượt gửi kế tiếp. Có thể đổi nhà cung cấp để tiếp tục cùng lịch sử hội thoại. Lịch sử đó được gửi cho nhà cung cấp đang chọn.
 
-Code dùng bản `ChatArchive` vừa lưu (`saved`), tìm phạm vi bằng `saved.Find_Workspace(spaceId)` và lấy cuộc trò chuyện có `Id = chatId` trong `space.Chats`. Với chat mới, `chatId` là mã mà `Send_Message()` vừa cấp khi gửi tin đầu tiên.
+Nhãn câu trả lời ghi nhà cung cấp và mã model đã chọn. Với lựa chọn **Mặc định**, công cụ quyết định model. Khi chưa đăng nhập, model bị từ chối hoặc hết hạn mức, ứng dụng báo lỗi trong vùng trạng thái.
 
-| Dữ liệu | Cách xác định |
+## Agent điều phối nhận gì và quyết định thế nào?
+
+Khi bấm **Gửi** hoặc nhấn **Enter**, WPF lưu tin mới rồi tạo một `CoordinatorRequest` từ chính kho lịch sử vừa ghi. Yêu cầu gồm mã chat, mã tin gốc, nội dung, lịch sử trước tin đó theo thứ tự thời gian và phạm vi cá nhân hoặc dự án. Với dự án, yêu cầu có thêm mã, tên dự án và danh sách PDF đã đăng ký. Chat mới bắt đầu với lịch sử trống.
+
+`ChatGptCoordinator` gửi mô hình tin mới, vai trò và nội dung các tin trước **trong cùng đoạn chat**, phạm vi, tên dự án cùng mã và tên PDF của dự án. Lời đáp mẫu hoặc lời của agent thử cũ được đánh dấu minh họa. Thư mục lưu lịch sử và đường dẫn đầy đủ tới các tài liệu do WPF quản lý trên máy.
+
+| Quyết định | Hành vi trong cửa sổ chat |
 | --- | --- |
-| `scope`, `projectId`, `projectName` | Khi `space.Id = saved.Personal.Id`, gửi `personal` và hai giá trị `null`. Với dự án, gửi `project`, `space.Id` và `space.Name`. Mã dự án vẫn dùng được sau khi đổi tên. |
-| `chatId` | Mã của cuộc trò chuyện vừa nhận tin. Mỗi chat trong cùng một dự án có một mã riêng. |
-| `currentMessage` | Tin vừa lưu, gồm mã tin, vai trò và nội dung. Cấp và lưu mã tin ngay khi ghi tin của kỹ sư. |
-| `history` | Các tin đã gửi trước `currentMessage` trong đúng cuộc trò chuyện, theo thứ tự cũ đến mới, gồm cả lời kỹ sư và phản hồi của trợ lý. Chat mới có `history = []`. Bản nháp thuộc ô soạn. |
+| Trả lời trực tiếp (`answer`) | Giải thích khái niệm, tóm tắt hoặc trả lời bằng thông tin đã có trong cuộc trò chuyện. |
+| Hỏi thêm (`clarify`) | Hỏi về thông tin còn thiếu ảnh hưởng tới kết quả, chẳng hạn bạn muốn kiểm tra cột C3 hay C5. Bạn trả lời tiếp ngay trong cùng chat. |
+| Giao đọc hồ sơ (`delegate`) | Chọn mã tài liệu và từ khóa. Ứng dụng kiểm tra tài liệu có thuộc dự án đang chat, đọc PDF trên máy và gửi các đoạn văn bản liên quan cho model đã chọn tổng hợp. |
 
-Ví dụ rút gọn của một `CoordinatorRequest` trong chat dự án, trình bày bằng JSON. Ứng dụng truyền đối tượng VB.NET trực tiếp cho agent.
+### Tra PDF của dự án
 
-```json
-{
-  "scope": "project",
-  "projectId": "265ba1ac-4a78-401d-8db9-948dee16a371",
-  "projectName": "Nhà điều hành A",
-  "chatId": "880f1c10-239e-4512-9aaf-e21b34ce03c8",
-  "history": [
-    { "role": "user", "text": "Tôi đang rà bản vẽ KC-07 của tầng 2." },
-    { "role": "assistant", "text": "Đã nhận «Tôi đang rà bản vẽ KC-07 của tầng 2.».\n\nPhạm vi · Dự án Nhà điều hành A\nLịch sử trước tin này · 0 tin" }
-  ],
-  "currentMessage": {
-    "id": "73ff8391-e33f-4331-8a53-595d5e96060d",
-    "role": "user",
-    "text": "Đối chiếu nó với thuyết minh."
-  }
-}
-```
+1. Chọn dự án, mở **Hồ sơ dự án** và bấm **Thêm PDF…**. Có thể thêm lần lượt nhiều tệp. Ứng dụng lưu đường dẫn tới bản gốc. Nếu tệp được chuyển chỗ, thêm lại từ vị trí mới.
+2. Trong chat của dự án, hỏi chẳng hạn “Trong thuyết minh đã thêm, mục vật liệu ghi gì cho cột C3? Trích nguyên văn và cho biết trang.”
+3. Khi tìm được bằng chứng, câu trả lời có tên tệp, số trang tính từ trang đầu của PDF và đoạn trích nguyên văn. Ứng dụng kiểm tra đoạn trích với văn bản đã đọc trước khi hiển thị. Nếu các trang thuần ảnh hoặc các đoạn đã đọc chưa đủ căn cứ, agent sẽ báo phần còn thiếu.
 
-Trong ví dụ này, agent thử hiển thị tên dự án và đếm hai tin trước câu “Đối chiếu nó với thuyết minh.” Chức năng trả lời chuyên môn và đọc hồ sơ thuộc giai đoạn tích hợp mô hình AI.
+Bộ đọc hiện lấy tối đa ba đoạn cho mỗi tài liệu được chọn. Khi cần tra tiêu chuẩn, thêm đúng bản PDF muốn áp dụng vào dự án. Bản đầu hỗ trợ PDF có lớp văn bản. OCR và thao tác vẽ CAD chưa được tích hợp.
 
-### Trả lời đúng đoạn chat
+### Trả kết quả về đúng hội thoại
 
-1. Ứng dụng ghi nhớ kho lịch sử, `spaceId`, `chatId` và mã tin gốc cho lượt gửi. Sau khi lưu tin và nhả khoá tệp, ứng dụng hiển thị tin rồi gọi agent bất đồng bộ.
-2. Agent trả về `inReplyTo` là mã tin gốc và `text` là nội dung trả lời. Ứng dụng đọc lại kho ban đầu dưới khoá ghi và chèn một phản hồi có vai trò `assistant` ngay sau tin gốc, kể cả khi nhiều phản hồi về khác thứ tự. Mỗi yêu cầu lấy lịch sử tại thời điểm gửi.
-3. Nếu bạn đang xem chat khác, phản hồi xuất hiện khi bạn quay lại. Nếu bạn đổi thư mục lưu trong lúc chờ, phản hồi được ghi vào kho đã gửi yêu cầu. Nếu đã xoá đoạn chat hoặc dự án, phản hồi đến muộn được bỏ qua. Khi đóng cửa sổ bình thường, ứng dụng chờ các phản hồi đang xử lý và lưu bản nháp trước khi đóng.
+WPF ghi nhận thư mục lịch sử, phạm vi, mã chat và mã tin gốc tại lúc gửi. Khi agent trả lời, ứng dụng kiểm tra `inReplyTo` rồi lưu lời đáp ngay sau tin tương ứng. Bạn có thể chuyển chat hoặc đổi thư mục trong lúc chờ. Nếu đã xoá đoạn chat hay dự án, ứng dụng bỏ qua phản hồi đến muộn. Khi đóng bình thường, cửa sổ chờ các lượt đang xử lý và lưu bản nháp.
 
-`ChatMessage` lưu mã tin và vai trò `user` hoặc `assistant`. Khi đọc lịch sử cũ, ứng dụng cấp mã cho các tin còn thiếu, nhận diện câu trả lời minh họa bằng `IsExampleReply` và giữ phần hiển thị hồ sơ của ví dụ. Các trường mới được ghi cùng lần lưu lịch sử kế tiếp.
+Để thử đọc lại lịch sử, hãy gửi một mã tùy ý trong chat cá nhân, đóng rồi mở lại ứng dụng, chọn đúng chat đó và hỏi “Mã tôi vừa gửi là gì?”. Để thử chuyển chat trong lúc chờ, gửi một câu tra PDF trong dự án rồi bấm **Chat mới**. Chọn lại chat dự án để đọc kết quả kèm trang.
+
+Chỉ dẫn mô hình và cấu trúc JSON cho hai lượt phân loại và tổng hợp nằm trong `Engineering_Assistant/Agents`. WPF gọi `IChatCoordinator.Process_Message_Async`. Các tin từ bản thử vẫn hiện nhãn **Agent điều phối · Bản thử** khi mở lịch sử cũ.
 
 ## Hồ sơ và tiến độ minh họa
 
@@ -100,7 +92,7 @@ Nút **Hồ sơ dự án** mở khung tài liệu bên phải khi cần. Hai h�
 
 ## Chạy và kiểm tra
 
-Mở `Engineering_Assistant.sln` bằng Visual Studio và nhấn **F5**. Project dùng VB.NET, WPF trên .NET Framework 4.8 và bộ theme `kcs_common_wpf`.
+Mở `Engineering_Assistant.sln` bằng Visual Studio, khôi phục các gói NuGet và nhấn **F5**. Khi dựng bằng MSBuild, dùng tùy chọn `-restore` để lấy thư viện đọc PDF. Project dùng VB.NET, WPF trên .NET Framework 4.8 và bộ theme `kcs_common_wpf`.
 
 Để thử việc tách phạm vi, hãy gửi hai tin trong một chat cá nhân, tạo dự án rồi gửi một tin trong **Chat mới trong dự án**. Bấm **Chat mới** để trở về phạm vi cá nhân và chọn lại chat ban đầu. Hai tin cá nhân vẫn thuộc cùng một cuộc trò chuyện.
 

@@ -38,6 +38,9 @@ Public Class ChatArchive
         For Each space As ChatWorkspace In {Personal}.Concat(Projects)
             If space Is Nothing OrElse String.IsNullOrWhiteSpace(space.Name) OrElse Not ids.Add(space.Id) Then Return False
             If space.PendingChat Is Nothing OrElse space.PendingChat.Messages.Count <> 0 Then Return False
+            For Each document As ProjectDocument In space.Documents
+                If document Is Nothing OrElse String.IsNullOrWhiteSpace(document.FilePath) OrElse Not ids.Add(document.Id) Then Return False
+            Next
             For Each chat As ChatConversation In space.Chats
                 If chat Is Nothing OrElse Not ids.Add(chat.Id) OrElse String.IsNullOrWhiteSpace(chat.Title) Then Return False
                 If chat.Messages.Count = 0 Then Return False
@@ -66,6 +69,19 @@ Public Class ChatArchive
         project.Name = project.Name.Trim()
         If Not Validate_Project_Name(project.Name, Guid.Empty, msg_error) Then Return
         Projects.Add(project)
+    End Sub
+
+    Friend Sub Add_Document(projectId As Guid, filePath As String, msg_error As List(Of String))
+        msg_error.Clear()
+        Dim project As ChatWorkspace = Find_Project(projectId, msg_error)
+        If project Is Nothing Then Return
+        If Not String.Equals(IO.Path.GetExtension(filePath), ".pdf", StringComparison.OrdinalIgnoreCase) OrElse Not IO.File.Exists(filePath) Then
+            msg_error.Add("Hãy chọn một tệp PDF đang có trên máy.")
+            Return
+        End If
+        Dim fullPath As String = IO.Path.GetFullPath(filePath)
+        If project.Documents.Any(Function(doc) String.Equals(doc.FilePath, fullPath, StringComparison.OrdinalIgnoreCase)) Then Return
+        project.Documents.Add(New ProjectDocument(Guid.NewGuid(), fullPath))
     End Sub
 
     Friend Sub Rename_Project(projectId As Guid, name As String, msg_error As List(Of String))

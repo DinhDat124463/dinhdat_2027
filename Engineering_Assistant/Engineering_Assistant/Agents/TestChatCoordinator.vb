@@ -7,7 +7,8 @@ Imports System.Threading
 Friend NotInheritable Class TestChatCoordinator
     Implements IChatCoordinator
 
-    Public Async Function Process_Message_Async(request As CoordinatorRequest, cancellationToken As CancellationToken) As Task(Of CoordinatorReply) Implements IChatCoordinator.Process_Message_Async
+    Public Async Function Process_Message_Async(request As CoordinatorRequest,
+                                                cancellationToken As CancellationToken) As Task(Of CoordinatorReply) Implements IChatCoordinator.Process_Message_Async
         ' Leave time to switch chats while exercising the same asynchronous contract as a live agent.
         Await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken).ConfigureAwait(False)
 
