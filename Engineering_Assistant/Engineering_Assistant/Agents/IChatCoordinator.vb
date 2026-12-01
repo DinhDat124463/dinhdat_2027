@@ -15,10 +15,14 @@ Public NotInheritable Class CoordinatorRequest
     Public ReadOnly Property History As IReadOnlyList(Of ChatMessage)
     Friend ReadOnly Property Documents As IReadOnlyList(Of ProjectDocument)
     Friend ReadOnly Property Images As List(Of ChatAttachment)
+    Friend ReadOnly Property Library As KnowledgeLibrary
+    ''' <summary>Company library documents, also listed in Documents under the same ids.</summary>
+    Friend ReadOnly Property LibraryDocuments As IReadOnlyList(Of LibraryDocument) = Array.Empty(Of LibraryDocument)()
     Private ReadOnly progressSink As Func(Of EmployeeProgress, Task)
 
     Friend Sub New(saved As ChatArchive, spaceId As Guid, chatId As Guid, messageId As Guid,
-                   Optional progressSink As Func(Of EmployeeProgress, Task) = Nothing)
+                   Optional progressSink As Func(Of EmployeeProgress, Task) = Nothing,
+                   Optional library As KnowledgeLibrary = Nothing)
         Me.progressSink = progressSink
         Dim space As ChatWorkspace = saved.Find_Workspace(spaceId)
         Dim chat As ChatConversation = space.Find_Chat(chatId)
@@ -40,6 +44,13 @@ Public NotInheritable Class CoordinatorRequest
         For Each attachment In attachments.Where(Function(item) item.ContentType = "application/pdf")
             availableDocuments.Add(New ProjectDocument(attachment.Id, attachment.FilePath, attachment.Name))
         Next
+        Me.Library = library
+        If library IsNot Nothing Then
+            LibraryDocuments = library.Documents
+            For Each document In LibraryDocuments
+                availableDocuments.Add(New ProjectDocument(document.Id, document.FullPath, document.Title))
+            Next
+        End If
         Documents = availableDocuments.AsReadOnly()
         Images = attachments.Where(Function(item) item.IsImage AndAlso IO.File.Exists(item.FilePath)).
             Reverse().Take(ChatAttachmentStore.MaximumPerMessage).Reverse().ToList()

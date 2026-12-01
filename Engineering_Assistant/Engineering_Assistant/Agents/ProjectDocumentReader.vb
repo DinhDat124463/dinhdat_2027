@@ -10,8 +10,11 @@ Friend NotInheritable Class DocumentPassage
     Public ReadOnly Document As ProjectDocument
     Public ReadOnly Page As Integer
     Public ReadOnly Text As String
+    ''' <summary>Clause number of a library passage, e.g. "6.2.3"; empty for project PDFs.</summary>
+    Public ReadOnly Clause As String
 
-    Friend Sub New(document As ProjectDocument, page As Integer, text As String)
+    Friend Sub New(document As ProjectDocument, page As Integer, text As String, Optional clause As String = "")
+        Me.Clause = If(clause, "")
         Me.Document = document
         Me.Page = page
         Me.Text = text

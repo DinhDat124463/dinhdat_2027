@@ -37,6 +37,18 @@ Bấm biểu tượng **kẹp giấy** cạnh model để chọn một hoặc nh
 
 ChatGPT nhận ảnh qua tham số `codex exec --image`; Claude nhận các khối ảnh qua đầu vào `stream-json` của Claude Code. Cả hai dùng phiên đăng nhập đang có. [Cấu trúc thông điệp ảnh của Claude](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode)
 
+## Thư viện kiến thức
+
+Thư viện là một thư mục chứa tiêu chuẩn (TCVN, QCVN…), mẫu thuyết minh và tài liệu tham khảo của công ty. Ứng dụng lập chỉ mục ngay trên máy; mỗi câu hỏi chỉ gửi vài đoạn liên quan nhất cho ChatGPT hoặc Claude, kèm số điều khoản và trang để kiểm tra lại.
+
+1. Bấm **Thư viện kiến thức → Đổi…** ở cuối thanh bên trái và chọn thư mục, ví dụ `D:\TCVN`. Thư mục con cũng được đọc.
+2. Chờ dòng trạng thái báo **… tài liệu sẵn sàng**. Di chuột lên nút để xem từng tài liệu và tình trạng của nó.
+3. Hỏi trong bất kỳ chat nào, ví dụ "Hệ số độ tin cậy tải trọng gió theo TCVN 2737?". Nhân viên Điều phối giao cho Nhân viên Phân tích hồ sơ tìm trong thư viện; câu trả lời kèm nguồn dạng `TCVN 2737:2023 · Điều 10.1.6 · Trang 28`.
+
+- Đọc PDF có lớp văn bản, TXT và MD. PDF scan được báo **cần OCR** và chưa dùng để trả lời.
+- Đặt số hiệu và năm trong tên tệp, ví dụ `TCVN 2737-2023 Tai trong.pdf` hoặc `TCVN 5574_2018.pdf`. Khi có nhiều bản của cùng tiêu chuẩn, bản cũ được đánh dấu **đã có bản mới hơn** và chỉ dùng khi được hỏi đúng bản đó.
+- Chỉ mục lưu ở tệp ẩn `.cea-index.json` trong thư mục thư viện để đồng nghiệp dùng chung không phải đọc lại; nếu thư mục chỉ đọc, chỉ mục được lưu riêng trên máy. Lần mở sau chỉ đọc lại tệp mới hoặc đã sửa. Sau khi thêm tài liệu, bấm nút **↻** cạnh thư viện.
+
 ## Lưu và tiếp tục hội thoại
 
 Ứng dụng tự lưu chat cá nhân, dự án và lịch sử chat của từng dự án vào cùng một tệp `history.json`. Các thao tác gửi tin, đổi tên và xoá được ghi ngay. Khi đóng cửa sổ bình thường, ứng dụng cũng lưu các bản nháp đang soạn.

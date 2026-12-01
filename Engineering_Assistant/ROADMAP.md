@@ -18,10 +18,12 @@ Mục tiêu: một trợ lý mà **kỹ sư kết cấu dám dùng kết quả �
 
 ## Giai đoạn 1 — Kho kiến thức local (đang làm)
 
-- [ ] **Thư viện công ty**: một thư mục chọn được trong app, chứa tiêu chuẩn (TCVN 5574, 2737, 9386, 10304…), mẫu thuyết minh, checklist kiểm tra.
-- [ ] **Lập chỉ mục local**: đọc PDF có lớp văn bản, tách theo trang và điều khoản, lưu chỉ mục cạnh thư viện; chỉ đọc lại tệp đã đổi.
-- [ ] **Tìm kiếm**: trả về các đoạn liên quan nhất kèm tài liệu, trang, điều khoản.
-- [ ] **Phiên bản**: nhận biết bản sửa đổi mới thay thế bản cũ; đánh dấu tiêu chuẩn hết hiệu lực.
+- [x] **Thư viện công ty**: một thư mục chọn được trong app, chứa tiêu chuẩn (TCVN 5574, 2737, 9386, 10304…), mẫu thuyết minh, checklist kiểm tra.
+- [x] **Lập chỉ mục local**: đọc PDF có lớp văn bản, tách theo trang và điều khoản, lưu chỉ mục cạnh thư viện; chỉ đọc lại tệp đã đổi.
+- [x] **Tìm kiếm**: trả về các đoạn liên quan nhất kèm tài liệu, trang, điều khoản.
+- [x] **Phiên bản**: nhận biết bản sửa đổi mới thay thế bản cũ (theo số hiệu và năm trong tên tệp).
+- [ ] **OCR** cho PDF scan (TCVN 5574:2018, TCVN 10304:2025 hiện chưa có lớp văn bản).
+- [ ] Kiểm tra đầu-cuối qua chat với ChatGPT / Claude bằng bộ câu hỏi chấm điểm.
 - Xong khi: hỏi "hệ số độ tin cậy tải trọng gió theo TCVN 2737" nhận được câu trả lời đúng, kèm điều khoản và trang.
 
 ## Giai đoạn 2 — Nhân viên Tra cứu tiêu chuẩn

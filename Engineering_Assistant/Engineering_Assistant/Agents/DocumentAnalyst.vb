@@ -23,8 +23,15 @@ Friend NotInheritable Class DocumentAnalyst
         If msg_error.Count > 0 Then Return result
 
         Dim passages As New List(Of DocumentPassage)
+        Dim library = request.LibraryDocuments.ToDictionary(Function(doc) doc.Id)
         For Each document In selected
             token.ThrowIfCancellationRequested()
+            Dim entry As LibraryDocument = Nothing
+            If library.TryGetValue(document.Id, entry) Then
+                ' Library documents are already indexed: search them instead of reading every page.
+                Execute_Work_Async_Ex_Search_Library(order, request, entry, document, passages, result)
+                Continue For
+            End If
             Await request.Report_Progress_Async(New EmployeeProgress With {
                 .EmployeeId = EmployeeCatalog.DocumentAnalystId,
                 .Message = EmployeeCatalog.DocumentAnalystName & " đang đọc «" & document.Name & "»."
@@ -51,7 +58,7 @@ Friend NotInheritable Class DocumentAnalyst
             .Message = EmployeeCatalog.DocumentAnalystName & " đang phân tích nội dung và kiểm tra nguồn trích dẫn."
         }).ConfigureAwait(False)
         Dim excerpts = passages.Select(Function(passage, index) New With {
-            .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .text = passage.Text})
+            .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .clause = passage.Clause, .text = passage.Text})
         Dim input = JObject.FromObject(New With {
             .stage = "analyze_documents", .task = order.Task, .expectedOutput = order.ExpectedOutput,
             .project = order.ProjectName, .passages = excerpts})
@@ -63,6 +70,21 @@ Friend NotInheritable Class DocumentAnalyst
         End Try
         Return result
     End Function
+
+    Private Shared Sub Execute_Work_Async_Ex_Search_Library(order As EmployeeWorkOrder, request As CoordinatorRequest,
+                                                            entry As LibraryDocument, document As ProjectDocument,
+                                                            passages As List(Of DocumentPassage), result As EmployeeWorkResult)
+        If entry.NeedsOcr Then
+            result.MissingInformation.Add("«" & document.Name & "» là bản scan chưa có lớp văn bản. Cần bản PDF có văn bản hoặc đã OCR.")
+            Return
+        End If
+        Dim query = order.Task & " " & String.Join(" ", order.Keywords)
+        Dim hits = request.Library.Search(query, {entry.Id}, limit:=6)
+        If hits.Count = 0 Then hits = request.Library.Search(String.Join(" ", order.Keywords), {entry.Id}, limit:=6)
+        For Each hit In hits
+            passages.Add(New DocumentPassage(document, hit.Chunk.Page, hit.Chunk.Text, hit.Chunk.Clause))
+        Next
+    End Sub
 
     Private Shared Function Execute_Work_Async_Ex_Validate_Order(order As EmployeeWorkOrder, request As CoordinatorRequest,
                                                                 msg_error As List(Of String)) As List(Of ProjectDocument)
@@ -110,7 +132,7 @@ Friend NotInheritable Class DocumentAnalyst
             End If
             cited.Add(source.Document.Id)
             sources.Add(New EmployeeEvidence With {
-                .DocumentId = source.Document.Id, .DocumentName = source.Document.Name, .Page = source.Page, .Quote = quote
+                .DocumentId = source.Document.Id, .DocumentName = source.Document.Name, .Page = source.Page, .Clause = source.Clause, .Quote = quote
             })
         Next
         Dim sufficient = CBool(analysis("sufficient"))

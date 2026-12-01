@@ -108,6 +108,7 @@
     <Content Include="Agents\CoordinatorInstructions.md;Agents\route.schema.json;Agents\evidence.schema.json;Agents\compose.schema.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Compile Include="Knowledge\KnowledgeLibrary.vb" />
     <Compile Include="Storage\ChatHistoryStore.vb" />
     <Compile Include="Storage\ChatAttachmentStore.vb" />
     <Compile Include="Storage\ChatStorageLocation.vb" />

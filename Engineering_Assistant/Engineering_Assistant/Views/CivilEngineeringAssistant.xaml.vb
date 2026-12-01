@@ -23,6 +23,7 @@ Public Class CivilEngineeringAssistant
     Private pendingReplyCount As Integer
     Private ReadOnly pendingTurns As New Dictionary(Of Guid, (Folder As String, ChatId As Guid))
     Private closeAfterReplies As Boolean
+    Private ReadOnly library As KnowledgeLibrary
 
     Public Sub New()
         Me.New(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CivilEngineeringAssistant"))
@@ -41,6 +42,9 @@ Public Class CivilEngineeringAssistant
         teamActiveCount.Text = active.Count.ToString()
         teamTotalCount.Text = "/" & EmployeeCatalog.Employees.Count.ToString()
         teamSummary.Text = active.Count.ToString() & " hoạt động · " & (EmployeeCatalog.Employees.Count - active.Count).ToString() & " sắp có"
+        library = New KnowledgeLibrary(historyDirectory)
+        Dim libraryFolder = library.Read_Saved_Folder()
+        If libraryFolder IsNot Nothing Then AddHandler Loaded, Async Sub() Await Index_Library_Async(libraryFolder)
         aiSettingsPath = Path.Combine(historyDirectory, "ai-settings.json")
         Load_AI_Settings()
         Width = Math.Min(Width, SystemParameters.WorkArea.Width)
@@ -367,7 +371,7 @@ Public Class CivilEngineeringAssistant
         Dim saved As ChatArchive = Save_Changes(Sub(data) data.Append_Message(spaceId, chatId, isNew, message, msg_error))
         If saved Is Nothing Then Return
         Dim request As New CoordinatorRequest(saved, spaceId, chatId, message.Id,
-            Function(progress) Save_Turn_Progress_Async(originFolder, spaceId, chatId, message.Id, progress))
+            Function(progress) Save_Turn_Progress_Async(originFolder, spaceId, chatId, message.Id, progress), library)
         pendingTurns.Add(message.Id, (originFolder, chatId))
         Open_Saved_History(saved, spaceId, chatId)
         requestInput.Focus()
@@ -682,6 +686,69 @@ Public Class CivilEngineeringAssistant
             msg_error.Add("Không thể chọn thư mục lưu chat." & Environment.NewLine & ex.Message)
             Show_History_Error(msg_error)
         End Try
+    End Sub
+
+    Private Async Sub Choose_Library_Folder(sender As Object, e As RoutedEventArgs)
+        Dim selected As String
+        Try
+            selected = kcs_common.clsFunc.Get_Select_Path()
+            If String.IsNullOrEmpty(selected) Then Return
+            library.Save_Folder(selected)
+        Catch ex As Exception
+            ToastService.Show(Me, "Không thể chọn thư viện kiến thức." & Environment.NewLine & ex.Message, ToastService.ENUM_ToastType.Error)
+            Return
+        End Try
+        Await Index_Library_Async(selected)
+    End Sub
+
+    Private Async Sub Refresh_Library(sender As Object, e As RoutedEventArgs)
+        If library.Folder IsNot Nothing Then Await Index_Library_Async(library.Folder)
+    End Sub
+
+    ''' <summary>Indexes the library in the background; only new or changed files are read again.</summary>
+    Private Async Function Index_Library_Async(folder As String) As Task
+        chooseLibraryFolder.IsEnabled = False
+        refreshLibrary.IsEnabled = False
+        libraryStatus.Text = "Đang lập chỉ mục…"
+        libraryStatus.Foreground = DirectCast(FindResource("Ui_TextMuted"), Brush)
+        Dim progress As New Progress(Of String)(Sub(text) libraryStatus.Text = text)
+        Try
+            Await library.Refresh_Async(folder, progress, windowLifetime.Token)
+            Show_Library_Status()
+        Catch ex As OperationCanceledException
+            Return
+        Catch ex As Exception
+            libraryStatus.Text = "Không lập được chỉ mục"
+            libraryStatus.Foreground = DirectCast(FindResource("KCS_DangerDarkColor"), Brush)
+            chooseLibraryFolder.ToolTip = folder & Environment.NewLine & ex.Message
+        Finally
+            chooseLibraryFolder.IsEnabled = True
+            refreshLibrary.IsEnabled = library.Folder IsNot Nothing
+        End Try
+    End Function
+
+    Private Sub Show_Library_Status()
+        Dim documents = library.Documents
+        Dim readable = documents.Where(Function(doc) doc.Chunks.Count > 0).ToList()
+        Dim scanned = documents.Where(Function(doc) doc.NeedsOcr).ToList()
+        Dim failed = documents.Where(Function(doc) doc.ReadError.Length > 0).ToList()
+        Dim status = readable.Count.ToString() & " tài liệu sẵn sàng"
+        If scanned.Count > 0 Then status &= " · " & scanned.Count.ToString() & " cần OCR"
+        If failed.Count > 0 Then status &= " · " & failed.Count.ToString() & " lỗi đọc"
+        libraryStatus.Text = status
+        libraryStatus.Foreground = DirectCast(FindResource(If(scanned.Count + failed.Count > 0, "KCS_WarningDarkColor", "Ui_TextMuted")), Brush)
+
+        Dim tip As New System.Text.StringBuilder(library.Folder)
+        For Each doc In readable
+            tip.AppendLine().Append("✓ ").Append(doc.Title).Append(If(doc.Superseded, " (đã có bản mới hơn)", ""))
+        Next
+        For Each doc In scanned
+            tip.AppendLine().Append("⚠ ").Append(doc.Title).Append(" — bản scan, cần OCR")
+        Next
+        For Each doc In failed
+            tip.AppendLine().Append("✗ ").Append(doc.Title).Append(" — ").Append(doc.ReadError)
+        Next
+        chooseLibraryFolder.ToolTip = tip.ToString()
     End Sub
 
     Private Sub Switch_History_Folder(selected As String, openExisting As Boolean)

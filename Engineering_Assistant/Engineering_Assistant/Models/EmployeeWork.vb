@@ -20,12 +20,14 @@ Public NotInheritable Class EmployeeEvidence
     Public Property DocumentId As Guid
     Public Property DocumentName As String
     Public Property Page As Integer
+    Public Property Clause As String = String.Empty
     Public Property Quote As String
 
     <JsonIgnore>
     Public ReadOnly Property DisplayText As String
         Get
-            Return DocumentName & " · Trang " & Page.ToString() & " — «" & Quote & "»"
+            Dim location = DocumentName & If(String.IsNullOrEmpty(Clause), "", " · Điều " & Clause) & " · Trang " & Page.ToString()
+            Return location & " — «" & Quote & "»"
         End Get
     End Property
 End Class

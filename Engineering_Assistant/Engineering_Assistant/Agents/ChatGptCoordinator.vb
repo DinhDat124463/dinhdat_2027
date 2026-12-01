@@ -36,7 +36,15 @@ Friend NotInheritable Class ChatGptCoordinator
         Dim previous = request.History.Select(Function(message) New With {
             .role = message.Role, .text = message.Text, .attachments = ChatAttachmentStore.Read_Context(message.Attachments, request.Images),
             .illustration = message.IsExampleReply OrElse message.AgentName = ChatMessage.TestAgentName})
-        Dim documents = request.Documents.Select(Function(doc) New With {.id = doc.Id, .name = doc.Name})
+        Dim library = request.LibraryDocuments.ToDictionary(Function(doc) doc.Id)
+        Dim documents = request.Documents.Select(
+            Function(doc)
+                Dim entry As LibraryDocument = Nothing
+                If Not library.TryGetValue(doc.Id, entry) Then Return JObject.FromObject(New With {.id = doc.Id, .name = doc.Name, .source = "project"})
+                Return JObject.FromObject(New With {
+                    .id = doc.Id, .name = doc.Name, .source = "library", .standard = entry.Code, .year = entry.Year,
+                    .superseded = entry.Superseded, .needsOcr = entry.NeedsOcr})
+            End Function)
         Dim available = EmployeeCatalog.Employees.Where(Function(employee) employee.Enabled AndAlso employees.ContainsKey(employee.Id))
         Dim catalog = available.Select(Function(employee) New With {
             .id = employee.Id, .name = employee.Name, .mission = employee.Mission, .tools = employee.Tools})
