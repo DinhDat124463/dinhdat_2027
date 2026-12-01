@@ -41,6 +41,7 @@ Friend NotInheritable Class ChatHistoryStore
                     history = ChatArchive.Create_Initial()
                 End Try
 
+                If Not ChatAttachmentStore.Resolve_Paths(history, Path.GetDirectoryName(historyPath), msg_error) Then Return Nothing
                 Dim hasDrafts As Boolean = drafts IsNot Nothing AndAlso drafts.Count > 0
                 If hasDrafts Then history.Apply_Drafts(drafts)
                 Dim changed As Boolean = change IsNot Nothing AndAlso change(history)
@@ -56,7 +57,8 @@ Friend NotInheritable Class ChatHistoryStore
         End Try
     End Function
 
-    Friend Function Save_Reply(spaceId As Guid, chatId As Guid, reply As ChatMessage, msg_error As List(Of String)) As ChatMessage
+    Friend Function Save_Reply(spaceId As Guid, chatId As Guid, reply As ChatMessage, msg_error As List(Of String),
+                               Optional completion As EmployeeProgress = Nothing) As ChatMessage
         msg_error.Clear()
         Dim recorded As ChatMessage = Nothing
         Dim saved As ChatArchive = Update_History(Nothing,
@@ -64,7 +66,23 @@ Friend NotInheritable Class ChatHistoryStore
                 Dim chat As ChatConversation = archive.Find_Workspace(spaceId)?.Find_Chat(chatId)
                 If chat Is Nothing Then Return False
                 recorded = chat.Record_Reply(reply)
+                If recorded Is reply AndAlso completion IsNot Nothing Then chat.Record_Progress(reply.InReplyTo.Value, completion)
                 Return recorded Is reply
+            End Function, msg_error)
+        If saved Is Nothing Then Return Nothing
+        Return recorded
+    End Function
+
+    Friend Function Save_Progress(spaceId As Guid, chatId As Guid, messageId As Guid, progress As EmployeeProgress,
+                                  msg_error As List(Of String)) As EmployeeProgress
+        msg_error.Clear()
+        Dim recorded As EmployeeProgress = Nothing
+        Dim saved = Update_History(Nothing,
+            Function(archive)
+                Dim chat = archive.Find_Workspace(spaceId)?.Find_Chat(chatId)
+                If chat Is Nothing Then Return False
+                recorded = chat.Record_Progress(messageId, progress)
+                Return recorded Is progress
             End Function, msg_error)
         If saved Is Nothing Then Return Nothing
         Return recorded
@@ -78,7 +96,9 @@ Friend NotInheritable Class ChatHistoryStore
                     msg_error.Add("Thư mục đích đã có history.json. Chọn lại thư mục để mở lịch sử đó.")
                     Return Nothing
                 End If
+                ChatAttachmentStore.Copy_Attachments(history, Path.GetDirectoryName(historyPath))
                 Write_Text_Atomically(historyPath, clsFunc_JSON.JSON_Convert_Class_to_String(history), createNew:=True)
+                ChatAttachmentStore.Resolve_Paths(history, Path.GetDirectoryName(historyPath), msg_error)
                 Return history
             End Using
         Catch ex As Exception

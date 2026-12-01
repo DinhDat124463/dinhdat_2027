@@ -5,7 +5,10 @@
     "action": { "type": "string", "enum": ["answer", "clarify", "delegate"] },
     "text": { "type": "string" },
     "documentIds": { "type": "array", "items": { "type": "string" } },
-    "keywords": { "type": "array", "items": { "type": "string" } }
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "employeeId": { "type": "string" },
+    "task": { "type": "string" },
+    "expectedOutput": { "type": "string" }
   },
-  "required": ["action", "text", "documentIds", "keywords"]
+  "required": ["action", "text", "documentIds", "keywords", "employeeId", "task", "expectedOutput"]
 }

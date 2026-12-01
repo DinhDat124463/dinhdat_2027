@@ -1,0 +1,137 @@
+Option Strict On
+
+Imports System.Threading
+Imports Newtonsoft.Json.Linq
+
+Friend NotInheritable Class DocumentAnalyst
+    Implements ISpecialistEmployee
+
+    Private ReadOnly account As CodexAccountClient
+
+    Friend Sub New(account As CodexAccountClient)
+        Me.account = account
+    End Sub
+
+    Public Async Function Execute_Work_Async(order As EmployeeWorkOrder, request As CoordinatorRequest,
+                                             token As CancellationToken) As Task(Of EmployeeWorkResult) Implements ISpecialistEmployee.Execute_Work_Async
+        Dim result As New EmployeeWorkResult With {
+            .WorkOrderId = order.Id, .EmployeeId = EmployeeCatalog.DocumentAnalystId, .Status = "failed"
+        }
+        Dim msg_error As List(Of String) = result.Errors
+        msg_error.Clear()
+        Dim selected = Execute_Work_Async_Ex_Validate_Order(order, request, msg_error)
+        If msg_error.Count > 0 Then Return result
+
+        Dim passages As New List(Of DocumentPassage)
+        For Each document In selected
+            token.ThrowIfCancellationRequested()
+            Await request.Report_Progress_Async(New EmployeeProgress With {
+                .EmployeeId = EmployeeCatalog.DocumentAnalystId,
+                .Message = EmployeeCatalog.DocumentAnalystName & " đang đọc «" & document.Name & "»."
+            }).ConfigureAwait(False)
+            Dim readErrors As New List(Of String)
+            Dim found = Await Task.Run(
+                Function() ProjectDocumentReader.Read_Passages({document}, order.Keywords.ToArray(), readErrors, token, result.MissingInformation),
+                token).ConfigureAwait(False)
+            passages.AddRange(found)
+            msg_error.AddRange(readErrors)
+        Next
+        If msg_error.Count > 0 Then
+            result.Summary = "Có hồ sơ chưa đọc được."
+            Return result
+        End If
+        If result.MissingInformation.Count > 0 Then
+            result.Status = "needs_information"
+            result.Summary = "Cần bổ sung văn bản đọc được cho các hồ sơ đã giao."
+            Return result
+        End If
+
+        Await request.Report_Progress_Async(New EmployeeProgress With {
+            .EmployeeId = EmployeeCatalog.DocumentAnalystId,
+            .Message = EmployeeCatalog.DocumentAnalystName & " đang phân tích nội dung và kiểm tra nguồn trích dẫn."
+        }).ConfigureAwait(False)
+        Dim excerpts = passages.Select(Function(passage, index) New With {
+            .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .text = passage.Text})
+        Dim input = JObject.FromObject(New With {
+            .stage = "analyze_documents", .task = order.Task, .expectedOutput = order.ExpectedOutput,
+            .project = order.ProjectName, .passages = excerpts})
+        Try
+            Dim analysis = Await account.Ask_Async(input, "evidence.schema.json", token).ConfigureAwait(False)
+            Execute_Work_Async_Ex_Validate_Evidence(analysis, passages, selected, result)
+        Catch ex As Exception When Not TypeOf ex Is OperationCanceledException
+            msg_error.Add("Chưa hoàn tất phân tích hồ sơ. " & ex.Message)
+        End Try
+        Return result
+    End Function
+
+    Private Shared Function Execute_Work_Async_Ex_Validate_Order(order As EmployeeWorkOrder, request As CoordinatorRequest,
+                                                                msg_error As List(Of String)) As List(Of ProjectDocument)
+        Dim selected As New List(Of ProjectDocument)
+        If order.AssigneeId <> EmployeeCatalog.DocumentAnalystId OrElse order.RequesterId <> EmployeeCatalog.CoordinatorId OrElse
+           Not order.ProjectId.Equals(request.ProjectId) OrElse
+           order.ChatId <> request.ChatId OrElse order.MessageId <> request.CurrentMessage.Id OrElse
+           String.IsNullOrWhiteSpace(order.Task) OrElse String.IsNullOrWhiteSpace(order.ExpectedOutput) OrElse order.Documents.Count = 0 Then
+            msg_error.Add("Phiếu giao việc chưa khớp yêu cầu, dự án hoặc nhân viên phụ trách.")
+            Return selected
+        End If
+        For Each reference In order.Documents
+            Dim document = request.Documents.FirstOrDefault(Function(doc) doc.Id = reference.Id)
+            If document Is Nothing Then
+                msg_error.Add("Hồ sơ trong phiếu giao việc nằm ngoài phạm vi của đoạn chat.")
+                Return selected
+            End If
+            If Not selected.Contains(document) Then selected.Add(document)
+        Next
+        Return selected
+    End Function
+
+    Private Shared Sub Execute_Work_Async_Ex_Validate_Evidence(analysis As JObject, passages As List(Of DocumentPassage),
+                                                              selected As List(Of ProjectDocument), result As EmployeeWorkResult)
+        Dim msg_error As List(Of String) = result.Errors
+        msg_error.Clear()
+        Dim cited As New HashSet(Of Guid)
+        Dim sources As New List(Of EmployeeEvidence)
+        For Each citation In DirectCast(analysis("citations"), JArray)
+            Dim sourceNumber As Integer
+            If Not Integer.TryParse(CStr(citation("source")), sourceNumber) OrElse sourceNumber < 1 OrElse sourceNumber > passages.Count Then
+                msg_error.Add("Chưa xác minh được mã nguồn của trích dẫn.")
+                Return
+            End If
+            Dim source = passages(sourceNumber - 1)
+            Dim rawQuote = CStr(citation("quote"))
+            If String.IsNullOrWhiteSpace(rawQuote) Then
+                msg_error.Add("Nhân viên Phân tích hồ sơ chưa cung cấp đoạn trích.")
+                Return
+            End If
+            Dim quote = ProjectDocumentReader.Normalize_Text(rawQuote)
+            If Not source.Text.Contains(quote) Then
+                msg_error.Add("Trích dẫn chưa khớp văn bản trên trang PDF.")
+                Return
+            End If
+            cited.Add(source.Document.Id)
+            sources.Add(New EmployeeEvidence With {
+                .DocumentId = source.Document.Id, .DocumentName = source.Document.Name, .Page = source.Page, .Quote = quote
+            })
+        Next
+        Dim sufficient = CBool(analysis("sufficient"))
+        If sufficient AndAlso selected.Any(Function(doc) Not cited.Contains(doc.Id)) Then
+            msg_error.Add("Chưa dẫn đủ nguồn cho các hồ sơ được giao.")
+            Return
+        End If
+        Dim summary = CStr(analysis("text"))
+        If String.IsNullOrWhiteSpace(summary) Then
+            msg_error.Add("Nhân viên Phân tích hồ sơ chưa trả nội dung phân tích.")
+            Return
+        End If
+        result.Summary = summary.Trim()
+        result.Sources = sources
+        If sufficient Then
+            result.Status = "completed"
+        Else
+            result.Status = "needs_information"
+            result.MissingInformation = DirectCast(analysis("missingInformation"), JArray).Values(Of String)().
+                Where(Function(item) Not String.IsNullOrWhiteSpace(item)).ToList()
+            If result.MissingInformation.Count = 0 Then result.MissingInformation.Add("Cần bổ sung hồ sơ chứa dữ kiện được hỏi.")
+        End If
+    End Sub
+End Class

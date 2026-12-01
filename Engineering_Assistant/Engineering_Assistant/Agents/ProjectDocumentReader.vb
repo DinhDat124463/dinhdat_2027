@@ -20,7 +20,8 @@ End Class
 
 Friend NotInheritable Class ProjectDocumentReader
     Friend Shared Function Read_Passages(documents As IEnumerable(Of ProjectDocument), terms As String(),
-                                         msg_error As List(Of String), token As CancellationToken) As List(Of DocumentPassage)
+                                         msg_error As List(Of String), token As CancellationToken,
+                                         Optional missingInformation As List(Of String) = Nothing) As List(Of DocumentPassage)
         msg_error.Clear()
         Dim found As New List(Of DocumentPassage)
         For Each document As ProjectDocument In documents
@@ -47,7 +48,14 @@ Friend NotInheritable Class ProjectDocumentReader
                         End While
                     Next
                 End Using
-                If best.Count = 0 Then msg_error.Add("PDF «" & document.Name & "» chưa có lớp văn bản đọc được. Hãy dùng bản PDF có văn bản hoặc đã OCR.")
+                If best.Count = 0 Then
+                    Dim missing = "PDF «" & document.Name & "» chưa có lớp văn bản đọc được. Hãy dùng bản PDF có văn bản hoặc đã OCR."
+                    If missingInformation Is Nothing Then
+                        msg_error.Add(missing)
+                    Else
+                        missingInformation.Add(missing)
+                    End If
+                End If
                 found.AddRange(best.Select(Function(entry) entry.Passage))
             Catch ex As Exception When Not TypeOf ex Is OperationCanceledException
                 msg_error.Add("Không đọc được PDF «" & document.Name & "». Kiểm tra lại tệp gốc và quyền mở tệp.")

@@ -47,6 +47,9 @@ Public Class ChatArchive
                 For Each message As ChatMessage In chat.Messages
                     If message Is Nothing OrElse Not ids.Add(message.Id) Then Return False
                     If message.Role <> ChatMessage.UserRole AndAlso message.Role <> ChatMessage.AssistantRole Then Return False
+                    For Each progress In message.Progress
+                        If progress Is Nothing OrElse Not ids.Add(progress.Id) OrElse String.IsNullOrWhiteSpace(progress.Message) Then Return False
+                    Next
                 Next
             Next
         Next
@@ -123,8 +126,10 @@ Public Class ChatArchive
         Dim chat As ChatConversation
         If isNew Then
             chat = New ChatConversation With {.Id = chatId, .Title = message.Text.Split({ControlChars.Cr, ControlChars.Lf}, 2)(0)}
+            If String.IsNullOrWhiteSpace(chat.Title) AndAlso message.Attachments.Count > 0 Then chat.Title = message.Attachments(0).Name
             space.Chats.Insert(0, chat)
             space.PendingChat.Draft = String.Empty
+            space.PendingChat.DraftAttachments.Clear()
         Else
             chat = Find_Saved_Chat(space, chatId, msg_error)
             If chat Is Nothing Then Return
@@ -133,6 +138,30 @@ Public Class ChatArchive
         End If
         chat.Messages.Add(message)
         chat.Draft = String.Empty
+        chat.DraftAttachments.Clear()
+    End Sub
+
+    Friend Sub Change_Draft_Attachments(spaceId As Guid, chatId As Guid, additions As IEnumerable(Of ChatAttachment),
+                                       removeId As Guid, msg_error As List(Of String))
+        msg_error.Clear()
+        Dim space = Find_Workspace(spaceId)
+        Dim chat = space?.Find_Chat(chatId)
+        If space IsNot Nothing AndAlso space.PendingChat.Id = chatId Then chat = space.PendingChat
+        If chat Is Nothing Then
+            msg_error.Add("Đoạn chat này không còn trong lịch sử.")
+            Return
+        End If
+        Dim removed = chat.DraftAttachments.FirstOrDefault(Function(item) item.Id = removeId)
+        If removed IsNot Nothing Then chat.DraftAttachments.Remove(removed)
+        If additions Is Nothing Then Return
+        Dim items = additions.ToList()
+        If chat.DraftAttachments.Count + items.Count > ChatAttachmentStore.MaximumPerMessage Then
+            msg_error.Add("Mỗi tin nhắn đính kèm tối đa 10 tệp.")
+            Return
+        End If
+        For Each attachment In items
+            chat.DraftAttachments.Add(attachment)
+        Next
     End Sub
 
     Friend Sub Rename_Chat(spaceId As Guid, chatId As Guid, title As String, msg_error As List(Of String))

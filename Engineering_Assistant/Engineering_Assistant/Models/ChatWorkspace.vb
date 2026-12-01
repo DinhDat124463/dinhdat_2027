@@ -56,18 +56,21 @@ End Class
 Public NotInheritable Class ProjectDocument
     Public ReadOnly Property Id As Guid
     Public ReadOnly Property FilePath As String
+    Public ReadOnly Property DisplayName As String
 
     <JsonIgnore>
     Public ReadOnly Property Name As String
         Get
+            If Not String.IsNullOrWhiteSpace(DisplayName) Then Return DisplayName
             Return IO.Path.GetFileName(FilePath)
         End Get
     End Property
 
     <JsonConstructor>
-    Public Sub New(id As Guid, filePath As String)
+    Public Sub New(id As Guid, filePath As String, Optional displayName As String = Nothing)
         Me.Id = id
         Me.FilePath = filePath
+        Me.DisplayName = displayName
     End Sub
 End Class
 
@@ -76,6 +79,7 @@ Public Class ChatConversation
     Public Property Id As Guid = Guid.NewGuid()
     Public Property Title As String
     Public Property Draft As String = String.Empty
+    Public ReadOnly Property DraftAttachments As New ObservableCollection(Of ChatAttachment)
     <JsonProperty(Required:=Required.Always)>
     Public ReadOnly Property Messages As New ObservableCollection(Of ChatMessage)
 
@@ -90,9 +94,54 @@ Public Class ChatConversation
         Messages.Insert(Messages.IndexOf(source) + 1, reply)
         Return reply
     End Function
+
+    Friend Function Record_Progress(messageId As Guid, progress As EmployeeProgress) As EmployeeProgress
+        Dim source = Messages.FirstOrDefault(Function(message) message.Id = messageId AndAlso message.Role = ChatMessage.UserRole)
+        If source Is Nothing Then Return Nothing
+        Dim existing = source.Progress.FirstOrDefault(Function(item) item.Id = progress.Id)
+        If existing IsNot Nothing Then Return existing
+        If source.Progress.Any(Function(item) item.State <> "running") Then Return Nothing
+        source.Progress.Add(progress)
+        Return progress
+    End Function
 End Class
 
 Public Class ChatMessage
+    Implements System.ComponentModel.INotifyPropertyChanged
+
+    Public Event PropertyChanged As System.ComponentModel.PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
+    Public ReadOnly Property Progress As New ObservableCollection(Of EmployeeProgress)
+    Public ReadOnly Property Attachments As New ObservableCollection(Of ChatAttachment)
+    Private processing As Boolean
+
+    <JsonIgnore>
+    Public Property IsProcessing As Boolean
+        Get
+            Return processing
+        End Get
+        Set(value As Boolean)
+            If processing = value Then Return
+            processing = value
+            RaiseEvent PropertyChanged(Me, New System.ComponentModel.PropertyChangedEventArgs(NameOf(ProgressSummary)))
+        End Set
+    End Property
+
+    <JsonIgnore>
+    Public ReadOnly Property HasProgress As Boolean
+        Get
+            Return Progress.Count > 0
+        End Get
+    End Property
+
+    <JsonIgnore>
+    Public ReadOnly Property ProgressSummary As String
+        Get
+            If Progress.Count = 0 Then Return String.Empty
+            Dim last = Progress.Last()
+            If Not IsProcessing AndAlso last.State = "running" Then Return "Lần cập nhật cuối · " & last.Message
+            Return last.Message
+        End Get
+    End Property
     Public Const UserRole As String = "user"
     Public Const AssistantRole As String = "assistant"
 
@@ -118,6 +167,11 @@ Public Class ChatMessage
         Me.IsExampleReply = isExampleReply
         Me.InReplyTo = inReplyTo
         If role = AssistantRole AndAlso Not isExampleReply Then Me.AgentName = If(agentName, TestAgentName)
+        AddHandler Progress.CollectionChanged,
+            Sub()
+                RaiseEvent PropertyChanged(Me, New System.ComponentModel.PropertyChangedEventArgs(NameOf(HasProgress)))
+                RaiseEvent PropertyChanged(Me, New System.ComponentModel.PropertyChangedEventArgs(NameOf(ProgressSummary)))
+            End Sub
     End Sub
 
     Public Const TestAgentName As String = "Agent điều phối · Bản thử"

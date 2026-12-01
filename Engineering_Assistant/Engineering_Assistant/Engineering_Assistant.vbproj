@@ -96,16 +96,22 @@
     </Compile>
     <Compile Include="Models\ChatWorkspace.vb" />
     <Compile Include="Models\ChatArchive.vb" />
+    <Compile Include="Models\ChatAttachment.vb" />
+    <Compile Include="Models\EmployeeWork.vb" />
+    <Compile Include="Agents\EmployeeCatalog.vb" />
+    <Compile Include="Agents\DocumentAnalyst.vb" />
     <Compile Include="Agents\IChatCoordinator.vb" />
     <Compile Include="Agents\TestChatCoordinator.vb" />
     <Compile Include="Agents\CodexAccountClient.vb" />
     <Compile Include="Agents\ChatGptCoordinator.vb" />
     <Compile Include="Agents\ProjectDocumentReader.vb" />
-    <Content Include="Agents\CoordinatorInstructions.md;Agents\route.schema.json;Agents\evidence.schema.json">
+    <Content Include="Agents\CoordinatorInstructions.md;Agents\route.schema.json;Agents\evidence.schema.json;Agents\compose.schema.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Compile Include="Storage\ChatHistoryStore.vb" />
+    <Compile Include="Storage\ChatAttachmentStore.vb" />
     <Compile Include="Storage\ChatStorageLocation.vb" />
+    <Compile Include="Views\EmployeeLookupConverter.vb" />
     <Compile Include="Views\CivilEngineeringAssistant.xaml.vb">
       <DependentUpon>CivilEngineeringAssistant.xaml</DependentUpon>
       <SubType>Code</SubType>

@@ -21,7 +21,7 @@ Public Class CivilEngineeringAssistant
     Private updatingNavigation As Boolean
     Private editingProjectId As Guid
     Private pendingReplyCount As Integer
-    Private ReadOnly pendingChats As New HashSet(Of Guid)
+    Private ReadOnly pendingTurns As New Dictionary(Of Guid, (Folder As String, ChatId As Guid))
     Private closeAfterReplies As Boolean
 
     Public Sub New()
@@ -35,6 +35,12 @@ Public Class CivilEngineeringAssistant
     Friend Sub New(historyDirectory As String, coordinator As IChatCoordinator)
         Me.coordinator = coordinator
         InitializeComponent()
+        employeeRoster.ItemsSource = EmployeeCatalog.Employees
+        Dim active = EmployeeCatalog.Employees.Where(Function(employee) employee.Enabled).ToList()
+        activeRoster.ItemsSource = active
+        teamActiveCount.Text = active.Count.ToString()
+        teamTotalCount.Text = "/" & EmployeeCatalog.Employees.Count.ToString()
+        teamSummary.Text = active.Count.ToString() & " hoạt động · " & (EmployeeCatalog.Employees.Count - active.Count).ToString() & " sắp có"
         aiSettingsPath = Path.Combine(historyDirectory, "ai-settings.json")
         Load_AI_Settings()
         Width = Math.Min(Width, SystemParameters.WorkArea.Width)
@@ -115,6 +121,13 @@ Public Class CivilEngineeringAssistant
             chatTitle.Text = If(String.IsNullOrWhiteSpace(chat.Title), "Cuộc trò chuyện mới", chat.Title)
             requestInput.Text = chat.Draft
             requestInput.CaretIndex = requestInput.Text.Length
+            draftAttachmentList.ItemsSource = chat.DraftAttachments
+            If chat.DraftAttachments.Count > 0 Then
+                attachmentPreview.Visibility = Visibility.Visible
+            Else
+                attachmentPreview.Visibility = Visibility.Collapsed
+            End If
+            sendMessage.IsEnabled = Not String.IsNullOrWhiteSpace(chat.Draft) OrElse chat.DraftAttachments.Count > 0
             Open_Chat_Ex_Place_Composer(chat.Messages.Count = 0)
         Finally
             updatingNavigation = False
@@ -125,11 +138,40 @@ Public Class CivilEngineeringAssistant
     End Sub
 
     Private Sub Update_Reply_Indicator()
-        If currentChat IsNot Nothing AndAlso pendingChats.Contains(currentChat.Id) Then
+        If currentChat Is Nothing Then Return
+        Dim folder = historyStore.CurrentFolder
+        For Each message In currentChat.Messages
+            Dim turn As (Folder As String, ChatId As Guid) = (Nothing, Guid.Empty)
+            message.IsProcessing = pendingTurns.TryGetValue(message.Id, turn) AndAlso String.Equals(turn.Folder, folder, StringComparison.OrdinalIgnoreCase)
+        Next
+        If pendingTurns.Values.Any(Function(turn) turn.ChatId = currentChat.Id AndAlso String.Equals(turn.Folder, folder, StringComparison.OrdinalIgnoreCase)) Then
             replyIndicator.Visibility = Visibility.Visible
         Else
             replyIndicator.Visibility = Visibility.Collapsed
         End If
+    End Sub
+
+    Private Sub Format_Progress_Text(sender As Object, e As RoutedEventArgs)
+        Dim label = DirectCast(sender, TextBlock)
+        Dim text = TryCast(label.Tag, String)
+        If text Is Nothing Then Return
+        Dim progress = TryCast(label.DataContext, EmployeeProgress)
+        Dim message = TryCast(label.DataContext, ChatMessage)
+        If message IsNot Nothing Then progress = message.Progress.LastOrDefault()
+        Dim needsInformation As Boolean = progress IsNot Nothing AndAlso progress.State = "needs_information"
+        Dim pattern = "(" & System.Text.RegularExpressions.Regex.Escape(EmployeeCatalog.CoordinatorName) & "|chờ bạn bổ sung thông tin\.?)"
+        Dim parts = System.Text.RegularExpressions.Regex.Split(text, pattern)
+        label.Inlines.Clear()
+        For Each part In parts
+            Dim run As New Documents.Run(part)
+            If part = EmployeeCatalog.CoordinatorName Then run.FontWeight = FontWeights.Bold
+            If needsInformation AndAlso part.StartsWith("chờ bạn bổ sung thông tin", StringComparison.Ordinal) Then
+                run.Foreground = DirectCast(label.FindResource("KCS_DangerDarkColor"), Brush)
+                run.FontWeight = FontWeights.Bold
+                run.FontSize = 14
+            End If
+            label.Inlines.Add(run)
+        Next
     End Sub
 
     Private Sub Use_Suggestion(sender As Object, e As RoutedEventArgs)
@@ -189,6 +231,7 @@ Public Class CivilEngineeringAssistant
     Private Sub Update_Message_Input(sender As Object, e As TextChangedEventArgs)
         Dim text As String = requestInput.Text
         sendMessage.IsEnabled = Not String.IsNullOrWhiteSpace(text)
+        If currentChat IsNot Nothing AndAlso currentChat.DraftAttachments.Count > 0 Then sendMessage.IsEnabled = True
         If text.Length = 0 Then
             inputHint.Visibility = Visibility.Visible
         Else
@@ -202,6 +245,77 @@ Public Class CivilEngineeringAssistant
                 dirtyDrafts(currentChat.Id) = text
             End If
         End If
+    End Sub
+
+    Private Sub Choose_Attachments(sender As Object, e As RoutedEventArgs)
+        msg_error.Clear()
+        Try
+            Dim selected = kcs_common.clsFunc.Get_Open_File_Dialog("Tệp đính kèm (PDF, ảnh, văn bản)", ChatAttachmentStore.SupportedExtensions, isMultiSelect:=True)
+            If String.IsNullOrEmpty(selected) Then Return
+            Dim files = kcs_common.clsFunc_JSON.JSON_Convert_StringToClass(Of List(Of String))(selected)
+            Add_Attachment_Files(files)
+        Catch ex As Exception
+            msg_error.Add("Không thể chọn tệp đính kèm. " & ex.Message)
+            Show_History_Error(msg_error)
+        End Try
+    End Sub
+
+    Private Sub Add_Attachment_Files(files As IEnumerable(Of String))
+        Dim additions As New List(Of ChatAttachment)
+        Dim errors As New List(Of String)
+        Dim msg_error As New List(Of String)
+        msg_error.Clear()
+        For Each filePath In files
+            If currentChat.DraftAttachments.Count + additions.Count >= ChatAttachmentStore.MaximumPerMessage Then
+                errors.Add("Mỗi tin nhắn đính kèm tối đa 10 tệp.")
+                Exit For
+            End If
+            Dim attachment = ChatAttachmentStore.Import_File(filePath, historyStore.CurrentFolder, msg_error)
+            If attachment IsNot Nothing Then additions.Add(attachment)
+            errors.AddRange(msg_error)
+        Next
+        If additions.Count > 0 Then Save_Draft_Attachments(additions, Guid.Empty)
+        If errors.Count > 0 Then Show_History_Error(errors)
+    End Sub
+
+    Private Sub Paste_Attachment(sender As Object, e As DataObjectPastingEventArgs)
+        msg_error.Clear()
+        Try
+            If e.SourceDataObject.GetDataPresent(DataFormats.FileDrop) Then
+                e.CancelCommand()
+                Dim files = TryCast(e.SourceDataObject.GetData(DataFormats.FileDrop), String())
+                If files IsNot Nothing Then Add_Attachment_Files(files)
+            ElseIf e.SourceDataObject.GetDataPresent(DataFormats.Bitmap) Then
+                e.CancelCommand()
+                If currentChat.DraftAttachments.Count >= ChatAttachmentStore.MaximumPerMessage Then
+                    msg_error.Add("Mỗi tin nhắn đính kèm tối đa 10 tệp.")
+                Else
+                    Dim bitmap = TryCast(e.SourceDataObject.GetData(DataFormats.Bitmap), BitmapSource)
+                    If bitmap Is Nothing Then bitmap = Clipboard.GetImage()
+                    Dim name = "Ảnh dán " & DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss") & ".png"
+                    Dim attachment = ChatAttachmentStore.Import_Image(bitmap, name, historyStore.CurrentFolder, msg_error)
+                    If attachment IsNot Nothing Then Save_Draft_Attachments({attachment}, Guid.Empty)
+                End If
+            End If
+        Catch ex As Exception
+            e.CancelCommand()
+            msg_error.Add("Không thể dán tệp hoặc ảnh. " & ex.Message)
+        End Try
+        If msg_error.Count > 0 Then Show_History_Error(msg_error)
+    End Sub
+
+    Private Sub Remove_Attachment(sender As Object, e As RoutedEventArgs)
+        Dim attachment = TryCast(DirectCast(sender, FrameworkElement).DataContext, ChatAttachment)
+        If attachment IsNot Nothing Then Save_Draft_Attachments(Nothing, attachment.Id)
+    End Sub
+
+    Private Sub Save_Draft_Attachments(additions As IEnumerable(Of ChatAttachment), removeId As Guid)
+        Dim spaceId = currentSpace.Id
+        Dim chatId = currentChat.Id
+        Dim saved = Save_Changes(Sub(archive) archive.Change_Draft_Attachments(spaceId, chatId, additions, removeId, msg_error))
+        If saved Is Nothing Then Return
+        Open_Saved_History(saved, spaceId, chatId)
+        requestInput.Focus()
     End Sub
 
     Private Async Sub Message_KeyDown(sender As Object, e As KeyEventArgs)
@@ -224,7 +338,7 @@ Public Class CivilEngineeringAssistant
 
     Private Async Function Send_Message_Async() As Task
         Dim text As String = requestInput.Text.Trim()
-        If closeAfterReplies OrElse text.Length = 0 Then Return
+        If closeAfterReplies OrElse (text.Length = 0 AndAlso currentChat.DraftAttachments.Count = 0) Then Return
         Dim selectedCoordinator As IChatCoordinator = coordinator
         Try
             If TypeOf coordinator Is ChatGptCoordinator Then
@@ -244,21 +358,28 @@ Public Class CivilEngineeringAssistant
         Dim chatId As Guid = currentChat.Id
         If isNew Then chatId = Guid.NewGuid()
         Dim message As New ChatMessage(text)
+        For Each attachment In currentChat.DraftAttachments
+            message.Attachments.Add(attachment)
+        Next
+        message.Progress.Add(New EmployeeProgress With {
+            .EmployeeId = EmployeeCatalog.CoordinatorId, .Message = EmployeeCatalog.CoordinatorName & " đã nhận yêu cầu."
+        })
         Dim saved As ChatArchive = Save_Changes(Sub(data) data.Append_Message(spaceId, chatId, isNew, message, msg_error))
         If saved Is Nothing Then Return
-        Dim request As New CoordinatorRequest(saved, spaceId, chatId, message.Id)
+        Dim request As New CoordinatorRequest(saved, spaceId, chatId, message.Id,
+            Function(progress) Save_Turn_Progress_Async(originFolder, spaceId, chatId, message.Id, progress))
+        pendingTurns.Add(message.Id, (originFolder, chatId))
         Open_Saved_History(saved, spaceId, chatId)
         requestInput.Focus()
 
         pendingReplyCount += 1
-        pendingChats.Add(chatId)
         Update_Reply_Indicator()
         conversationScroll.ScrollToEnd()
         Try
             Await Send_Message_Async_Ex_Receive_Reply(request, originFolder, spaceId, selectedCoordinator)
         Finally
             pendingReplyCount -= 1
-            pendingChats.Remove(chatId)
+            pendingTurns.Remove(message.Id)
             Update_Reply_Indicator()
             If pendingReplyCount = 0 AndAlso closeAfterReplies Then Close()
         End Try
@@ -269,6 +390,7 @@ Public Class CivilEngineeringAssistant
         Dim msg_error As New List(Of String)
         msg_error.Clear()
         Dim recorded As ChatMessage = Nothing
+        Dim completion As EmployeeProgress = Nothing
         Try
             Dim answer As CoordinatorReply = Await selectedCoordinator.Process_Message_Async(request, windowLifetime.Token)
             If answer IsNot Nothing AndAlso answer.InReplyTo = request.CurrentMessage.Id AndAlso answer.Errors.Count > 0 Then
@@ -276,15 +398,37 @@ Public Class CivilEngineeringAssistant
             ElseIf answer Is Nothing OrElse answer.InReplyTo <> request.CurrentMessage.Id OrElse String.IsNullOrWhiteSpace(answer.Text) Then
                 msg_error.Add("Agent trả về phản hồi thiếu nội dung hoặc sai mã tin gốc.")
             Else
+                Dim completedMessage = EmployeeCatalog.CoordinatorName & " đã hoàn tất câu trả lời."
+                Dim state = "completed"
+                If answer.CompletionStatus = "needs_information" Then
+                    state = "needs_information"
+                    completedMessage = EmployeeCatalog.CoordinatorName & " đang chờ bạn bổ sung thông tin."
+                End If
+                completion = New EmployeeProgress With {
+                    .EmployeeId = EmployeeCatalog.CoordinatorId, .State = state, .Message = completedMessage
+                }
                 Dim reply As New ChatMessage(answer.Text, role:=ChatMessage.AssistantRole, inReplyTo:=answer.InReplyTo, agentName:=answer.AgentName)
                 Dim store As New ChatHistoryStore(originFolder)
-                recorded = Await Task.Run(Function() store.Save_Reply(spaceId, request.ChatId, reply, msg_error))
+                recorded = Await Task.Run(Function() store.Save_Reply(spaceId, request.ChatId, reply, msg_error, completion))
             End If
         Catch ex As Exception
-            msg_error.Add("Không thể nhận phản hồi từ agent điều phối." & Environment.NewLine & ex.Message)
+            msg_error.Add("Không thể nhận phản hồi từ Nhân viên Điều phối." & Environment.NewLine & ex.Message)
         End Try
         If msg_error.Count > 0 Then
             closeAfterReplies = False
+            Dim failure As New EmployeeProgress With {
+                .EmployeeId = EmployeeCatalog.CoordinatorId, .State = "failed",
+                .Message = EmployeeCatalog.CoordinatorName & " gặp lỗi khi xử lý yêu cầu.",
+                .Result = New EmployeeWorkResult With {
+                    .EmployeeId = EmployeeCatalog.CoordinatorId, .Status = "failed",
+                    .Summary = "Yêu cầu chưa hoàn tất.", .Errors = msg_error.ToList()
+                }
+            }
+            Try
+                Await Save_Turn_Progress_Async(originFolder, spaceId, request.ChatId, request.CurrentMessage.Id, failure)
+            Catch ex As Exception
+                msg_error.Add("Chưa lưu được trạng thái lỗi. " & ex.Message)
+            End Try
             Show_History_Error(msg_error)
             Return
         End If
@@ -293,8 +437,28 @@ Public Class CivilEngineeringAssistant
         If chat Is Nothing Then Return
 
         Dim followReply As Boolean = chat Is currentChat AndAlso conversationScroll.VerticalOffset >= conversationScroll.ScrollableHeight - 1
+        If completion IsNot Nothing Then chat.Record_Progress(request.CurrentMessage.Id, completion)
         chat.Record_Reply(recorded)
         If followReply Then conversationScroll.ScrollToEnd()
+    End Function
+
+    Private Async Function Save_Turn_Progress_Async(originFolder As String, spaceId As Guid, chatId As Guid,
+                                                   messageId As Guid, progress As EmployeeProgress) As Task
+        Dim msg_error As New List(Of String)
+        msg_error.Clear()
+        Dim store As New ChatHistoryStore(originFolder)
+        Dim recorded = Await Task.Run(Function() store.Save_Progress(spaceId, chatId, messageId, progress, msg_error)).ConfigureAwait(False)
+        If msg_error.Count > 0 Then Throw New IOException(String.Join(Environment.NewLine, msg_error))
+        If recorded Is Nothing OrElse Dispatcher.HasShutdownStarted Then Return
+        Await Dispatcher.InvokeAsync(
+            Sub()
+                If Not String.Equals(historyStore.CurrentFolder, originFolder, StringComparison.OrdinalIgnoreCase) Then Return
+                Dim chat = history.Find_Workspace(spaceId)?.Find_Chat(chatId)
+                If chat Is Nothing Then Return
+                Dim followProgress = chat Is currentChat AndAlso conversationScroll.VerticalOffset >= conversationScroll.ScrollableHeight - 1
+                chat.Record_Progress(messageId, recorded)
+                If followProgress Then conversationScroll.ScrollToEnd()
+            End Sub).Task.ConfigureAwait(False)
     End Function
 
     Private Sub Begin_Create_Project(sender As Object, e As RoutedEventArgs)

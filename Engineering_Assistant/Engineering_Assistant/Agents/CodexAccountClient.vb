@@ -55,7 +55,8 @@ Friend NotInheritable Class CodexAccountClient
         End If
     End Function
 
-    Friend Async Function Ask_Async(input As JObject, schema As String, token As CancellationToken) As Task(Of JObject)
+    Friend Async Function Ask_Async(input As JObject, schema As String, token As CancellationToken,
+                                   Optional images As IReadOnlyList(Of ChatAttachment) = Nothing) As Task(Of JObject)
         Dim assemblyDirectory As String = Path.GetDirectoryName(GetType(CodexAccountClient).Assembly.Location)
         Dim resources As String = Path.Combine(assemblyDirectory, "Agents")
         Dim instructions As String = Path.Combine(resources, "CoordinatorInstructions.md")
@@ -71,8 +72,37 @@ Friend NotInheritable Class CodexAccountClient
         End If
         Dim workDirectory As String = Path.Combine(Path.GetTempPath(), "cea-turn-" & Guid.NewGuid().ToString("N"))
         Directory.CreateDirectory(workDirectory)
+        Dim temporaryImages As New List(Of String)
         Try
-            Dim result = Await Run_Codex_Async(arguments, input.ToString(Newtonsoft.Json.Formatting.None), workDirectory,
+            Dim prompt = input.ToString(Newtonsoft.Json.Formatting.None)
+            Dim streamingImages = Provider = "Claude" AndAlso images IsNot Nothing AndAlso images.Count > 0
+            If images IsNot Nothing AndAlso images.Count > 0 Then
+                Dim blocks As New JArray(JObject.FromObject(New With {.type = "text", .text = prompt}))
+                For index As Integer = 0 To images.Count - 1
+                    token.ThrowIfCancellationRequested()
+                    Dim attachment = images(index)
+                    Dim bytes = File.ReadAllBytes(attachment.FilePath)
+                    If bytes.LongLength > ChatAttachmentStore.MaximumImageBytes Then Throw New InvalidDataException("Ảnh đính kèm vượt giới hạn 4 MB.")
+                    If Provider = "Claude" Then
+                        blocks.Add(JObject.FromObject(New With {
+                            .type = "text", .text = "Ảnh số " & (index + 1).ToString() & ": " & attachment.Name}))
+                        blocks.Add(JObject.FromObject(New With {
+                            .type = "image", .source = New With {.type = "base64", .media_type = attachment.ContentType, .data = Convert.ToBase64String(bytes)}}))
+                    Else
+                        Dim imagePath = Path.Combine(workDirectory, "image-" & (index + 1).ToString() & ".png")
+                        File.WriteAllBytes(imagePath, bytes)
+                        temporaryImages.Add(imagePath)
+                        arguments &= " --image """ & imagePath & """"
+                    End If
+                Next
+                If streamingImages Then
+                    arguments = arguments.Replace("--output-format json", "--input-format stream-json --output-format stream-json --verbose")
+                    Dim userMessage = JObject.FromObject(New With {
+                        .type = "user", .message = New With {.role = "user", .content = blocks}})
+                    prompt = userMessage.ToString(Newtonsoft.Json.Formatting.None) & Environment.NewLine
+                End If
+            End If
+            Dim result = Await Run_Codex_Async(arguments, prompt, workDirectory,
                                                TimeSpan.FromSeconds(100), token).ConfigureAwait(False)
             If result.ExitCode <> 0 Then
                 Dim diagnostic As String = result.Diagnostic.ToLowerInvariant()
@@ -84,7 +114,17 @@ Friend NotInheritable Class CodexAccountClient
                 End If
                 Throw New InvalidOperationException(Provider & " chưa trả được kết quả. Kiểm tra kết nối, đăng nhập, hạn mức và quyền dùng model đã chọn.")
             End If
-            Dim response = JObject.Parse(result.Output)
+            Dim response As JObject
+            If streamingImages Then
+                response = Nothing
+                For Each line In result.Output.Split({ControlChars.Cr, ControlChars.Lf}, StringSplitOptions.RemoveEmptyEntries)
+                    Dim item = JObject.Parse(line)
+                    If CStr(item("type")) = "result" Then response = item
+                Next
+                If response Is Nothing Then Throw New InvalidDataException("Claude chưa trả kết quả sau khi nhận ảnh.")
+            Else
+                response = JObject.Parse(result.Output)
+            End If
             If Provider = "Claude" Then
                 If CBool(response("is_error")) OrElse TryCast(response("structured_output"), JObject) Is Nothing Then
                     Throw New InvalidOperationException("Claude chưa trả được dữ liệu đúng cấu trúc. Kiểm tra model, hạn mức và phiên bản Claude Code.")
@@ -94,6 +134,9 @@ Friend NotInheritable Class CodexAccountClient
             Return response
         Finally
             Try
+                For Each imagePath In temporaryImages
+                    File.Delete(imagePath)
+                Next
                 Directory.Delete(workDirectory)
             Catch ex As IOException
                 ' The CLI can briefly hold the directory open on exit.

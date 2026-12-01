@@ -25,6 +25,18 @@ Thanh bên trái chứa **Chat mới**, các thư mục **Dự án** có thể m
 
 Một chat xuất hiện trong lịch sử khi có tin nhắn đầu tiên. Dòng đầu của tin nhắn đó trở thành tiêu đề. Chat vừa gửi được đưa lên đầu danh sách. Mỗi phạm vi giữ một bản nháp cho chat mới, nên bấm **Chat mới** nhiều lần sẽ không làm đầy lịch sử bằng các mục trống.
 
+### Đính kèm file và dán ảnh
+
+Bấm biểu tượng **kẹp giấy** cạnh model để chọn một hoặc nhiều tệp. Đặt con trỏ trong ô soạn và nhấn **Ctrl+V** để dán ảnh từ clipboard; có thể dán các tệp đã sao chép trong Explorer. Dán văn bản vẫn hoạt động bình thường. Các tệp chờ gửi hiện phía trên ô nhập, kèm ảnh thu nhỏ và nút **×** để bỏ tệp. Bấm **Gửi** hoặc Enter để gửi cùng nội dung đang soạn. Có thể gửi riêng tệp; tên tệp đầu tiên trở thành tiêu đề chat khi chưa có văn bản.
+
+- Hỗ trợ PDF, PNG, JPG/JPEG, BMP và văn bản TXT/MD/CSV. Tối đa **10 tệp mỗi tin**, mỗi tệp **20 MB**. Ảnh được lưu thành PNG, tối đa **4 MB**, mỗi cạnh tối đa 8000 pixel và tổng tối đa 40 triệu pixel; ảnh vượt giới hạn sẽ có thông báo để chọn vùng nhỏ hơn.
+- Bản nháp và tệp đã gửi được lưu cùng chat. Bản sao nằm trong thư mục `attachments` bên cạnh `history.json`, nên đổi chỗ hoặc xoá tệp nguồn không làm mất bản đã đính kèm. Khi chọn thư mục lưu mới chưa có lịch sử, các bản sao này cũng được chép sang. Khi sao lưu thủ công, sao lưu cả `history.json` và thư mục `attachments`.
+- Áp dụng cho cả chat cá nhân và chat trong dự án. Tệp đính kèm thuộc đúng chat đã gửi; các chat khác không tự nhận tệp đó. PDF trong **Hồ sơ dự án** vẫn dùng chung trong dự án như trước.
+- Điều phối nhận nội dung ảnh thực qua ChatGPT hoặc Claude, cùng văn bản của TXT/MD/CSV và tệp trong lịch sử chat. Mỗi lượt gửi lại tối đa **10 ảnh gần nhất**; các ảnh cũ hơn được ghi rõ là chưa gửi lại. Văn bản lấy tối đa **24.000 ký tự mỗi tệp**, có đánh dấu nếu bị cắt. Tệp mất hoặc không đọc được được báo rõ trong dữ liệu đầu vào.
+- PDF đính kèm được giao cho **Nhân viên Phân tích hồ sơ**, kể cả trong chat cá nhân, và vẫn kiểm tra trích dẫn cùng số trang. PDF scan chưa có OCR cần bổ sung PDF có lớp văn bản hoặc dán ảnh trang cần xem. DWG, Word và Excel chưa có bộ đọc trong bản này.
+
+ChatGPT nhận ảnh qua tham số `codex exec --image`; Claude nhận các khối ảnh qua đầu vào `stream-json` của Claude Code. Cả hai dùng phiên đăng nhập đang có. [Cấu trúc thông điệp ảnh của Claude](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode)
+
 ## Lưu và tiếp tục hội thoại
 
 Ứng dụng tự lưu chat cá nhân, dự án và lịch sử chat của từng dự án vào cùng một tệp `history.json`. Các thao tác gửi tin, đổi tên và xoá được ghi ngay. Khi đóng cửa sổ bình thường, ứng dụng cũng lưu các bản nháp đang soạn.
@@ -44,7 +56,7 @@ Sau khi đổi thành công, các lần gửi, sửa và xoá tiếp theo đư�
 
 ## Chọn tài khoản và model
 
-Cài Codex cho Windows hoặc đặt `codex.exe` trong `PATH` của tài khoản Windows. Mở Civil Engineering Assistant và bấm **Đăng nhập ChatGPT** ở góc trên bên phải. Nếu Codex đã đăng nhập bằng ChatGPT, ứng dụng xác nhận kết nối ngay. Lần đầu, Codex mở trình duyệt để bạn đăng nhập. Sau đó, mở một đoạn chat và bấm **Gửi**. Phản hồi mới mang nhãn **Agent điều phối · ChatGPT**. [Đăng nhập Codex bằng ChatGPT](https://developers.openai.com/codex/auth)
+Cài Codex cho Windows hoặc đặt `codex.exe` trong `PATH` của tài khoản Windows. Mở Civil Engineering Assistant và bấm **Đăng nhập ChatGPT** ở góc trên bên phải. Nếu Codex đã đăng nhập bằng ChatGPT, ứng dụng xác nhận kết nối ngay. Lần đầu, Codex mở trình duyệt để bạn đăng nhập. Sau đó, mở một đoạn chat và bấm **Gửi**. Phản hồi mới mang nhãn **Nhân viên Điều phối · ChatGPT**. [Đăng nhập Codex bằng ChatGPT](https://developers.openai.com/codex/auth)
 
 Phiên bản này dùng `codex exec` và phiên đăng nhập do Codex quản lý. Bạn cần kết nối Internet và tài khoản có quyền dùng Codex. Các lượt xử lý tính vào hạn mức Codex của tài khoản. Ứng dụng không yêu cầu API key. [Chạy Codex từ ứng dụng khác](https://developers.openai.com/codex/noninteractive)
 
@@ -56,7 +68,7 @@ Lựa chọn nhà cung cấp và model dùng chung cho các chat, được lưu 
 
 Nhãn câu trả lời ghi nhà cung cấp và mã model đã chọn. Với lựa chọn **Mặc định**, công cụ quyết định model. Khi chưa đăng nhập, model bị từ chối hoặc hết hạn mức, ứng dụng báo lỗi trong vùng trạng thái.
 
-## Agent điều phối nhận gì và quyết định thế nào?
+## Nhân viên Điều phối nhận gì và quyết định thế nào?
 
 Khi bấm **Gửi** hoặc nhấn **Enter**, WPF lưu tin mới rồi tạo một `CoordinatorRequest` từ chính kho lịch sử vừa ghi. Yêu cầu gồm mã chat, mã tin gốc, nội dung, lịch sử trước tin đó theo thứ tự thời gian và phạm vi cá nhân hoặc dự án. Với dự án, yêu cầu có thêm mã, tên dự án và danh sách PDF đã đăng ký. Chat mới bắt đầu với lịch sử trống.
 
@@ -66,7 +78,43 @@ Khi bấm **Gửi** hoặc nhấn **Enter**, WPF lưu tin mới rồi tạo mộ
 | --- | --- |
 | Trả lời trực tiếp (`answer`) | Giải thích khái niệm, tóm tắt hoặc trả lời bằng thông tin đã có trong cuộc trò chuyện. |
 | Hỏi thêm (`clarify`) | Hỏi về thông tin còn thiếu ảnh hưởng tới kết quả, chẳng hạn bạn muốn kiểm tra cột C3 hay C5. Bạn trả lời tiếp ngay trong cùng chat. |
-| Giao đọc hồ sơ (`delegate`) | Chọn mã tài liệu và từ khóa. Ứng dụng kiểm tra tài liệu có thuộc dự án đang chat, đọc PDF trên máy và gửi các đoạn văn bản liên quan cho model đã chọn tổng hợp. |
+| Giao đọc hồ sơ (`delegate`) | Lập phiếu giao việc cho Nhân viên Phân tích hồ sơ. Nhân viên này đọc các tài liệu của dự án, phân tích và trả nguồn trích dẫn. Nhân viên Điều phối nhận kết quả để tổng hợp câu trả lời. |
+
+### Danh mục nhân viên
+
+`EmployeeCatalog` khai báo tám nhân viên gồm Điều phối, Phân tích hồ sơ, Tra cứu tiêu chuẩn, Tính toán thiết kế, Phân tích bản vẽ, Thao tác phần mềm, Kiểm tra kỹ thuật và Lập thuyết minh. Bản hiện tại kích hoạt **Nhân viên Điều phối** và **Nhân viên Phân tích hồ sơ**. Danh mục gửi cho mô hình chỉ chứa nhân viên có công cụ thực thi.
+
+### Quy tắc phân công khi tích hợp AutoCAD, KSD và KBA
+
+**Thao tác phần mềm** là tên nhóm. Kỹ sư gửi một yêu cầu trong chat và Nhân viên Điều phối giao từng bước trực tiếp cho nhân viên phụ trách phần mềm tương ứng.
+
+| Nhân viên | Phạm vi công việc |
+| --- | --- |
+| AutoCAD | Đọc và chỉnh sửa đối tượng trên bản vẽ trong AutoCAD. |
+| KSD | Đọc và chỉnh sửa bản vẽ trong KSD bằng các lệnh KSD hỗ trợ. |
+| KBA | Đọc và cập nhật mô hình kết cấu trong KBA, chạy phân tích và lấy kết quả. |
+
+Điều phối ưu tiên phần mềm kỹ sư chỉ định. Khi kỹ sư nói “bản vẽ này”, Điều phối dùng phần mềm đang mở bản vẽ được nhắc đến. Nếu chưa xác định được bản vẽ hoặc phần mềm đích, Điều phối hỏi lại trước khi giao lệnh.
+
+Mỗi nhân viên dùng bộ lệnh riêng và kiểm tra kết quả trong phần mềm mình phụ trách. Các nhân viên có thể dùng chung model AI. Khi công việc đi qua nhiều phần mềm, Điều phối chuyển kết quả đã kiểm tra của bước trước sang bước sau. Tọa độ, hệ tọa độ, đơn vị và mã cấu kiện được trao đổi theo một quy ước chung.
+
+Ví dụ, với yêu cầu lấy tim dầm từ KSD để tạo dầm tầng 2 trong KBA, nhân viên KSD đọc hình học rồi trả dữ liệu cho Điều phối. Nhân viên KBA dùng dữ liệu đó để tạo dầm và trả mã các dầm đã tạo. Điều phối báo kết quả hoặc chỉ rõ bước gặp lỗi trong cùng đoạn chat.
+
+### Phiếu giao việc và kết quả
+
+Mỗi phiếu có mã riêng, mã tin nhắn, mã chat, mã và tên dự án, nhân viên giao và nhận, yêu cầu, kết quả mong muốn, tài liệu và từ khóa. Trước khi đọc, ứng dụng xác minh phạm vi dự án và tài liệu. Phiếu được lưu cùng tiến trình của tin nhắn.
+
+Nhân viên Phân tích hồ sơ trả mã phiếu, mã nhân viên, trạng thái `completed`, `needs_information` hoặc `failed`, nội dung phân tích, nguồn gồm mã tài liệu, tên tệp, trang và đoạn trích, danh sách thông tin còn thiếu và lỗi. Đoạn trích được đối chiếu với văn bản PDF. Nhân viên Điều phối kiểm tra mã phiếu, đọc kết quả đã trả và tổng hợp lời đáp.
+
+### Tiến trình trong từng lượt chat
+
+Dưới tin bạn gửi có dòng trạng thái hiện tại, chẳng hạn **Nhân viên Điều phối đang giao việc cho Nhân viên Phân tích hồ sơ**. Bấm mũi tên ở dòng này để xem các bước. Mở một bước để xem thời gian, phiếu giao việc hoặc kết quả nhân viên trả về. Tên từng PDF xuất hiện khi tệp đó thực sự được đọc.
+
+Tên **Nhân viên Điều phối** được in đậm. Khi cần bổ sung thông tin hoặc tài liệu, cụm **chờ bạn bổ sung thông tin** hiện màu đỏ, in đậm và cỡ chữ 14 thay cho 12 ở cả dòng trạng thái và bước chi tiết.
+
+Mỗi bước được ghi ngay vào `history.json` dưới tin nhắn gốc. Chuyển chat, đổi tên hoặc chọn thư mục lưu khác trong lúc chờ vẫn ghi tiến trình vào kho ban đầu. Khi đã xoá chat hoặc dự án, các cập nhật đến muộn được bỏ qua. Trạng thái hoàn thành và câu trả lời được lưu cùng một lần ghi. Lỗi cũng được lưu trong tiến trình khi kho lịch sử còn ghi được.
+
+Khi mở lại, các bước đã lưu vẫn xem được. Nếu lần chạy trước kết thúc đột ngột và chưa ghi kết quả cuối, dòng trạng thái hiển thị **Lần cập nhật cuối** kèm bước đã lưu. Mỗi lần gửi mới tạo một tiến trình riêng. Các tiến trình này chứa hoạt động của chương trình, phiếu giao việc và kết quả thực hiện.
 
 ### Tra PDF của dự án
 
@@ -82,7 +130,7 @@ WPF ghi nhận thư mục lịch sử, phạm vi, mã chat và mã tin gốc t�
 
 Để thử đọc lại lịch sử, hãy gửi một mã tùy ý trong chat cá nhân, đóng rồi mở lại ứng dụng, chọn đúng chat đó và hỏi “Mã tôi vừa gửi là gì?”. Để thử chuyển chat trong lúc chờ, gửi một câu tra PDF trong dự án rồi bấm **Chat mới**. Chọn lại chat dự án để đọc kết quả kèm trang.
 
-Chỉ dẫn mô hình và cấu trúc JSON cho hai lượt phân loại và tổng hợp nằm trong `Engineering_Assistant/Agents`. WPF gọi `IChatCoordinator.Process_Message_Async`. Các tin từ bản thử vẫn hiện nhãn **Agent điều phối · Bản thử** khi mở lịch sử cũ.
+Chỉ dẫn mô hình và cấu trúc JSON cho phân loại, phân tích hồ sơ và tổng hợp nằm trong `Engineering_Assistant/Agents`. Luồng đọc hồ sơ dùng ba lượt mô hình với cùng nhà cung cấp và model đã chọn lúc gửi. Các lượt trả lời trực tiếp hoặc hỏi thêm dùng một lượt. WPF gọi `IChatCoordinator.Process_Message_Async` và nhận cập nhật qua `CoordinatorRequest.Report_Progress_Async`. Lời đáp mới mang tên **Nhân viên Điều phối**. Các tin từ bản thử giữ nhãn cũ khi mở lịch sử.
 
 ## Hồ sơ và tiến độ minh họa
 
