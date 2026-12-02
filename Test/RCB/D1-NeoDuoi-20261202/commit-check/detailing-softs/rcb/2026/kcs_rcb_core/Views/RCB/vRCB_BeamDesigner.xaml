@@ -1,0 +1,694 @@
+<Window
+    x:Class="vRCB_BeamDesigner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:kcsDrawing="clr-namespace:kcs_drawingvisual;assembly=kcs_drawingvisual"
+    xmlns:local="clr-namespace:kcs_rcb_core"
+    xmlns:num="clr-namespace:kcs_rcb_core"
+    Title="Thiết kế dầm"
+    Width="1400"
+    Height="800"
+    Background="{DynamicResource KCS_BGWhiteColor}"
+    Closed="vRCB_BeamDesigner_Closed"
+    FontFamily="Segoe UI"
+    Icon="/kcs_rcb_core;component/Assets/RC_BEAM.ico"
+    Loaded="vRCB_BeamDesigner_Loaded"
+    PreviewKeyDown="vRCB_BeamDesigner_PreviewKeyDown"
+    ResizeMode="CanResizeWithGrip"
+    SizeToContent="Manual"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="SingleBorderWindow">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="BeamDesignerTabHeaderTemplate">
+                <Grid x:Name="headerSurface" Background="{StaticResource KCS_BGWhiteColor}">
+                    <TextBlock
+                        x:Name="headerText"
+                        Margin="6,2"
+                        Foreground="#475569"
+                        Text="{Binding}" />
+                    <Border
+                        x:Name="activeUnderline"
+                        Height="2"
+                        VerticalAlignment="Bottom"
+                        Background="#174EA6"
+                        Visibility="Collapsed" />
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=TabItem}}" Value="True">
+                        <Setter TargetName="headerSurface" Property="Background" Value="#F1F5F9" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=TabItem}}" Value="True">
+                        <Setter TargetName="headerSurface" Property="Background" Value="#BDD4FC" />
+                        <Setter TargetName="headerText" Property="Foreground" Value="#184B82" />
+                        <Setter TargetName="activeUnderline" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="5" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="1" Grid.Column="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="5" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" MaxWidth="188" MinWidth="72" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="68" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="2*" MaxWidth="328" MinWidth="72" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="108" />
+                            </Grid.ColumnDefinitions>
+                            <Grid VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="Tên dầm" />
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    x:Name="txtBeamName"
+                                    Grid.Column="1"
+                                    LostKeyboardFocus="txtBeamName_LostKeyboardFocus"
+                                    TextChanged="txtBeamName_TextChanged" />
+                            </Grid>
+                            <Grid Grid.Column="2" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="Số lượng" />
+                            </Grid>
+                            <Grid Grid.Column="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    x:Name="txtBeamQuantity"
+                                    Grid.Column="1"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    LostKeyboardFocus="txtBeamQuantity_LostKeyboardFocus"
+                                    Text="1" />
+                            </Grid>
+                            <Grid Grid.Column="4" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="Chiều dài nhịp" />
+                            </Grid>
+                            <Grid Grid.Column="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    x:Name="txtQuickSpanDiagram"
+                                    Grid.Column="1"
+                                    LostKeyboardFocus="txtQuickSpanDiagram_LostKeyboardFocus"
+                                    PreviewKeyDown="txtQuickSpanDiagram_PreviewKeyDown"
+                                    ToolTip="Ví dụ: 4000+5000+3*4000" />
+                            </Grid>
+                            <TextBlock
+                                Grid.Column="6"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Text="Tên trục định vị" />
+                            <Grid Grid.Column="7" Margin="0,0,8,0">
+                                <TextBox
+                                    x:Name="txtSectionAxisLabel"
+                                    AutomationProperties.Name="Tên trục định vị"
+                                    LostKeyboardFocus="txtSectionAxisLabel_LostKeyboardFocus"
+                                    PreviewKeyDown="txtSectionAxisLabel_PreviewKeyDown"
+                                    ToolTip="Tên trục dùng chung cho các mặt cắt ngang của dầm" />
+                            </Grid>
+                        </Grid>
+                        <StackPanel
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <!-- Hiển thị 3D tạm ngưng.
+                            <Button
+                            x:Name="btnToggle3DPreview"
+                            Margin="0,0,8,0"
+                            Click="btnToggle3DPreview_Click"
+                            Content="View 3D"
+                            Style="{StaticResource KCS_GrayButton}"
+                            ToolTip="Hiện hoặc ẩn khung bê tông dầm 3D" />
+                            -->
+                            <Button
+                                x:Name="btnBarQuantitySettings"
+                                Margin="0,0,8,0"
+                                Click="btnBarQuantitySettings_Click"
+                                Content="Thiết lập số lượng cốt thép"
+                                Style="{StaticResource KCS_GrayButton}" />
+                            <Button
+                                x:Name="btnToggleSectionPreview"
+                                VerticalAlignment="Center"
+                                Click="btnToggleSectionPreview_Click"
+                                Content="Ẩn mặt cắt"
+                                Style="{StaticResource KCS_GrayButton}"
+                                ToolTip="Ẩn hoặc hiển thị bản vẽ mặt cắt" />
+                            <Button
+                                x:Name="btnDesignerSettings"
+                                Margin="8,0,0,0"
+                                Click="btnDesignerSettings_Click"
+                                Content="Cài đặt"
+                                Style="{StaticResource KCS_GrayButton}" />
+                            <Button
+                                x:Name="btnOk"
+                                MinWidth="60"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Click="btnOk_Click"
+                                Content="Hoàn thành"
+                                Style="{StaticResource KCS_SuccessButton}" />
+                            <Popup
+                                x:Name="designerSettingsPopup"
+                                AllowsTransparency="True"
+                                HorizontalOffset="0"
+                                Placement="Bottom"
+                                PlacementTarget="{Binding ElementName=btnDesignerSettings}"
+                                StaysOpen="False"
+                                VerticalOffset="6">
+                                <Border
+                                    MinWidth="235"
+                                    Background="{StaticResource KCS_BGWhiteColor}"
+                                    BorderBrush="{StaticResource KCS_SecondaryColor}"
+                                    BorderThickness="1"
+                                    CornerRadius="3">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="10" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="10" />
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="1" Grid.Column="1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="10" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="7" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock VerticalAlignment="Center" Text="Tỷ lệ mặt đứng 1:" />
+                                                <TextBox
+                                                    x:Name="txtDrawScale"
+                                                    Grid.Column="2"
+                                                    Width="100"
+                                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                                    LostKeyboardFocus="txtDrawScale_LostKeyboardFocus"
+                                                    PreviewKeyDown="txtDrawScale_PreviewKeyDown"
+                                                    ToolTip="Tỷ lệ mặt đứng riêng của dầm đang sửa" />
+                                            </Grid>
+                                            <TextBlock Text="Cách thể hiện thép dọc" />
+                                            <ComboBox
+                                                x:Name="cbbLongitudinalPresentation"
+                                                Margin="0,4,0,7"
+                                                SelectedIndex="0"
+                                                SelectionChanged="cbbLongitudinalPresentation_SelectionChanged">
+                                                <ComboBoxItem Content="1 · Thép trong bê tông" />
+                                                <ComboBoxItem Content="2 · Tách thép trên / dưới" />
+                                            </ComboBox>
+                                            <CheckBox
+                                                x:Name="chkFoundationBeam"
+                                                Checked="chkFoundationBeam_Checked"
+                                                Content="Dầm móng"
+                                                Unchecked="chkFoundationBeam_Unchecked" />
+                                            <CheckBox
+                                                x:Name="chkRoofBeam"
+                                                Margin="0,7,0,0"
+                                                Checked="chkRoofBeam_Checked"
+                                                Content="Dầm mái"
+                                                Unchecked="chkRoofBeam_Unchecked" />
+                                            <CheckBox
+                                                x:Name="chkShowReinforcementNotes"
+                                                Margin="0,7,0,0"
+                                                Checked="chkShowReinforcementNotes_Checked"
+                                                Content="Hiển thị toàn bộ ghi chú thanh thép"
+                                                Unchecked="chkShowReinforcementNotes_Unchecked" />
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="7" />
+                                                    <RowDefinition Height="*" />
+                                                    <RowDefinition Height="0" />
+                                                </Grid.RowDefinitions>
+                                                <Grid Grid.Row="1">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock VerticalAlignment="Center" Text="Hiển thị cốt đai" />
+                                                    <ComboBox
+                                                        x:Name="cbbStirrupDisplay"
+                                                        Grid.Column="1"
+                                                        MinWidth="105"
+                                                        Margin="10,0,0,0"
+                                                        SelectedIndex="0"
+                                                        SelectionChanged="cbbStirrupDisplay_SelectionChanged">
+                                                        <ComboBoxItem Content="Đầy đủ" />
+                                                        <ComboBoxItem Content="Tượng trưng" />
+                                                    </ComboBox>
+                                                </Grid>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Popup>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="3*" MinHeight="260" />
+                            <RowDefinition x:Name="sectionPreviewSplitterRow" Height="5" />
+                            <RowDefinition x:Name="sectionPreviewRow" Height="150" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            x:Name="previewHost"
+                            Grid.Row="0"
+                            BorderBrush="{StaticResource KCS_SecondaryColor}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            MouseLeave="previewHost_MouseLeave"
+                            MouseMove="previewHost_MouseMove"
+                            MouseUp="previewHost_MouseUp"
+                            PreviewMouseDown="previewHost_PreviewMouseDown"
+                            PreviewMouseMove="previewHost_PreviewMouseMove"
+                            PreviewMouseUp="previewHost_PreviewMouseUp"
+                            PreviewMouseWheel="previewHost_PreviewMouseWheel">
+                            <Grid>
+                                <kcsDrawing:ctrDrawingVisual
+                                    x:Name="mainDrawingVisual"
+                                    BorderThickness="0"
+                                    Focusable="True"
+                                    Object_Selected="mainDrawingVisual_Object_Selected"
+                                    SizeChanged="mainDrawingVisual_SizeChanged" />
+                                <Grid VerticalAlignment="Bottom" Panel.ZIndex="15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="0" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="10" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            x:Name="selectionLegend"
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Bottom"
+                                            Panel.ZIndex="15"
+                                            Background="{StaticResource KCS_GrayColor}"
+                                            CornerRadius="3">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="5" />
+                                                    <RowDefinition Height="*" />
+                                                    <RowDefinition Height="5" />
+                                                </Grid.RowDefinitions>
+                                                <StackPanel
+                                                    Grid.Row="1"
+                                                    Grid.Column="1"
+                                                    Orientation="Horizontal">
+                                                    <StackPanel x:Name="legendStandardPoints" Orientation="Horizontal" Visibility="Collapsed">
+                                                        <Ellipse
+                                                            Width="8"
+                                                            Height="8"
+                                                            Margin="0,0,5,0"
+                                                            VerticalAlignment="Center"
+                                                            Fill="{StaticResource KCS_TextMuteColor}" />
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource KCS_TextIconColor}"
+                                                            Text="Điểm chọn thường (gối, L/n)" />
+                                                    </StackPanel>
+                                                    <StackPanel x:Name="legendBreakpoints" Orientation="Horizontal" Visibility="Collapsed">
+                                                        <Polygon
+                                                            Width="10"
+                                                            Height="10"
+                                                            Margin="0,0,5,0"
+                                                            VerticalAlignment="Center"
+                                                            Fill="#FFB300"
+                                                            Points="5,0 10,5 5,10 0,5"
+                                                            Stretch="Fill" />
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource KCS_TextIconColor}"
+                                                            Text="Điểm Breakpoint cắt thép" />
+                                                    </StackPanel>
+                                                    <StackPanel x:Name="legendJoinablePoints" Orientation="Horizontal" Visibility="Collapsed">
+                                                        <Polygon
+                                                            Width="10"
+                                                            Height="10"
+                                                            Margin="0,0,5,0"
+                                                            VerticalAlignment="Center"
+                                                            Fill="Red"
+                                                            Points="5,0 10,5 5,10 0,5"
+                                                            Stretch="Fill" />
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource KCS_TextIconColor}"
+                                                            Text="Điểm có thể nối thép" />
+                                                    </StackPanel>
+                                                    <StackPanel x:Name="legendDiameterMismatch" Orientation="Horizontal" Visibility="Collapsed">
+                                                        <Polygon
+                                                            Width="10"
+                                                            Height="10"
+                                                            Margin="0,0,5,0"
+                                                            VerticalAlignment="Center"
+                                                            Fill="MediumPurple"
+                                                            Points="5,0 10,5 5,10 0,5"
+                                                            Stretch="Fill" />
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{StaticResource KCS_TextIconColor}"
+                                                            Text="Khác đường kính" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid
+                            Grid.Row="0"
+                            Panel.ZIndex="25"
+                            Visibility="{Binding Visibility, ElementName=joinPreviewHost}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+                            <ContentControl
+                                x:Name="joinPreviewHost"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Width="500"
+                                Height="300"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Visibility="Collapsed" />
+                        </Grid>
+                        <GridSplitter
+                            x:Name="sectionPreviewSplitter"
+                            Grid.Row="1"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{StaticResource KCS_SecondaryColor}" />
+                        <Border
+                            x:Name="sectionPreviewHost"
+                            Grid.Row="2"
+                            BorderBrush="{StaticResource KCS_SecondaryColor}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            SizeChanged="sectionPreviewHost_SizeChanged">
+                            <kcsDrawing:ctrDrawingVisual
+                                x:Name="sectionDrawingVisual"
+                                BorderThickness="0"
+                                Focusable="True" />
+                        </Border>
+                        <Grid
+                            Grid.Row="0"
+                            Panel.ZIndex="20"
+                            Visibility="{Binding Visibility, ElementName=geometryHost}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+                            <Border
+                                x:Name="geometryHost"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Width="360"
+                                MaxHeight="620"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Background="{StaticResource KCS_BGWhiteColor}"
+                                BorderBrush="{StaticResource KCS_TextMuteColor}"
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="6" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="6" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="6" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <TabControl x:Name="geometryTabControl" SelectionChanged="geometryTabControl_SelectionChanged">
+                                            <TabItem
+                                                x:Name="geometryTab"
+                                                Padding="0"
+                                                Header="Chỉnh sửa nhịp"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="geometryEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                            <TabItem
+                                                x:Name="stirrupTab"
+                                                Padding="0"
+                                                Header="Cốt đai"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="stirrupEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                            <TabItem
+                                                x:Name="slabTab"
+                                                Padding="0"
+                                                Header="Bản sàn"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="slabEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                            <TabItem
+                                                x:Name="subPointTab"
+                                                Padding="0"
+                                                Header="Dầm phụ và trụ"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="subPointEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                            <TabItem
+                                                x:Name="supportTab"
+                                                Padding="0"
+                                                Header="Chỉnh sửa gối"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="supportEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                            <TabItem
+                                                x:Name="axisLabelTab"
+                                                Padding="0"
+                                                Header="Tên trục"
+                                                HeaderTemplate="{StaticResource BeamDesignerTabHeaderTemplate}">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                                    <ContentControl
+                                                        x:Name="axisLabelEditorContent"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch" />
+                                                </ScrollViewer>
+                                            </TabItem>
+                                        </TabControl>
+                                        <StackPanel
+                                            x:Name="sharedApplyScopePanel"
+                                            Grid.Row="1"
+                                            Margin="6,8,6,2"
+                                            Visibility="Collapsed">
+                                            <CheckBox
+                                                x:Name="chkSharedApplyToFollowing"
+                                                Margin="0,0,0,4"
+                                                Checked="chkSharedApplyToFollowing_Checked"
+                                                Content="Áp dụng cho các nhịp phía sau"
+                                                Unchecked="chkSharedApplyToFollowing_Unchecked" />
+                                            <CheckBox
+                                                x:Name="chkSharedApplyToAll"
+                                                Checked="chkSharedApplyToAll_Checked"
+                                                Content="Áp dụng cho toàn bộ dầm"
+                                                Unchecked="chkSharedApplyToAll_Unchecked" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <Grid
+                            Grid.Row="0"
+                            Panel.ZIndex="20"
+                            Visibility="{Binding Visibility, ElementName=barEditorHost}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+                            <Border
+                                x:Name="barEditorHost"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Width="320"
+                                MaxHeight="620"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Background="{StaticResource KCS_BGWhiteColor}"
+                                BorderBrush="{StaticResource KCS_TextMuteColor}"
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="10" />
+                                    </Grid.RowDefinitions>
+                                    <local:ucRCB_BarEditor
+                                        x:Name="barEditor"
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        ValueChanged="barEditor_ValueChanged" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <!-- Hiển thị 3D tạm ngưng.
+                        <Border
+                        x:Name="concrete3DHost"
+                        Grid.Row="2"
+                        BorderBrush="{StaticResource KCS_SecondaryColor}"
+                        BorderThickness="1"
+                        CornerRadius="3"
+                        Visibility="Collapsed" />
+                        -->
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

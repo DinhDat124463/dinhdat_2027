@@ -1,0 +1,87 @@
+<UserControl x:Class="ucRCB_PlanBeamEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:kcs_rcb_core"
+    xmlns:drawing="clr-namespace:kcs_drawingvisual;assembly=kcs_drawingvisual"
+    PreviewKeyDown="Editor_PreviewKeyDown">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid x:Name="drawingHost" Background="#111C3A" ClipToBounds="True"
+            SizeChanged="drawingHost_SizeChanged"
+            PreviewMouseDown="drawingHost_PreviewMouseDown"
+            PreviewMouseWheel="drawingHost_PreviewMouseWheel">
+            <drawing:ctrDrawingVisual x:Name="beamDrawing" Focusable="True"
+                Object_Selected="beamDrawing_Object_Selected" />
+        </Grid>
+        <Grid x:Name="inspectorLayout" Panel.ZIndex="20"
+            Visibility="{Binding Visibility, ElementName=inspectorHost}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="10" />
+            </Grid.RowDefinitions>
+            <Border x:Name="inspectorHost" Grid.Row="1" Grid.Column="1"
+                Width="310" MaxHeight="620"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Background="{StaticResource KCS_BGWhiteColor}"
+                BorderBrush="{StaticResource KCS_TextMuteColor}"
+                BorderThickness="1" CornerRadius="3" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Background="{StaticResource KCS_BGLightColor}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="txtInspectorTitle" Grid.Column="1"
+                            VerticalAlignment="Center" FontWeight="Bold" />
+                        <Button Grid.Column="2" Width="30" Content="×"
+                            Click="Close_Inspector_Click" ToolTip="Đóng bảng thuộc tính"
+                            Style="{StaticResource KCS_GrayButton}" />
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="6" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="1">
+                                <StackPanel x:Name="supportPanel" Visibility="Collapsed">
+                                    <TextBlock Text="Trục gối" />
+                                    <TextBox x:Name="txtSupportAxis" Width="100" HorizontalAlignment="Left"
+                                        LostKeyboardFocus="txtSupportAxis_LostKeyboardFocus"
+                                        PreviewKeyDown="txtSupportAxis_PreviewKeyDown" />
+                                    <local:ucRCB_GeometryEditor x:Name="supportEditor" />
+                                </StackPanel>
+                                <local:ucRCB_GeometryEditor x:Name="spanEditor" Visibility="Collapsed" />
+                            </Grid>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,35 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{E4588F14-A18A-4FB3-922F-A27E2327F34B}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>kcs_rcb_split_worker</RootNamespace>
+    <AssemblyName Condition="'$(WorkerHostX86)' != 'true'">kcs_rcb_split_worker</AssemblyName>
+    <AssemblyName Condition="'$(WorkerHostX86)' == 'true'">kcs_rcb_split_worker.x86</AssemblyName>
+    <StartupObject>kcs_rcb_split_worker.Program</StartupObject>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MyType>Empty</MyType>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <Deterministic>true</Deterministic>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget Condition="'$(WorkerHostX86)' != 'true'">AnyCPU</PlatformTarget>
+    <PlatformTarget Condition="'$(WorkerHostX86)' == 'true'">x86</PlatformTarget>
+    <OutputPath Condition="'$(WorkerHostX86)' != 'true'">bin\$(Configuration)\</OutputPath>
+    <OutputPath Condition="'$(WorkerHostX86)' == 'true'">bin\$(Configuration)\x86\</OutputPath>
+    <IntermediateOutputPath Condition="'$(WorkerHostX86)' == 'true'">obj\$(Configuration)\x86\</IntermediateOutputPath>
+    <CoreReferencePath Condition="'$(CoreReferencePath)' == ''">..\bin\$(Configuration)\kcs_rcb_core.dll</CoreReferencePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="kcs_rcb_core">
+      <HintPath>$(CoreReferencePath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Compile Include="Program.vb" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

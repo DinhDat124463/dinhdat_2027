@@ -1,0 +1,189 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataTemplate x:Key="RCB_BeamType_Default">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="220" Height="132" Background="Transparent">
+                <Path
+                    Data="M 16,37 L 30,37 L 30,104 L 16,104 Z M 190,37 L 204,37 L 204,104 L 190,104 Z"
+                    Fill="{DynamicResource KCS_BGGrayColor}"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="1" />
+                <Path
+                    Data="M 30,48 L 190,48 L 190,92 L 30,92 Z"
+                    Fill="{DynamicResource KCS_SuccessLightColor}"
+                    Stroke="{DynamicResource KCS_TextLink}"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.8" />
+                <Path
+                    Data="M 23,30 L 23,109 M 197,30 L 197,109"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeDashArray="6 3 1 3"
+                    StrokeThickness="0.7" />
+                <Path
+                    Data="M 30,113 L 190,113 M 30,107 L 30,119 M 190,107 L 190,119"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="0.8" />
+                <Grid TextElement.FontSize="10" TextElement.Foreground="{DynamicResource KCS_TextSecondaryColor}">
+                    <TextBlock
+                        Margin="106,115,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </DataTemplate>
+    <DataTemplate x:Key="RCB_BeamType_Type1">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="220" Height="132" Background="Transparent">
+                <Path
+                    Data="M 16,37 L 30,37 L 30,104 L 16,104 Z M 190,37 L 204,37 L 204,104 L 190,104 Z"
+                    Fill="{DynamicResource KCS_BGGrayColor}"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="1" />
+                <Path
+                    Data="M 30,48 L 70,48 L 70,66 L 150,66 L 150,48 L 190,48 L 190,92 L 30,92 Z"
+                    Fill="{DynamicResource KCS_SuccessLightColor}"
+                    Stroke="{DynamicResource KCS_TextLink}"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.8" />
+                <Path
+                    Data="M 23,30 L 23,109 M 197,30 L 197,109"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeDashArray="6 3 1 3"
+                    StrokeThickness="0.7" />
+                <Path
+                    Data="M 30,26 L 70,26 M 30,20 L 30,33 M 70,20 L 70,40 M 150,26 L 190,26 M 150,20 L 150,40 M 190,20 L 190,33"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="0.8" />
+                <Grid TextElement.FontSize="10" TextElement.Foreground="{DynamicResource KCS_TextSecondaryColor}">
+                    <TextBlock
+                        Margin="42,9,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L1" />
+                    <TextBlock
+                        Margin="162,9,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L2" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </DataTemplate>
+    <DataTemplate x:Key="RCB_BeamType_Type2">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="220" Height="132" Background="Transparent">
+                <Path
+                    Data="M 16,37 L 30,37 L 30,104 L 16,104 Z M 190,37 L 204,37 L 204,104 L 190,104 Z"
+                    Fill="{DynamicResource KCS_BGGrayColor}"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="1" />
+                <Path
+                    Data="M 30,48 L 110,48 L 110,66 L 190,66 L 190,92 L 30,92 Z"
+                    Fill="{DynamicResource KCS_SuccessLightColor}"
+                    Stroke="{DynamicResource KCS_TextLink}"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.8" />
+                <Path
+                    Data="M 23,30 L 23,109 M 197,30 L 197,109"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeDashArray="6 3 1 3"
+                    StrokeThickness="0.7" />
+                <Path
+                    Data="M 30,26 L 110,26 M 30,20 L 30,33 M 110,20 L 110,40"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="0.8" />
+                <Grid TextElement.FontSize="10" TextElement.Foreground="{DynamicResource KCS_TextSecondaryColor}">
+                    <TextBlock
+                        Margin="62,9,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L1" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </DataTemplate>
+    <DataTemplate x:Key="RCB_BeamType_Type3">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="220" Height="132" Background="Transparent">
+                <Path
+                    Data="M 16,37 L 30,37 L 30,104 L 16,104 Z M 190,37 L 204,37 L 204,104 L 190,104 Z"
+                    Fill="{DynamicResource KCS_BGGrayColor}"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="1" />
+                <Path
+                    Data="M 30,48 L 110,48 L 110,66 L 190,66 L 190,92 L 105,92 L 72,80 L 30,80 Z"
+                    Fill="{DynamicResource KCS_SuccessLightColor}"
+                    Stroke="{DynamicResource KCS_TextLink}"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.8" />
+                <Path
+                    Data="M 23,30 L 23,109 M 197,30 L 197,109"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeDashArray="6 3 1 3"
+                    StrokeThickness="0.7" />
+                <Path
+                    Data="M 30,26 L 110,26 M 30,20 L 30,33 M 110,20 L 110,40 M 30,113 L 72,113 M 30,106 L 30,119 M 72,100 L 72,119 M 105,113 L 190,113 M 105,104 L 105,119 M 190,106 L 190,119"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="0.8" />
+                <Grid TextElement.FontSize="10" TextElement.Foreground="{DynamicResource KCS_TextSecondaryColor}">
+                    <TextBlock
+                        Margin="62,9,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L1" />
+                    <TextBlock
+                        Margin="42,115,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L2" />
+                    <TextBlock
+                        Margin="140,115,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L3" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </DataTemplate>
+    <DataTemplate x:Key="RCB_BeamType_Type4">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="220" Height="132" Background="Transparent">
+                <Path
+                    Data="M 16,37 L 30,37 L 30,104 L 16,104 Z M 190,37 L 204,37 L 204,104 L 190,104 Z"
+                    Fill="{DynamicResource KCS_BGGrayColor}"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="1" />
+                <Path
+                    Data="M 30,48 L 72,48 L 105,66 L 190,66 L 190,92 L 105,92 L 72,80 L 30,80 Z"
+                    Fill="{DynamicResource KCS_SuccessLightColor}"
+                    Stroke="{DynamicResource KCS_TextLink}"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.8" />
+                <Path
+                    Data="M 23,30 L 23,109 M 197,30 L 197,109"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeDashArray="6 3 1 3"
+                    StrokeThickness="0.7" />
+                <Path
+                    Data="M 30,113 L 72,113 M 30,100 L 30,119 M 72,90 L 72,119 M 72,26 L 105,26 M 72,20 L 72,40 M 105,20 L 105,57"
+                    Stroke="{DynamicResource KCS_SecondaryColor}"
+                    StrokeThickness="0.8" />
+                <Grid TextElement.FontSize="10" TextElement.Foreground="{DynamicResource KCS_TextSecondaryColor}">
+                    <TextBlock
+                        Margin="42,115,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L1" />
+                    <TextBlock
+                        Margin="80,9,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Text="L2" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </DataTemplate>
+</ResourceDictionary>

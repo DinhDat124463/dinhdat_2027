@@ -1,0 +1,529 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7E264A15-A0E7-CEEF-0C5D-1F91B17CA57A}</ProjectGuid>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <RootNamespace>kcs_rcb_core</RootNamespace>
+    <AssemblyName>kcs_rcb_core</AssemblyName>
+    <OutputType>Library</OutputType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <Deterministic>true</Deterministic>
+    <KcsIncludeAutoSlabRegionFinder>true</KcsIncludeAutoSlabRegionFinder>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>true</IncrementalBuild>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>kcs_rcb_core.xml</DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>false</IncrementalBuild>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>kcs_rcb_core.xml</DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Core\clsRCB_RebarJoinData.vb" />
+    <Compile Include="Services\clsRCB_RebarJoin.vb" />
+    <Compile Include="Services\clsRCB_RebarJoin.Drawing.vb" />
+    <Compile Include="Services\clsRCB_RebarJoin.Batch.vb" />
+    <Compile Include="Services\clsRCB_RebarJoin.Preview.vb" />
+    <Compile Include="Views\RCB\vRCB_BeamDesigner.RebarJoin.vb" />
+    <Page Include="Controls\ucRCB_RebarJoinPreview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="Controls\ucRCB_RebarJoinPreview.xaml.vb">
+      <DependentUpon>ucRCB_RebarJoinPreview.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucRCB_RebarJoinPreview.Batch.vb">
+      <DependentUpon>ucRCB_RebarJoinPreview.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_PlanBeamEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="Controls\ucRCB_PlanBeamEditor.xaml.vb">
+      <DependentUpon>ucRCB_PlanBeamEditor.xaml</DependentUpon>
+    </Compile>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="System.Threading.Tasks" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows" />
+    <Import Include="System.Windows.Controls" />
+    <Import Include="System.Windows.Data" />
+    <Import Include="System.Windows.Documents" />
+    <Import Include="System.Windows.Input" />
+    <Import Include="System.Windows.Shapes" />
+    <Import Include="System.Windows.Media" />
+    <Import Include="System.Windows.Media.Imaging" />
+    <Import Include="System.Windows.Navigation" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="My Project\AssemblyInfo.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+    </EmbeddedResource>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>D:\kcs-devteam-2027\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="kcs_common">
+      <HintPath>D:\kcs-devteam-2027\detailing-softs\rcb\2026\kcs_rcb_app\bin\Debug\kcs_common.dll</HintPath>
+    </Reference>
+    <Reference Include="kcs_design_core_v2">
+      <HintPath>D:\kcs-devteam-2027\detailing-softs\rcb\2026\kcs_rcb_app\bin\Debug\kcs_design_core_v2.dll</HintPath>
+    </Reference>
+    <Reference Include="kcs_drawingvisual">
+      <HintPath>D:\kcs-devteam-2027\detailing-softs\rcb\2026\kcs_rcb_app\bin\Debug\kcs_drawingvisual.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Core\clsFunc_RBS.vb" />
+    <Compile Include="Core\clsFunc_RCB.vb" />
+    <Compile Include="Core\clsSYS_VAR.vb" />
+    <Compile Include="Core\clsRCB_SplitData.vb" />
+    <Compile Include="Core\clsRCB_SplitWorkerData.vb" />
+    <Compile Include="Services\clsRCB_SplitWorkers.vb" />
+    <Compile Include="Services\clsRCB_SplitWire.vb" />
+    <Compile Include="Services\clsRCB_SavedDrawing.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.vb" />
+    <Compile Include="Services\clsRCB_SplitCad.vb" />
+    <Compile Include="Services\clsRCB_RebarPolyline.vb" />
+    <Compile Include="Services\clsRCB_SplitPresentation.vb" />
+    <Compile Include="Services\clsRCB_SplitNotes.vb" />
+    <Compile Include="Services\clsRCB_AxisLayout.vb" />
+    <Compile Include="Services\clsRCB_DimensionLayout.vb" />
+    <Compile Include="Core\clsRCB_NumericInput.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.Frame.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.Shared.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.Layout.vb" />
+    <Compile Include="Services\clsRCB_BoundPacking.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.FramedFull.vb" />
+    <Compile Include="Services\clsRCB_SplitDrawing.Reflow.vb" />
+    <Compile Include="Persistence\clsRBS_NoteSettingsStore.vb" />
+    <Compile Include="Rendering\molFunc_RCB_Section.vb" />
+    <Compile Include="Rendering\molRender_Span.vb" />
+    <Compile Include="Rendering\molRender_Support.vb" />
+    <Compile Include="Rendering\molRender.vb" />
+    <Compile Include="Sections\clsRBS_NoteProfiles.vb" />
+    <Compile Include="Sections\clsRBS_NoteLayout.vb" />
+    <Compile Include="Sections\clsSYS_VAR_RBS.vb" />
+    <Compile Include="Sections\molFunc_RBS.vb" />
+    <Compile Include="Services\clsRCB_BarSelection.vb" />
+    <Compile Include="Services\clsRCB_DesignerPerformance.vb" />
+    <Compile Include="Services\clsRCB_RenderPreparation.vb" />
+    <Compile Include="Services\clsRCB_TextMeasure.vb" />
+    <Compile Include="Services\clsRCB_DesignerCache.vb" />
+    <Compile Include="Services\clsRCB_DrawingXData.vb" />
+    <Compile Include="Services\clsRCB_DrawingLink.vb" />
+    <Compile Include="Services\clsRCB_ExportDrawing.vb" />
+    <Compile Include="Services\clsRCB_EditService.vb" />
+    <Compile Include="Services\clsRCB_EditService.Designer.vb" />
+    <Compile Include="Services\clsRCB_Elevation.vb" />
+    <Compile Include="Services\clsRCB_FloorRenderer.vb" />
+    <Compile Include="Services\clsRCB_MiddleBarLayout.vb" />
+    <Compile Include="Services\clsRCB_Project.vb" />
+    <Compile Include="Services\clsRCB_QuickBeamEntry.vb" />
+    <Compile Include="Services\clsRCB_RebarLength.vb" />
+    <Compile Include="Services\clsRCB_RebarMarks.vb" />
+    <Compile Include="Core\clsRebarMarkData.vb" />
+    <Compile Include="Services\clsRebarMarks.vb" />
+    <Compile Include="Services\clsRBS_RebarMarks.vb" />
+    <Compile Include="Services\clsRBS_RebarSchedule.vb" />
+    <Compile Include="Persistence\clsRBS_CTKExport.vb" />
+    <Compile Include="Services\clsRCB_RebarSchedule.vb" />
+    <Compile Include="Services\clsRCB_RebarSchedule.Cache.vb" />
+    <Compile Include="Core\clsSYS_VAR.Schedule.vb" />
+    <Compile Include="CTK\clsCTK_Render.vb" />
+    <Compile Include="CTK\clsCTK_Shape.vb" />
+    <EmbeddedResource Include="CTK\TK_Shapes.json">
+      <LogicalName>kcs_rcb_core.CTK.TK_Shapes.json</LogicalName>
+    </EmbeddedResource>
+    <None Include="CTK\Extract_Templates.py" />
+    <Compile Include="Services\clsRCB_RebarNotes.vb" />
+    <Compile Include="Services\clsRCB_RenderContext.vb" />
+    <Compile Include="Services\clsRCB_SectionLayout.vb" />
+    <Compile Include="Services\clsRCB_SimpleBeamLayout.vb" />
+    <Compile Include="Services\clsRCB_StirrupLayout.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TONG_HOP_CHUC_NANG.md" />
+  </ItemGroup>
+  <Import Project="D:\kcs-devteam-2027\common\kcs_common_v2\kcs_common_extensions.projitems" Label="Shared" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <ItemGroup>
+    <Compile Include="Persistence\clsRCB_ProjectStore.vb" />
+    <Compile Include="Persistence\clsRCB_SettingsStore.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\RBS\vMain_RBS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RBS\vMain_RBS.xaml.vb">
+      <DependentUpon>vMain_RBS.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\RBS\vRBS_NoteSettings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RBS\vRBS_NoteSettings.xaml.vb">
+      <DependentUpon>vRBS_NoteSettings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\clsRCB_BarCapacity.vb" />
+    <Compile Include="Services\clsRCB_ConfigPath.vb" />
+    <Compile Include="Services\clsRCB_HelpWebsite.vb" />
+    <Compile Include="Services\clsRCB_WindowSize.vb" />
+    <Compile Include="Persistence\clsRBS_EditorSession.vb" />
+    <Import Include="kcs_common" />
+    <Import Include="kcs_common.clsSYS_VAR" />
+    <Import Include="kcs_common.Helper_Func" />
+    <Import Include="kcs_rcb_core.clsSYS_VAR" />
+    <Import Include="kcs_rcb_core.molFunc_RBS" />
+    <Import Include="kcs_rcb_core.molFunc_RCB_Section" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="kcs_common_wpf">
+      <HintPath>D:\kcs-devteam-2027\detailing-softs\rcb\2026\kcs_rcb_app\bin\Debug\kcs_common_wpf.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\RCB\vRCB_AnchorSettings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_AnchorSettings.xaml.vb">
+      <DependentUpon>vRCB_AnchorSettings.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\RCB\vRCB_RoofColumnAnchorSettings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_RoofColumnAnchorSettings.xaml.vb">
+      <DependentUpon>vRCB_RoofColumnAnchorSettings.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\RCB\vRCB_HelpChat.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_HelpChat.xaml.vb">
+      <DependentUpon>vRCB_HelpChat.xaml</DependentUpon>
+    </Compile>
+    <Resource Include="Assets\RCB_HelpChat_CutLength.png" />
+    <Resource Include="Assets\RC_BEAM.ico" />
+    <Resource Include="Assets\DetachedBarsSample.png" />
+    <Resource Include="Assets\RBSSectionNotesAutomatic.png" />
+    <Resource Include="Assets\RBSSectionNotesCompact.png" />
+    <Resource Include="Assets\RCBLongitudinalNotesOn.png" />
+    <Resource Include="Assets\RCBLongitudinalNotesOff.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\RCB\vSelected_Type.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vSelected_Type.xaml.vb">
+      <DependentUpon>vSelected_Type.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Assets\Type\BeamTypeDiagrams.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Themes\KCS_SliderStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Resource Include="Assets\Type\Default.jpg" />
+    <Resource Include="Assets\Type\rcb_type-0.jpg" />
+    <Resource Include="Assets\Type\rcb_type-1.jpg" />
+    <Resource Include="Assets\Type\rcb_type-2.jpg" />
+    <Resource Include="Assets\Type\rcb_type-3.jpg" />
+    <Page Include="Controls\ucRCB_AxisLabelEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_AxisLabelEditor.xaml.vb">
+      <DependentUpon>ucRCB_AxisLabelEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\clsRCB_AxisLabelDataGrid.vb" />
+    <Page Include="Controls\ucRCB_BarEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_BarEditor.xaml.vb">
+      <DependentUpon>ucRCB_BarEditor.xaml</DependentUpon>
+    </Compile>
+    <!-- Hiển thị 3D tạm ngưng.
+    <Page Include="Controls\ucRCB_Concrete3D.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_Concrete3D.xaml.vb">
+      <DependentUpon>ucRCB_Concrete3D.xaml</DependentUpon>
+    </Compile>
+    -->
+    <Page Include="Controls\ucRCB_GeometryEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_GeometryEditor.xaml.vb">
+      <DependentUpon>ucRCB_GeometryEditor.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_NhanThep.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_NhanThep.xaml.vb">
+      <DependentUpon>ucRCB_NhanThep.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_SlabEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_SlabEditor.xaml.vb">
+      <DependentUpon>ucRCB_SlabEditor.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_SpanDiagramEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_SpanDiagramEditor.xaml.vb">
+      <DependentUpon>ucRCB_SpanDiagramEditor.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_StirrupEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_StirrupEditor.xaml.vb">
+      <DependentUpon>ucRCB_StirrupEditor.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucRCB_SubPointEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_SubPointEditor.xaml.vb">
+      <DependentUpon>ucRCB_SubPointEditor.xaml</DependentUpon>
+    </Compile>
+    <!-- Hiển thị 3D tạm ngưng.
+    <Page Include="Controls\ucRCB_View3DOptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Controls\ucRCB_View3DOptions.xaml.vb">
+      <DependentUpon>ucRCB_View3DOptions.xaml</DependentUpon>
+    </Compile>
+    -->
+    <Compile Include="Services\clsRCB_BarSelection.Editor.vb" />
+    <!-- Hiển thị 3D tạm ngưng.
+    <Compile Include="Services\clsRCB_Concrete3D.vb" />
+    -->
+    <Compile Include="Services\clsRCB_DesignerUndo.vb" />
+    <Compile Include="Services\clsRCB_EditService.Editor.vb" />
+    <Compile Include="Services\clsRCB_GeometrySelection.vb" />
+    <Compile Include="Services\clsRCB_Rebar3D.vb" />
+    <Compile Include="Services\clsRCB_SelectionRenderer.vb" />
+    <Compile Include="Services\clsRCB_SlabPreviewRenderer.vb" />
+    <Compile Include="Services\clsRCB_Snap.vb" />
+    <Compile Include="Services\clsRCB_Type1Profiles.vb" />
+    <Compile Include="Services\molRCB_EditorAdapters.vb" />
+    <Compile Include="Views\RCB\vRCB_BeamDesigner.Editor.vb" />
+    <Compile Include="Views\RCB\vRCB_BeamDesigner.Snap.vb" />
+    <Page Include="Views\RCB\vRCB_BeamDesigner.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_BeamDesigner.xaml.vb">
+      <DependentUpon>vRCB_BeamDesigner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Persistence\clsRCB_EditorSession.vb" />
+    <Compile Include="Views\RCB\vRCB_BeamDesigner.Session.vb" />
+    <Compile Include="Core\clsSYS_VAR.Designer.vb" />
+    <Compile Include="Services\clsRCB_DesignerRender.vb" />
+    <Compile Include="Services\clsRCB_EditorTheme.vb" />
+    <Compile Include="Services\clsRCB_CachedDrawingVisual.vb" />
+    <Compile Include="Services\clsRCB_HoverDrawingVisual.vb" />
+    <!-- Hiển thị 3D tạm ngưng.
+    <Reference Include="HelixToolkit.Wpf">
+      <HintPath>..\..\..\..\dll\Helix\HelixToolkit.Wpf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    -->
+    <!-- Hiển thị 3D tạm ngưng.
+    <ProjectReference Include="..\..\..\..\common\kcs_common_helix3D_v2\kcs_common_helix3D_v2.vbproj">
+      <Project>{0B283701-FBD0-844B-9B57-E54C564D809A}</Project>
+      <Name>kcs_common_helix3D_v2</Name>
+      <Private>True</Private>
+    </ProjectReference>
+    -->
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Services\clsRCB_Project.Designer.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Services\clsRCB_PreviewCache.vb" />
+    <Compile Include="Services\clsRCB_DetachedBars.vb" />
+    <Compile Include="Services\clsRCB_QuickBeamEntry.Editor.vb" />
+    <Compile Include="Services\clsRCB_Type4QuickEntry.vb" />
+    <Page Include="Views\RCB\vRCB_SimpleBeamType.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_SimpleBeamType.xaml.vb">
+      <DependentUpon>vRCB_SimpleBeamType.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\RCB\vRCB_SlopedQuickEntry.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_SlopedQuickEntry.xaml.vb">
+      <DependentUpon>vRCB_SlopedQuickEntry.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\RCB\vRCB_Type4QuickEntry.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\RCB\vRCB_Type4QuickEntry.xaml.vb">
+      <DependentUpon>vRCB_Type4QuickEntry.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\clsRCB_PreviewRenderer.vb" />
+    <Compile Include="Core\clsSYS_VAR.ProjectOpen.vb" />
+    <Compile Include="Services\clsRCB_ProjectOpen.vb" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <UsingTask TaskName="Extract_Rcb_Verified_Help" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceFile ParameterType="System.String" Required="true" />
+      <DestinationFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string content = File.ReadAllText(SourceFile);
+        var sections = Regex.Matches(content, @"(?ms)^## (?<title>[^\r\n]+)\r?\n(?<body>.*?)(?=^## |\z)");
+        var titles = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var entries = new System.Collections.Generic.List<string>();
+        foreach (Match section in sections)
+        {
+            string title = section.Groups["title"].Value.Trim();
+            string body = section.Groups["body"].Value;
+            if (!titles.Add(title))
+            {
+                Log.LogError("Mục chức năng bị trùng: " + title);
+                return false;
+            }
+            if (!Regex.IsMatch(body, @"(?m)^- \*\*Xác minh:\*\* Đã xác minh[ \t]*\r?$"))
+                continue;
+
+            var location = Regex.Match(body, @"(?m)^- \*\*Vị trí mở:\*\* (?<text>[^\r\n]+)");
+            var condition = Regex.Match(body, @"(?m)^- \*\*Điều kiện:\*\* (?<text>[^\r\n]+)");
+            var stepBlock = Regex.Match(body, @"(?m)^\*\*Các bước:\*\*[ \t]*\r?\n(?:[ \t]*\r?\n)*(?<steps>(?:^[1-9]\d*\. [^\r\n]+(?:\r?\n|\z))+)");
+            var steps = Regex.Matches(stepBlock.Groups["steps"].Value, @"(?m)^(?<number>[1-9]\d*)\. (?<text>[^\r\n]+)");
+            if (!location.Success || steps.Count == 0)
+            {
+                Log.LogError("Mục đã xác minh cần vị trí mở và các bước đánh số: " + title);
+                return false;
+            }
+
+            var lines = new System.Collections.Generic.List<string> { "## " + title, "Vị trí mở: " + location.Groups["text"].Value.Trim() };
+            if (condition.Success)
+                lines.Add("Điều kiện: " + condition.Groups["text"].Value.Trim());
+            for (int i = 0; i < steps.Count; i++)
+            {
+                if (steps[i].Groups["number"].Value != (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture))
+                {
+                    Log.LogError("Các bước phải đánh số liên tiếp từ 1: " + title);
+                    return false;
+                }
+                lines.Add(steps[i].Value.Trim());
+            }
+            entries.Add(string.Join(Environment.NewLine, lines));
+        }
+        if (entries.Count == 0)
+        {
+            Log.LogError("TONG_HOP_CHUC_NANG.md chưa có chức năng đã xác minh cho Hỏi đáp.");
+            return false;
+        }
+        string approved = string.Join(Environment.NewLine + Environment.NewLine, entries);
+        Directory.CreateDirectory(Path.GetDirectoryName(DestinationFile));
+        if (!File.Exists(DestinationFile) || File.ReadAllText(DestinationFile) != approved)
+            File.WriteAllText(DestinationFile, approved);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <ItemGroup>
+    <Compile Include="Core\cSTR_RCB_TitleBlockData.vb" />
+    <Compile Include="Services\molFunc_RCB_TitleBlock.vb" />
+    <Compile Include="Services\clsRCB_TitleBlockLayout.vb" />
+  </ItemGroup>
+</Project>

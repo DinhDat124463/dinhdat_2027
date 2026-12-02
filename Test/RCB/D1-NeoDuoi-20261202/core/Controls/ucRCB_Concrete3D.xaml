@@ -1,0 +1,64 @@
+﻿<UserControl
+    x:Class="ucRCB_Concrete3D"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helix="clr-namespace:kcs_common_helix3D_v2;assembly=kcs_common_helix3D_v2"
+    xmlns:local="clr-namespace:kcs_rcb_core"
+    FontFamily="Segoe UI"
+    Loaded="ucRCB_Concrete3D_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Background="{DynamicResource KCS_BGWhiteColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <helix:ctrHelix3D
+            x:Name="concreteViewport"
+            Grid.Row="0"
+            Background="#0F1B41"
+            PreviewMouseDown="concreteViewport_PreviewMouseDown"
+            PreviewMouseLeftButtonDown="concreteViewport_PreviewMouseLeftButtonDown" />
+        <local:ucRCB_View3DOptions
+            x:Name="displayOptions"
+            Grid.Row="0"
+            Width="180"
+            Margin="8"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Panel.ZIndex="1"
+            OpacityChanged="displayOptions_OpacityChanged" />
+        <Border Grid.Row="1" Background="{DynamicResource KCS_BGLightColor}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="7" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="7" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    FontSize="11"
+                    Foreground="{DynamicResource KCS_TextSecondaryColor}"
+                    Text="Shift + kéo chuột giữa: xoay 3D · Lăn chuột: thu/phóng · Chuột giữa hai lần: vừa khung"
+                    TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

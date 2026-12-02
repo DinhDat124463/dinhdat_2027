@@ -1,0 +1,1987 @@
+﻿<Window
+    x:Class="vRCB_AnchorSettings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:num="clr-namespace:kcs_rcb_core"
+    Title="Thiết lập chung"
+    Width="1080"
+    Height="640"
+    MinWidth="960"
+    MinHeight="580"
+    AllowsTransparency="True"
+    Background="Transparent"
+    FontFamily="Segoe UI"
+    FontSize="13"
+    Icon="/kcs_rcb_core;component/Assets/RC_BEAM.ico"
+    PreviewKeyDown="vRCB_AnchorSettings_PreviewKeyDown"
+    ResizeMode="CanResizeWithGrip"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_TextBoxStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_CheckboxStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="SettingsPageVisibility" />
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="5" />
+        </Grid.RowDefinitions>
+        <Border
+            x:Name="borMain"
+            Grid.Row="1"
+            Grid.Column="1"
+            Background="{StaticResource KCS_BGWhiteColor}"
+            BorderBrush="{StaticResource KCS_DarkPrimaryColor}"
+            BorderThickness="1"
+            CornerRadius="5"
+            Effect="{StaticResource KCS_DropShadow}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="26" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="80" />
+                </Grid.RowDefinitions>
+                <Border
+                    x:Name="borHeader"
+                    Background="{StaticResource KCS_DarkPrimaryColor}"
+                    CornerRadius="3,3,0,0"
+                    MouseDown="borHeader_MouseDown">
+                    <Grid>
+                        <StackPanel
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <Image
+                                Height="18"
+                                Margin="10,0,0,0"
+                                Source="/kcs_common_wpf;component/Assets/Images/Global/favicon.ico" />
+                            <Border Width="10" />
+                            <TextBlock
+                                x:Name="lblForm_Title"
+                                FontSize="15"
+                                Foreground="{StaticResource KCS_TextIconColor}"
+                                Text="Thiết lập chung"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            x:Name="btnClose"
+                            Width="22"
+                            Margin="0,0,8,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Click="btnClose_Click"
+                            Style="{StaticResource KCS_CloseButton}" />
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="204" />
+                        <ColumnDefinition Width="1" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Background="{StaticResource KCS_BGLightColor}" />
+                    <Border Grid.Column="1" Background="{StaticResource KCS_BGGrayColor}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="12" />
+                        </Grid.RowDefinitions>
+                        <ScrollViewer
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <RadioButton
+                                    x:Name="rdbAnchor"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Neo cốt thép"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbAdditionalBarLength"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Chiều dài thép gia cường"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbMiddleBar"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Thép chống phình"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbHungBar"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Con kê"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbRebarLength"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Cắt chẵn cây thép"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbLongitudinalSection"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Mặt cắt dọc"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbCrossSection"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Mặt cắt ngang"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton
+                                    x:Name="rdbMisc"
+                                    Margin="0,0,0,6"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    Background="Transparent"
+                                    GroupName="SettingsPage"
+                                    Style="{StaticResource KCS_SideBar_RadioButton}">
+                                    <Grid MinHeight="44">
+                                        <Border Background="{StaticResource KCS_LightPrimaryColor}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <Border
+                                            Width="3"
+                                            HorizontalAlignment="Left"
+                                            Background="{StaticResource KCS_DarkPrimaryColor}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource SettingsPageVisibility}}" />
+                                        <TextBlock
+                                            Margin="12,10,8,10"
+                                            VerticalAlignment="Center"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                            Text="Các thông số khác"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </RadioButton>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                    <Grid Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="20" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="12" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="1" Grid.Column="1">
+                            <Grid x:Name="tabAnchor" Visibility="{Binding IsChecked, ElementName=rdbAnchor, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Neo cốt thép"
+                                    TextWrapping="Wrap" />
+                                <ContentControl
+                                    Grid.Row="2"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <ScrollViewer
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="8" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="8" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1" Grid.Column="1">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <GroupBox
+                                                    Grid.Row="0"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Neo tại điểm nhấn dầm">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="*" />
+                                                            <RowDefinition Height="12" />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid Grid.Row="1" Grid.Column="1">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="12" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="Hệ số chiều dài neo (D)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtProfileFactor"
+                                                                Grid.Column="2"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True"
+                                                                ToolTip="Chiều dài neo bằng hệ số nhân đường kính thực của thanh; tính theo tổng các đoạn bẻ của đầu neo." />
+                                                        </Grid>
+                                                    </Grid>
+                                                </GroupBox>
+                                                <GroupBox
+                                                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                    x:Name="grpFactors"
+                                                    Grid.Row="2"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top">
+                                                    <GroupBox.Header>
+                                                        <CheckBox
+                                                            x:Name="chkUseRuleBasedAnchorage"
+                                                            Click="chkUseRuleBasedAnchorage_Click"
+                                                            Content="Neo thép theo các hệ số cấu tạo dưới đây"
+                                                            FontSize="14"
+                                                            Style="{StaticResource KCS_CheckBox}" />
+                                                    </GroupBox.Header>
+                                                    <Grid x:Name="grdFactorsContent">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="32" />
+                                                            <RowDefinition Height="36" />
+                                                            <RowDefinition Height="36" />
+                                                            <RowDefinition Height="36" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock
+                                                            x:Name="txtSupportTypeHeader"
+                                                            VerticalAlignment="Center"
+                                                            FontWeight="SemiBold"
+                                                            Text="Loại gối"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            x:Name="txtTopHeader"
+                                                            Grid.Column="2"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            FontWeight="SemiBold"
+                                                            Text="Lớp trên"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            x:Name="txtBottomHeader"
+                                                            Grid.Column="4"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            FontWeight="SemiBold"
+                                                            Text="Lớp dưới"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            x:Name="txtWallLabel"
+                                                            Grid.Row="1"
+                                                            VerticalAlignment="Center"
+                                                            Text="Vách"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtWallTopFactor"
+                                                            Grid.Row="1"
+                                                            Grid.Column="2"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtWallBottomFactor"
+                                                            Grid.Row="1"
+                                                            Grid.Column="4"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            x:Name="txtColumnLabel"
+                                                            Grid.Row="2"
+                                                            VerticalAlignment="Center"
+                                                            Text="Cột / cột mái"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtColumnTopFactor"
+                                                            Grid.Row="2"
+                                                            Grid.Column="2"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtColumnBottomFactor"
+                                                            Grid.Row="2"
+                                                            Grid.Column="4"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            x:Name="txtBeamLabel"
+                                                            Grid.Row="3"
+                                                            VerticalAlignment="Center"
+                                                            Text="Dầm đỡ"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtSupportBeamTopFactor"
+                                                            Grid.Row="3"
+                                                            Grid.Column="2"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBox
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtSupportBeamBottomFactor"
+                                                            Grid.Row="3"
+                                                            Grid.Column="4"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                    </Grid>
+                                                </GroupBox>
+                                                <Button
+                                                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                    x:Name="btnRoofColumnAnchor"
+                                                    Grid.Row="4"
+                                                    HorizontalAlignment="Left"
+                                                    Click="btnRoofColumnAnchor_Click"
+                                                    Content="Thiết lập neo cột mái"
+                                                    Style="{StaticResource KCS_PrimaryButton}" />
+                                                <GroupBox
+                                                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                    x:Name="grpHook"
+                                                    Grid.Row="6"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Cấu tạo đoạn neo">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="*" />
+                                                            <RowDefinition Height="12" />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid Grid.Row="1" Grid.Column="1">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="12" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="36" />
+                                                                <RowDefinition Height="36" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock
+                                                                x:Name="txtAdditionalLabel"
+                                                                VerticalAlignment="Center"
+                                                                Text="Gia tăng neo khi có thép lớp K (D)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtAdditionalFactor"
+                                                                Grid.Column="2"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                x:Name="txtMinimumHookLabel"
+                                                                Grid.Row="1"
+                                                                VerticalAlignment="Center"
+                                                                Text="Chiều dài đoạn móc tối thiểu (mm)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMinimumHookLength"
+                                                                Grid.Row="1"
+                                                                Grid.Column="2"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </Grid>
+                                                    </Grid>
+                                                </GroupBox>
+                                                <GroupBox
+                                                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                    x:Name="grpCantilever"
+                                                    Grid.Row="8"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Đầu công xôn">
+                                                    <StackPanel Margin="12,8,12,12" Orientation="Horizontal">
+                                                        <RadioButton
+                                                            x:Name="rdbCantileverLayerOneOnly"
+                                                            Content="Chỉ bẻ mỏ lớp 1"
+                                                            GroupName="CantileverHook" />
+                                                        <Border Width="28" />
+                                                        <RadioButton
+                                                            x:Name="rdbCantileverAllLayers"
+                                                            Content="Bẻ mỏ tất cả các lớp"
+                                                            GroupName="CantileverHook" />
+                                                    </StackPanel>
+                                                </GroupBox>
+                                            </Grid>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </ContentControl>
+                            </Grid>
+                            <Grid x:Name="tabAdditionalBarLength" Visibility="{Binding IsChecked, ElementName=rdbAdditionalBarLength, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Chiều dài thép gia cường"
+                                    TextWrapping="Wrap" />
+                                <ContentControl
+                                    Grid.Row="2"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <ScrollViewer
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="8" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="8" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1" Grid.Column="1">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="12" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="12" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock
+                                                    Foreground="{StaticResource KCS_TextSecondaryColor}"
+                                                    Text="L là chiều dài nhịp thông thủy. Khoảng cách từ mép gối đến đầu thanh được xác định theo L / k, với k là hệ số của lớp thép đang xét."
+                                                    TextWrapping="Wrap" />
+                                                <Grid Grid.Row="2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="16" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <GroupBox
+                                                        Grid.Column="2"
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Top"
+                                                        Header="Thép nhịp">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 1"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainBottomDivisor"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="1"
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 2"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainBottomDivisor2"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Row="1"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="2"
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 3"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainBottomDivisor3"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Row="2"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </Grid>
+                                                    </GroupBox>
+                                                    <GroupBox
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Top"
+                                                        Header="Thép gối">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 1"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainTopDivisor"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="1"
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 2"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainTopDivisor2"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Row="1"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="2"
+                                                                VerticalAlignment="Center"
+                                                                Text="Lớp 3"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMainTopDivisor3"
+                                                                GotKeyboardFocus="AdditionalBarLengthInput_Changed"
+                                                                TextChanged="AdditionalBarLengthInput_Changed"
+                                                                Grid.Row="2"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </Grid>
+                                                    </GroupBox>
+                                                </Grid>
+                                                <Grid Grid.Row="4">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="16" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Background="{StaticResource KCS_BGLightColor}" CornerRadius="3">
+                                                        <StackPanel Margin="8,10">
+                                                            <TextBlock
+                                                                HorizontalAlignment="Center"
+                                                                FontWeight="SemiBold"
+                                                                Foreground="{StaticResource KCS_TextLink}"
+                                                                Text="Thép gối vươn vào nhịp" />
+                                                            <Viewbox Stretch="Uniform">
+                                                                <Canvas x:Name="canvasSupportBarLengthPreview" Width="400" Height="190" />
+                                                            </Viewbox>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Grid.Column="2" Background="{StaticResource KCS_BGLightColor}" CornerRadius="3">
+                                                        <StackPanel Margin="8,10">
+                                                            <TextBlock
+                                                                HorizontalAlignment="Center"
+                                                                FontWeight="SemiBold"
+                                                                Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                                Text="Thép nhịp giữa hai gối" />
+                                                            <Viewbox Stretch="Uniform">
+                                                                <Canvas x:Name="canvasSpanBarLengthPreview" Width="400" Height="190" />
+                                                            </Viewbox>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Grid>
+                                            </Grid>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </ContentControl>
+                            </Grid>
+                            <Grid x:Name="tabMiddleBar" Visibility="{Binding IsChecked, ElementName=rdbMiddleBar, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Thép chống phình"
+                                    TextWrapping="Wrap" />
+                                <ContentControl
+                                    Grid.Row="2"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <ScrollViewer
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="8" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="8" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1" Grid.Column="1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="20" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <GroupBox
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Thép cấu tạo giữa dầm">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="130" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="38" />
+                                                            <RowDefinition Height="38" />
+                                                            <RowDefinition Height="38" />
+                                                            <RowDefinition Height="38" />
+                                                            <RowDefinition Height="34" />
+                                                            <RowDefinition Height="34" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Text="Chiều cao dầm bắt đầu bố trí (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleBarHeightLimit"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            Grid.Row="1"
+                                                            VerticalAlignment="Center"
+                                                            Text="Đường kính (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleBarDiameter"
+                                                            Grid.Row="1"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            Grid.Row="2"
+                                                            VerticalAlignment="Center"
+                                                            Text="Khoảng cách (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleBarSpacing"
+                                                            Grid.Row="2"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            Grid.Row="3"
+                                                            VerticalAlignment="Center"
+                                                            Text="Chiều dài ăn vào cột (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleBarEmbedLength"
+                                                            Grid.Row="3"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <RadioButton
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="rdbMiddleBarPassColumns"
+                                                            Grid.Row="4"
+                                                            Grid.ColumnSpan="2"
+                                                            VerticalAlignment="Center"
+                                                            Content="Kéo dài qua cột"
+                                                            GroupName="MiddleBarMode" />
+                                                        <RadioButton
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="rdbMiddleBarStopAtColumns"
+                                                            Grid.Row="5"
+                                                            Grid.ColumnSpan="2"
+                                                            VerticalAlignment="Center"
+                                                            Content="Ngắt ở các cột"
+                                                            GroupName="MiddleBarMode" />
+                                                    </Grid>
+                                                </GroupBox>
+                                                <GroupBox
+                                                    Grid.Column="2"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Thép đai chống phình">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="130" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="38" />
+                                                            <RowDefinition Height="38" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Text="Đường kính cốt đai (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleStirrupDiameter"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        <TextBlock
+                                                            Grid.Row="1"
+                                                            VerticalAlignment="Center"
+                                                            Text="Khoảng cách cốt đai (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMiddleStirrupSpacing"
+                                                            Grid.Row="1"
+                                                            Grid.Column="1"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Center"
+                                                            num:clsRCB_NumericInput.IsNumeric="True" />
+                                                    </Grid>
+                                                </GroupBox>
+                                            </Grid>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </ContentControl>
+                            </Grid>
+                            <Grid x:Name="tabLongitudinalSection" Visibility="{Binding IsChecked, ElementName=rdbLongitudinalSection, Converter={StaticResource SettingsPageVisibility}}">
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="12" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <GroupBox VerticalAlignment="Top" Margin="0" Padding="0">
+                                                <GroupBox.Header>
+                                                    <TextBlock
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                        Text="Tỷ lệ và hiển thị mặt đứng"
+                                                        TextWrapping="Wrap" />
+                                                </GroupBox.Header>
+                                                <StackPanel Margin="12,10,12,14">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Text="Tỷ lệ mặt đứng 1:"
+                                                            TextWrapping="Wrap" />
+                                                        <ContentControl Grid.Column="2" Margin="0,0,30,0">
+                                                            <TextBox
+                                                                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtMiscDrawScale"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </ContentControl>
+                                                    </Grid>
+                                                    <Grid Margin="0,7,0,0">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="6" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <CheckBox
+                                                            x:Name="chkUseDetachedLongitudinalBarsDefault"
+                                                            Grid.ColumnSpan="3"
+                                                            Margin="0"
+                                                            Style="{StaticResource KCS_CheckBox}">
+                                                            <TextBlock
+                                                                MaxWidth="250"
+                                                                Text="Mặc định tách thép dọc khi mẫu số tỷ lệ mặt đứng lớn hơn hoặc bằng"
+                                                                TextWrapping="Wrap" />
+                                                        </CheckBox>
+                                                        <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal">
+                                                            <TextBox
+                                                                x:Name="txtMiscDetachedLongitudinalBarsScale"
+                                                                Width="100"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True"
+                                                                AutomationProperties.Name="Ngưỡng mẫu số tỷ lệ mặt đứng để tách thép dọc" />
+                                                            <Button
+                                                                x:Name="btnDetachedBarsSample"
+                                                                Width="24"
+                                                                Height="24"
+                                                                Margin="6,0,0,0"
+                                                                Padding="0"
+                                                                VerticalAlignment="Center"
+                                                                AutomationProperties.Name="Xem mẫu tách thép dọc"
+                                                                Click="btnDetachedBarsSample_Click"
+                                                                Content="i"
+                                                                FontWeight="SemiBold"
+                                                                Style="{StaticResource KCS_SuccessButton}"
+                                                                ToolTip="Xem mẫu tách thép dọc" />
+                                                        </StackPanel>
+                                                        <Popup
+                                                            x:Name="popupDetachedBarsSample"
+                                                            AllowsTransparency="True"
+                                                            HorizontalOffset="-320"
+                                                            Placement="Bottom"
+                                                            PlacementTarget="{Binding ElementName=btnDetachedBarsSample}"
+                                                            StaysOpen="False">
+                                                            <StackPanel Width="700" PreviewKeyDown="vRCB_AnchorSettings_PreviewKeyDown">
+                                                                <Polygon
+                                                                    Margin="326,0,0,-1"
+                                                                    HorizontalAlignment="Left"
+                                                                    Panel.ZIndex="1"
+                                                                    Fill="{StaticResource KCS_BGWhiteColor}"
+                                                                    Points="0,8 6,0 12,8"
+                                                                    Stroke="{StaticResource KCS_SecondaryColor}" />
+                                                                <Border
+                                                                    Padding="12"
+                                                                    Background="{StaticResource KCS_BGWhiteColor}"
+                                                                    BorderBrush="{StaticResource KCS_SecondaryColor}"
+                                                                    BorderThickness="1"
+                                                                    CornerRadius="3">
+                                                                    <StackPanel>
+                                                                        <DockPanel Margin="0,0,0,8">
+                                                                            <Button
+                                                                                x:Name="btnCloseDetachedBarsSample"
+                                                                                AutomationProperties.Name="Đóng mẫu tách thép dọc"
+                                                                                Click="btnCloseDetachedBarsSample_Click"
+                                                                                DockPanel.Dock="Right"
+                                                                                Foreground="{StaticResource KCS_TextPrimaryColor}"
+                                                                                Style="{StaticResource KCS_CloseButton}" />
+                                                                            <TextBlock
+                                                                                VerticalAlignment="Center"
+                                                                                FontWeight="SemiBold"
+                                                                                Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                                                Text="Mẫu tách thép dọc" />
+                                                                        </DockPanel>
+                                                                        <Image
+                                                                            x:Name="imgDetachedBarsSample"
+                                                                            MaxHeight="420"
+                                                                            AutomationProperties.Name="Mặt đứng dầm với thép dọc tách phía trên và phía dưới"
+                                                                            Source="/kcs_rcb_core;component/Assets/DetachedBarsSample.png"
+                                                                            Stretch="Uniform" />
+                                                                        <TextBlock
+                                                                            Margin="0,8,0,0"
+                                                                            Text="Thép dọc được thể hiện phía trên và phía dưới thân dầm."
+                                                                            TextWrapping="Wrap" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </StackPanel>
+                                                        </Popup>
+                                                    </Grid>
+                                                    <StackPanel Margin="0,12,0,0">
+                                                        <CheckBox
+                                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="chkOnlyShowNamedAxes"
+                                                            Margin="0,4,0,4"
+                                                            Style="{StaticResource KCS_CheckBox}">
+                                                            <TextBlock Text="Chỉ vẽ trục có tên trên mặt đứng" TextWrapping="Wrap" />
+                                                        </CheckBox>
+                                                        <CheckBox
+                                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="chkShowSupportDimensions"
+                                                            Margin="0,4,0,4"
+                                                            Style="{StaticResource KCS_CheckBox}">
+                                                            <TextBlock Text="Thể hiện DIM kích thước cột" TextWrapping="Wrap" />
+                                                        </CheckBox>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </GroupBox>
+                                            <GroupBox Grid.Row="2" Margin="0" Padding="0" Header="Ghi chú I lặp trên mặt đứng">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="8" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="8" />
+                                                    </Grid.RowDefinitions>
+                                                    <RadioButton
+                                                        x:Name="rdbShowRepeatedLongitudinalINotes"
+                                                        Margin="0,4,0,6"
+                                                        HorizontalAlignment="Center"
+                                                        Content="Bật ghi chú I lặp"
+                                                        GroupName="RepeatedLongitudinalINotes" />
+                                                    <RadioButton
+                                                        x:Name="rdbHideRepeatedLongitudinalINotes"
+                                                        Grid.Column="2"
+                                                        Margin="0,4,0,6"
+                                                        HorizontalAlignment="Center"
+                                                        Content="Tắt ghi chú I lặp"
+                                                        GroupName="RepeatedLongitudinalINotes" />
+                                                    <Button
+                                                        x:Name="btnLongitudinalNotesOnPreview"
+                                                        Grid.Row="1"
+                                                        Margin="4,0"
+                                                        HorizontalAlignment="Center"
+                                                        AutomationProperties.Name="Phóng to ảnh Bật ghi chú I lặp"
+                                                        Click="LongitudinalNotesPreview_Click"
+                                                        Cursor="Hand"
+                                                        Style="{StaticResource KCS_FlatButton}"
+                                                        ToolTip="Phóng to ảnh Bật">
+                                                        <Image
+                                                            MaxWidth="150"
+                                                            MaxHeight="62"
+                                                            Source="/kcs_rcb_core;component/Assets/RCBLongitudinalNotesOn.png"
+                                                            Stretch="Uniform" />
+                                                    </Button>
+                                                    <Button
+                                                        x:Name="btnLongitudinalNotesOffPreview"
+                                                        Grid.Row="1"
+                                                        Grid.Column="2"
+                                                        Margin="4,0"
+                                                        HorizontalAlignment="Center"
+                                                        AutomationProperties.Name="Phóng to ảnh Tắt ghi chú I lặp"
+                                                        Click="LongitudinalNotesPreview_Click"
+                                                        Cursor="Hand"
+                                                        Style="{StaticResource KCS_FlatButton}"
+                                                        ToolTip="Phóng to ảnh Tắt">
+                                                        <Image
+                                                            MaxWidth="150"
+                                                            MaxHeight="62"
+                                                            Source="/kcs_rcb_core;component/Assets/RCBLongitudinalNotesOff.png"
+                                                            Stretch="Uniform" />
+                                                    </Button>
+                                                    <Popup
+                                                        x:Name="popupLongitudinalNotesPreview"
+                                                        AllowsTransparency="True"
+                                                        Placement="Center"
+                                                        PlacementTarget="{Binding ElementName=borMain}"
+                                                        StaysOpen="False">
+                                                        <Border
+                                                            Width="{Binding ActualWidth, ElementName=tabLongitudinalSection}"
+                                                            MaxWidth="1050"
+                                                            Background="{StaticResource KCS_BGWhiteColor}"
+                                                            BorderBrush="{StaticResource KCS_SecondaryColor}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="3"
+                                                            PreviewKeyDown="vRCB_AnchorSettings_PreviewKeyDown">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="12" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="12" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="Auto" />
+                                                                    <RowDefinition Height="Auto" />
+                                                                    <RowDefinition Height="12" />
+                                                                </Grid.RowDefinitions>
+                                                                <DockPanel Grid.Column="1" Margin="0,6,0,8">
+                                                                    <Button
+                                                                        x:Name="btnCloseLongitudinalNotesPreview"
+                                                                        HorizontalAlignment="Right"
+                                                                        AutomationProperties.Name="Đóng ảnh phóng to"
+                                                                        Click="btnCloseLongitudinalNotesPreview_Click"
+                                                                        DockPanel.Dock="Right"
+                                                                        Style="{StaticResource KCS_CloseButton_Red}" />
+                                                                    <TextBlock
+                                                                        VerticalAlignment="Center"
+                                                                        FontWeight="SemiBold"
+                                                                        Text="Ghi chú I lặp trên mặt đứng" />
+                                                                </DockPanel>
+                                                                <Image
+                                                                    x:Name="imgLongitudinalNotesPreview"
+                                                                    Grid.Row="1"
+                                                                    Grid.Column="1"
+                                                                    MaxHeight="420"
+                                                                    Stretch="Uniform" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </Popup>
+                                                </Grid>
+                                            </GroupBox>
+                                        </Grid>
+                                        <Grid Grid.Column="2">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="12" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <GroupBox
+                                                Margin="0"
+                                                Padding="0">
+                                                <GroupBox.Header>
+                                                    <TextBlock
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                        Text="Ghi chú cốt thép đai"
+                                                        TextWrapping="Wrap" />
+                                                </GroupBox.Header>
+                                                <StackPanel Margin="12,10,12,14">
+                                                    <RadioButton
+                                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="rdbStirrupNoteOnElevation"
+                                                        Margin="0,4,0,4"
+                                                        GroupName="StirrupNoteLocation">
+                                                        <TextBlock Text="Trên mặt đứng của dầm" TextWrapping="Wrap" />
+                                                    </RadioButton>
+                                                    <RadioButton
+                                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="rdbStirrupNoteOnDimension"
+                                                        Margin="0,4,0,4"
+                                                        GroupName="StirrupNoteLocation">
+                                                        <TextBlock Text="Trên đường thể hiện khoảng cách" TextWrapping="Wrap" />
+                                                    </RadioButton>
+                                                    <StackPanel Margin="0,10,0,0">
+                                                        <CheckBox
+                                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="chkShowStirrupQuantity"
+                                                            Margin="0,4,0,4"
+                                                            Style="{StaticResource KCS_CheckBox}">
+                                                            <TextBlock Text="Thể hiện số lượng cốt đai" TextWrapping="Wrap" />
+                                                        </CheckBox>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </GroupBox>
+                                            <GroupBox
+                                                Grid.Row="2"
+                                                Margin="0"
+                                                Padding="0">
+                                                <GroupBox.Header>
+                                                    <TextBlock
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                        Text="Tên mặt cắt"
+                                                        TextWrapping="Wrap" />
+                                                </GroupBox.Header>
+                                                <StackPanel Margin="12,10,12,14">
+                                                    <RadioButton
+                                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="rdbSectionLabelBoth"
+                                                        Margin="0,4,0,4"
+                                                        GroupName="SectionLabelPlacement">
+                                                        <TextBlock Text="Cả trên và dưới" TextWrapping="Wrap" />
+                                                    </RadioButton>
+                                                    <RadioButton
+                                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="rdbSectionLabelTop"
+                                                        Margin="0,4,0,4"
+                                                        GroupName="SectionLabelPlacement">
+                                                        <TextBlock Text="Chỉ thể hiện ở trên" TextWrapping="Wrap" />
+                                                    </RadioButton>
+                                                    <RadioButton
+                                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="rdbSectionLabelBottom"
+                                                        Margin="0,4,0,4"
+                                                        GroupName="SectionLabelPlacement">
+                                                        <TextBlock Text="Chỉ thể hiện ở dưới" TextWrapping="Wrap" />
+                                                    </RadioButton>
+                                                    <Separator Margin="0,12,0,10" />
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Text="Khoảng cách St (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <ContentControl Grid.Column="2">
+                                                            <TextBox
+                                                                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtSectionLabelTopOffset"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True"
+                                                                ToolTip="St × tỷ lệ vẽ, tính từ biên trên đến điểm đặt chữ: dương lên, âm xuống, 0 tại biên. Không tự dịch tránh chồng." />
+                                                        </ContentControl>
+                                                        <TextBlock
+                                                            Grid.Row="2"
+                                                            VerticalAlignment="Center"
+                                                            Text="Khoảng cách Sb (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <ContentControl Grid.Row="2" Grid.Column="2">
+                                                            <TextBox
+                                                                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtSectionLabelBottomOffset"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True"
+                                                                ToolTip="Sb × tỷ lệ vẽ, tính từ biên dưới đến điểm đặt chữ: dương lên, âm xuống, 0 tại biên. Không tự dịch tránh chồng." />
+                                                        </ContentControl>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </GroupBox>
+                                        </Grid>
+                                    </Grid>
+                                </ScrollViewer>
+                            </Grid>
+                            <Grid x:Name="tabCrossSection" Visibility="{Binding IsChecked, ElementName=rdbCrossSection, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <GroupBox
+                                    Grid.ColumnSpan="3"
+                                    Margin="0"
+                                    Padding="0"
+                                    Header="Bố trí ghi chú thép mặt cắt ngang (RBS)">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="8" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <RadioButton
+                                            x:Name="rdbAutomaticRBSSectionNotes"
+                                            HorizontalAlignment="Center"
+                                            GroupName="RBSSectionNotes">
+                                            <TextBlock Text="Tự động hiện hành" TextWrapping="Wrap" />
+                                        </RadioButton>
+                                        <RadioButton
+                                            x:Name="rdbCompactRBSSectionNotes"
+                                            Grid.Column="2"
+                                            HorizontalAlignment="Center"
+                                            GroupName="RBSSectionNotes">
+                                            <TextBlock Text="Giữ vị trí I/M, đặt K/K3 bên phải" TextWrapping="Wrap" />
+                                        </RadioButton>
+                                        <Image
+                                            Grid.Row="2"
+                                            MaxWidth="265"
+                                            MaxHeight="460"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Top"
+                                            AutomationProperties.Name="Mặt cắt minh họa bố trí tự động"
+                                            Source="/kcs_rcb_core;component/Assets/RBSSectionNotesAutomatic.png"
+                                            Stretch="Uniform" />
+                                        <Image
+                                            Grid.Row="2"
+                                            Grid.Column="2"
+                                            MaxWidth="265"
+                                            MaxHeight="460"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Top"
+                                            AutomationProperties.Name="Mặt cắt minh họa K và K3 bên phải"
+                                            Source="/kcs_rcb_core;component/Assets/RBSSectionNotesCompact.png"
+                                            Stretch="Uniform" />
+                                    </Grid>
+                                </GroupBox>
+                                <GroupBox
+                                    Grid.Row="2"
+                                    Grid.Column="2"
+                                    Margin="0"
+                                    Padding="0"
+                                    BorderBrush="{StaticResource KCS_SecondaryColor}"
+                                    BorderThickness="1">
+                                    <GroupBox.Header>
+                                        <CheckBox
+                                            x:Name="chkShowSectionAxes"
+                                            Margin="0"
+                                            Style="{StaticResource KCS_CheckBox}"
+                                            Unchecked="chkShowSectionAxes_Unchecked">
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                                Text="Thể hiện trục định vị của mặt cắt ngang"
+                                                TextWrapping="Wrap" />
+                                        </CheckBox>
+                                    </GroupBox.Header>
+                                    <CheckBox
+                                        x:Name="chkOnlyShowNamedSectionAxes"
+                                        Margin="32,10,12,14"
+                                        Content="Chỉ vẽ trục có tên"
+                                        IsEnabled="{Binding IsChecked, ElementName=chkShowSectionAxes, FallbackValue=False}"
+                                        Style="{StaticResource KCS_CheckBox}" />
+                                </GroupBox>
+                                <GroupBox Grid.Row="2" Margin="0" Padding="0" Header="Tỷ lệ và tên mặt cắt">
+                                    <StackPanel Margin="12,6,12,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="12" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Text="Tỷ lệ mặt cắt ngang 1:"
+                                                TextWrapping="Wrap" />
+                                            <TextBox
+                                                x:Name="txtMiscSectionDrawScale"
+                                                Grid.Column="2"
+                                                Width="100"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                        </Grid>
+                                        <CheckBox
+                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                            x:Name="chkShowSectionScale"
+                                            Margin="0,4,0,4"
+                                            Style="{StaticResource KCS_CheckBox}">
+                                            <TextBlock Text="Thể hiện tỷ lệ ở tên mặt cắt" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                    </StackPanel>
+                                </GroupBox>
+                                <CheckBox
+                                    x:Name="chkInsertRebarJoinDetails"
+                                    Grid.Row="4"
+                                    Grid.ColumnSpan="3"
+                                    Margin="12,0,12,0"
+                                    Style="{StaticResource KCS_CheckBox}">
+                                    <TextBlock Text="Chèn chi tiết nối thép vào bản vẽ" TextWrapping="Wrap" />
+                                </CheckBox>
+                            </Grid>
+                            <Grid x:Name="tabMisc" Visibility="{Binding IsChecked, ElementName=rdbMisc, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Các thông số khác"
+                                    TextWrapping="Wrap" />
+                                <GroupBox
+                                    Grid.Row="2" VerticalAlignment="Top"
+                                    Margin="0"
+                                    Padding="0">
+                                    <GroupBox.Header>
+                                        <TextBlock
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                            Text="Tên cấu kiện"
+                                            TextWrapping="Wrap" />
+                                    </GroupBox.Header>
+                                    <StackPanel Margin="12,10,12,14">
+                                        <CheckBox
+                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                            x:Name="chkShowElementQuantity"
+                                            Margin="0,4,0,4"
+                                            Style="{StaticResource KCS_CheckBox}">
+                                            <TextBlock Text="Thể hiện số lượng cấu kiện ở tên cấu kiện và thống kê" />
+                                        </CheckBox>
+                                        <CheckBox
+                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                            x:Name="chkShowElementLength"
+                                            Margin="0,4,0,4"
+                                            Style="{StaticResource KCS_CheckBox}">
+                                            <TextBlock Text="Thể hiện chiều dài ở tên cấu kiện" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                        <CheckBox
+                                            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                            x:Name="chkShowElementScale"
+                                            Margin="0,4,0,4"
+                                            Style="{StaticResource KCS_CheckBox}">
+                                            <TextBlock Text="Thể hiện tỷ lệ ở tên cấu kiện" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                    </StackPanel>
+                                </GroupBox>
+                            </Grid>
+                            <Grid x:Name="tabHungBar" Visibility="{Binding IsChecked, ElementName=rdbHungBar, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Con kê"
+                                    TextWrapping="Wrap" />
+                                <ContentControl
+                                    Grid.Row="2"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <ScrollViewer
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="8" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="8" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1" Grid.Column="1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="220" />
+                                                    <ColumnDefinition Width="20" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <GroupBox
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    VerticalAlignment="Top"
+                                                    Header="Loại con kê">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="40" />
+                                                            <RowDefinition Height="40" />
+                                                        </Grid.RowDefinitions>
+                                                        <RadioButton
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="rdbHungBarRebar"
+                                                            VerticalAlignment="Center"
+                                                            Content="Con kê bằng cốt thép"
+                                                            GroupName="HungBarType" />
+                                                        <RadioButton
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="rdbHungBarStirrup"
+                                                            Grid.Row="1"
+                                                            VerticalAlignment="Center"
+                                                            Content="Cốt đai móc"
+                                                            GroupName="HungBarType" />
+                                                    </Grid>
+                                                </GroupBox>
+                                                <Grid Grid.Column="2">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="12" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <GroupBox
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Top"
+                                                        Header="Con kê bằng cốt thép">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="130" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="Đường kính (mm)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtHungBarRebarDiameter"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="1"
+                                                                VerticalAlignment="Center"
+                                                                Text="Khoảng cách (mm)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtHungBarRebarSpacing"
+                                                                Grid.Row="1"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </Grid>
+                                                    </GroupBox>
+                                                    <GroupBox
+                                                        Grid.Row="2"
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        VerticalAlignment="Top"
+                                                        Header="Cốt đai móc">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="130" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="38" />
+                                                                <RowDefinition Height="38" />
+                                                            </Grid.RowDefinitions>
+                                                            <TextBlock
+                                                                VerticalAlignment="Center"
+                                                                Text="Đường kính (mm)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtHungBarStirrupDiameter"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                            <TextBlock
+                                                                Grid.Row="1"
+                                                                VerticalAlignment="Center"
+                                                                Text="Khoảng cách (mm)"
+                                                                TextWrapping="Wrap" />
+                                                            <TextBox
+                                                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                                xmlns:num="clr-namespace:kcs_rcb_core"
+                                                                x:Name="txtHungBarStirrupSpacing"
+                                                                Grid.Row="1"
+                                                                Grid.Column="1"
+                                                                Width="100"
+                                                                HorizontalAlignment="Right"
+                                                                VerticalAlignment="Center"
+                                                                num:clsRCB_NumericInput.IsNumeric="True" />
+                                                        </Grid>
+                                                    </GroupBox>
+                                                </Grid>
+                                            </Grid>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </ContentControl>
+                            </Grid>
+                            <Grid x:Name="tabRebarLength" Visibility="{Binding IsChecked, ElementName=rdbRebarLength, Converter={StaticResource SettingsPageVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock
+                                    FontSize="19"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource KCS_DarkPrimaryColor}"
+                                    Text="Cắt chẵn cây thép"
+                                    TextWrapping="Wrap" />
+                                <ContentControl
+                                    Grid.Row="2"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch">
+                                    <ScrollViewer
+                                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        VerticalScrollBarVisibility="Auto">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="8" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="8" />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="1" Grid.Column="1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="20" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <CheckBox
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="chkCutRebar"
+                                                        Content="Cắt chẵn cây thép"
+                                                        FontSize="14"
+                                                        Style="{StaticResource KCS_CheckBox}" />
+                                                    <Grid Grid.Row="1" IsEnabled="{Binding IsChecked, ElementName=chkCutRebar}">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="10" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="8" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="72" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtCutSelectionHint"
+                                                            Foreground="{StaticResource KCS_TextSecondaryColor}"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtStockLengthLabel"
+                                                            Grid.Row="2"
+                                                            Text="Chiều dài cây thép (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtStockLength"
+                                                            Grid.Row="3"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            num:clsRCB_NumericInput.IsNumeric="True"
+                                                            TextChanged="txtStockLength_TextChanged" />
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtMaxDivisorLabel"
+                                                            Grid.Row="5"
+                                                            Text="Số lần chia tối đa"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtMaxDivisor"
+                                                            Grid.Row="6"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            num:clsRCB_NumericInput.IsNumeric="True"
+                                                            TextChanged="txtMaxDivisor_TextChanged" />
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtToleranceLabel"
+                                                            Grid.Row="8"
+                                                            Text="Chiều dài cắt giảm tối đa (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtTolerance"
+                                                            Grid.Row="9"
+                                                            Width="100"
+                                                            HorizontalAlignment="Right"
+                                                            num:clsRCB_NumericInput.IsNumeric="True"
+                                                            TextChanged="txtTolerance_TextChanged" />
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtCustomLengthsLabel"
+                                                            Grid.Row="11"
+                                                            Text="Chiều dài bổ sung (mm)"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBox
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            xmlns:num="clr-namespace:kcs_rcb_core"
+                                                            x:Name="txtCustomLengths"
+                                                            Grid.Row="12"
+                                                            VerticalContentAlignment="Top"
+                                                            num:clsRCB_NumericInput.IsNumericList="True"
+                                                            AcceptsReturn="True"
+                                                            TextChanged="txtCustomLengths_TextChanged"
+                                                            TextWrapping="Wrap" />
+                                                        <TextBlock
+                                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                            x:Name="txtCustomLengthsHint"
+                                                            Grid.Row="13"
+                                                            Foreground="{StaticResource KCS_TextSecondaryColor}"
+                                                            Text="Nhập các chiều dài, ngăn cách bằng dấu ;"
+                                                            TextWrapping="Wrap" />
+                                                    </Grid>
+                                                </Grid>
+                                                <Grid Grid.Column="2" IsEnabled="{Binding IsChecked, ElementName=chkCutRebar}">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="270" />
+                                                        <RowDefinition Height="10" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="txtCutLengthListTitle"
+                                                        FontSize="14"
+                                                        FontWeight="SemiBold"
+                                                        Text="Danh sách chiều dài cắt"
+                                                        TextWrapping="Wrap" />
+                                                    <ListBox
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="lstCutLengths"
+                                                        Grid.Row="1" />
+                                                    <TextBlock
+                                                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                                        x:Name="txtLengthPreviewHint"
+                                                        Grid.Row="3"
+                                                        Foreground="{StaticResource KCS_TextSecondaryColor}"
+                                                        TextWrapping="Wrap" />
+                                                </Grid>
+                                            </Grid>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </ContentControl>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <Grid Grid.Row="2" HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="5" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <Button
+                                x:Name="btnOk"
+                                Width="100"
+                                MinWidth="60"
+                                Margin="0,0,5,0"
+                                Click="btnOk_Click"
+                                Content="Hoàn thành"
+                                IsDefault="True"
+                                Style="{StaticResource KCS_SuccessButton}" />
+                            <Button
+                                x:Name="btnCancel"
+                                Width="100"
+                                Click="btnCancel_Click"
+                                Content="Hủy bỏ"
+                                Style="{StaticResource KCS_DangerButton}" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

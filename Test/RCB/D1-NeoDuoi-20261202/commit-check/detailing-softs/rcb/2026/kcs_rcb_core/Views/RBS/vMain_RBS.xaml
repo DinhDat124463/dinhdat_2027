@@ -1,0 +1,725 @@
+﻿<Window
+    x:Class="vMain_RBS"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:kcsDrawing="clr-namespace:kcs_drawingvisual;assembly=kcs_drawingvisual"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:num="clr-namespace:kcs_rcb_core"
+    Title="Thêm dầm dạng mặt cắt"
+    Width="1000"
+    MinWidth="920"
+    AllowsTransparency="True"
+    Background="Transparent"
+    FontFamily="Segoe UI"
+    Loaded="vMain_RBS_Loaded"
+    ResizeMode="CanResizeWithGrip"
+    SizeToContent="Height"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_BorderStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_TextBoxStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_LabelStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Visibility="{Binding Visibility, ElementName=borMain}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="5" />
+        </Grid.RowDefinitions>
+        <Border
+            x:Name="borMain"
+            Grid.Row="1"
+            Grid.Column="1"
+            Background="{StaticResource KCS_BGWhiteColor}"
+            BorderBrush="{StaticResource KCS_DarkPrimaryColor}"
+            BorderThickness="1"
+            CornerRadius="5"
+            Effect="{StaticResource KCS_DropShadow}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="26" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="80" />
+                </Grid.RowDefinitions>
+                <Border
+                    x:Name="borHeader"
+                    Grid.Row="0"
+                    Background="{StaticResource KCS_DarkPrimaryColor}"
+                    CornerRadius="3,3,0,0"
+                    MouseDown="borHeader_MouseDown">
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <Image
+                                Height="18"
+                                Margin="10,0,0,0"
+                                Source="/kcs_common_wpf;component/Assets/Images/Global/favicon.ico" />
+                            <TextBlock
+                                x:Name="lblForm_Title"
+                                Margin="10,1,0,0"
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource KCS_TextIconColor}"
+                                Text="Thêm dầm dạng mặt cắt" />
+                        </StackPanel>
+                        <Button
+                            x:Name="btnClose"
+                            Width="20"
+                            Margin="0,0,5,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Click="btnClose_Click"
+                            Style="{StaticResource KCS_CloseButton}" />
+                    </Grid>
+                </Border>
+                <Grid x:Name="grdSectionLayout" Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="420" />
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="4" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <GroupBox Margin="0" Padding="0" Grid.Row="0" Header="Thông tin chung">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="112" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Số lượng mặt cắt" />
+                                <ComboBox
+                                    x:Name="cbbSectionCount"
+                                    Grid.Column="1"
+                                    SelectionChanged="cbbSectionCount_SelectionChanged" />
+                                <TextBlock Grid.Row="1" Text="Tên Dầm" />
+                                <TextBox
+                                    x:Name="txtLabel"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="D-1"
+                                    TextChanged="txtLabel_TextChanged" />
+                                <TextBlock Grid.Row="2" Text="Số lượng" />
+                                <TextBox
+                                    x:Name="txtQuantity"
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    Text="1"
+                                    TextChanged="txtQuantity_TextChanged" />
+                                <TextBlock Grid.Row="3" Text="Cao độ Dầm (m)" />
+                                <TextBox
+                                    x:Name="txtElevation"
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    num:clsRCB_NumericInput.AllowText="True"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    Text="0"
+                                    TextChanged="txtElevation_TextChanged" />
+                                <TextBlock Grid.Row="4" Text="Tên trục định vị" />
+                                <TextBox
+                                    x:Name="txtAxisLabel"
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Text="A"
+                                    TextChanged="txtAxisLabel_TextChanged" />
+                            </Grid>
+                        </GroupBox>
+                        <GroupBox
+                            Margin="0"
+                            Padding="0"
+                            x:Name="grbMainStirrup"
+                            Grid.Row="1"
+                            Header="Thép đai chính">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="112" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                    <RowDefinition Height="36" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Đường kính" />
+                                <ComboBox
+                                    x:Name="cbbStirrupFi"
+                                    Grid.Column="1"
+                                    SelectionChanged="cbbStirrupFi_SelectionChanged" />
+                                <TextBlock Grid.Row="1" Text="A1 (đầu gối)" />
+                                <TextBox
+                                    x:Name="txtStirrupA1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    Text="200"
+                                    TextChanged="txtStirrupA1_TextChanged" />
+                                <TextBlock Grid.Row="2" Text="A2 (giữa nhịp)" />
+                                <TextBox
+                                    x:Name="txtStirrupA2"
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    Text="200"
+                                    TextChanged="txtStirrupA2_TextChanged" />
+                                <TextBlock Grid.Row="3" Text="Kiểu cốt đai" />
+                                <ComboBox
+                                    x:Name="cbbStirrupType"
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    SelectionChanged="cbbStirrupType_SelectionChanged" />
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
+                    <GroupBox
+                        Margin="0"
+                        Padding="0"
+                        x:Name="grbDimensions"
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Header="Kích thước">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="112" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="B (mm)" />
+                            <TextBox
+                                x:Name="txtB"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="220"
+                                TextChanged="txtB_TextChanged" />
+                            <TextBlock Grid.Row="1" Text="H (mm)" />
+                            <TextBox
+                                x:Name="txtH"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="500"
+                                TextChanged="txtH_TextChanged" />
+                            <TextBlock Grid.Row="2" Text="Dx (mm)" />
+                            <TextBox
+                                x:Name="txtDx"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="0"
+                                TextChanged="txtDx_TextChanged" />
+                            <TextBlock Grid.Row="3" Text="HF1 (mm)" />
+                            <TextBox
+                                x:Name="txtHF1"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="0"
+                                TextChanged="txtHF1_TextChanged" />
+                            <TextBlock Grid.Row="4" Text="CF1 (mm)" />
+                            <TextBox
+                                x:Name="txtCF1"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="0"
+                                TextChanged="txtCF1_TextChanged" />
+                            <TextBlock Grid.Row="5" Text="HF2 (mm)" />
+                            <TextBox
+                                x:Name="txtHF2"
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="0"
+                                TextChanged="txtHF2_TextChanged" />
+                            <TextBlock Grid.Row="6" Text="CF2 (mm)" />
+                            <TextBox
+                                x:Name="txtCF2"
+                                Grid.Row="6"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="0"
+                                TextChanged="txtCF2_TextChanged" />
+                            <TextBlock Grid.Row="7" Text="L (mm)" />
+                            <TextBox
+                                x:Name="txtL"
+                                Grid.Row="7"
+                                Grid.Column="1"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                Text="5000"
+                                TextChanged="txtL_TextChanged" />
+                            <TextBlock Grid.Row="8" Text="Kiểu bố trí cốt thép" />
+                            <ComboBox
+                                x:Name="cbbBarCapacity"
+                                Grid.Row="8"
+                                Grid.Column="1"
+                                SelectionChanged="cbbBarCapacity_SelectionChanged"
+                                ToolTip="Số lượng thép lấy theo thiết lập bố trí trong kcs_common. Tùy chỉnh dùng cấu hình theo bề rộng B." />
+                        </Grid>
+                    </GroupBox>
+                    <Grid Grid.Row="1" Grid.Column="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="5" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            x:Name="borSectionPreview"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="#FAFAFA"
+                            BorderBrush="#777"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                            <Grid>
+                                <kcsDrawing:ctrDrawingVisual
+                                    x:Name="mainDrawingVisual"
+                                    BorderThickness="0"
+                                    PreviewMouseLeftButtonDown="mainDrawingVisual_PreviewMouseLeftButtonDown" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <GroupBox
+                        Margin="0"
+                        Padding="0"
+                        x:Name="grbBottomRebar"
+                        Grid.Row="3"
+                        Grid.Column="3">
+                        <GroupBox.Header>
+                            <Grid Height="22">
+                                <TextBlock
+                                    Margin="0"
+                                    VerticalAlignment="Center"
+                                    Text="Thép dưới" />
+                            </Grid>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="68" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="28" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                Text="Dùng" />
+                            <TextBlock
+                                Grid.Column="2"
+                                HorizontalAlignment="Center"
+                                Text="SL" />
+                            <TextBlock
+                                Grid.Column="3"
+                                HorizontalAlignment="Center"
+                                Text="Đ.kính" />
+                            <TextBlock
+                                Grid.Row="1"
+                                VerticalAlignment="Center"
+                                Text="Chủ (lớp 1)" />
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsChecked="True"
+                                IsEnabled="False" />
+                            <ComboBox
+                                x:Name="cbbBottomN"
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                SelectionChanged="cbbBottomN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbBottomFi"
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                SelectionChanged="cbbBottomFi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="2"
+                                VerticalAlignment="Center"
+                                Text="K (lớp 2)" />
+                            <CheckBox
+                                x:Name="chkBottomAdditional"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkBottomAdditional_Checked"
+                                Unchecked="chkBottomAdditional_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbBottomAdditionalN"
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomAdditional}"
+                                SelectionChanged="cbbBottomAdditionalN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbBottomAdditionalFi"
+                                Grid.Row="2"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomAdditional}"
+                                SelectionChanged="cbbBottomAdditionalFi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="3"
+                                VerticalAlignment="Center"
+                                Text="K3 (lớp 3)" />
+                            <CheckBox
+                                x:Name="chkBottomLayer3"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkBottomLayer3_Checked"
+                                Unchecked="chkBottomLayer3_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbBottomLayer3N"
+                                Grid.Row="3"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomLayer3}"
+                                SelectionChanged="cbbBottomLayer3N_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbBottomLayer3Fi"
+                                Grid.Row="3"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomLayer3}"
+                                SelectionChanged="cbbBottomLayer3Fi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="4"
+                                VerticalAlignment="Center"
+                                Text="M (lớp 1)"
+                                ToolTip="Thép M xen giữa thép chủ: phía trên ở đầu gối, phía dưới ở giữa nhịp. Dùng khi vẽ hai mặt cắt." />
+                            <CheckBox
+                                x:Name="chkBottomM"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkBottomM_Checked"
+                                Unchecked="chkBottomM_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbBottomMN"
+                                Grid.Row="4"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomM}"
+                                SelectionChanged="cbbBottomMN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbBottomMFi"
+                                Grid.Row="4"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkBottomM}"
+                                SelectionChanged="cbbBottomMFi_SelectionChanged" />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox
+                        Margin="0"
+                        Padding="0"
+                        x:Name="grbTopRebar"
+                        Grid.Row="3"
+                        Grid.Column="5">
+                        <GroupBox.Header>
+                            <Grid Height="22">
+                                <TextBlock
+                                    Margin="0"
+                                    VerticalAlignment="Center"
+                                    Text="Thép trên" />
+                            </Grid>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="68" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="28" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                Text="Dùng" />
+                            <TextBlock
+                                Grid.Column="2"
+                                HorizontalAlignment="Center"
+                                Text="SL" />
+                            <TextBlock
+                                Grid.Column="3"
+                                HorizontalAlignment="Center"
+                                Text="Đ.kính" />
+                            <TextBlock
+                                Grid.Row="1"
+                                VerticalAlignment="Center"
+                                Text="Chủ (lớp 1)" />
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsChecked="True"
+                                IsEnabled="False" />
+                            <ComboBox
+                                x:Name="cbbTopN"
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                SelectionChanged="cbbTopN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbTopFi"
+                                Grid.Row="1"
+                                Grid.Column="3"
+                                SelectionChanged="cbbTopFi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="2"
+                                VerticalAlignment="Center"
+                                Text="K (lớp 2)" />
+                            <CheckBox
+                                x:Name="chkTopAdditional"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkTopAdditional_Checked"
+                                Unchecked="chkTopAdditional_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbTopAdditionalN"
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopAdditional}"
+                                SelectionChanged="cbbTopAdditionalN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbTopAdditionalFi"
+                                Grid.Row="2"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopAdditional}"
+                                SelectionChanged="cbbTopAdditionalFi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="3"
+                                VerticalAlignment="Center"
+                                Text="K3 (lớp 3)" />
+                            <CheckBox
+                                x:Name="chkTopLayer3"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkTopLayer3_Checked"
+                                Unchecked="chkTopLayer3_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbTopLayer3N"
+                                Grid.Row="3"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopLayer3}"
+                                SelectionChanged="cbbTopLayer3N_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbTopLayer3Fi"
+                                Grid.Row="3"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopLayer3}"
+                                SelectionChanged="cbbTopLayer3Fi_SelectionChanged" />
+                            <TextBlock
+                                Grid.Row="4"
+                                VerticalAlignment="Center"
+                                Text="M (lớp 1)"
+                                ToolTip="Thép M xen giữa thép chủ: phía trên ở đầu gối, phía dưới ở giữa nhịp. Dùng khi vẽ hai mặt cắt." />
+                            <CheckBox
+                                x:Name="chkTopM"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Checked="chkTopM_Checked"
+                                Unchecked="chkTopM_Unchecked" />
+                            <ComboBox
+                                x:Name="cbbTopMN"
+                                Grid.Row="4"
+                                Grid.Column="2"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopM}"
+                                SelectionChanged="cbbTopMN_SelectionChanged" />
+                            <ComboBox
+                                x:Name="cbbTopMFi"
+                                Grid.Row="4"
+                                Grid.Column="3"
+                                IsEnabled="{Binding IsChecked, ElementName=chkTopM}"
+                                SelectionChanged="cbbTopMFi_SelectionChanged" />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox
+                        Margin="0"
+                        Padding="0"
+                        x:Name="grbAdditionalStirrup"
+                        Grid.Row="3"
+                        Grid.Column="1">
+                        <GroupBox.Header>
+                            <Grid Height="22">
+                                <CheckBox
+                                    x:Name="chkAdditionalStirrup"
+                                    Margin="0"
+                                    VerticalAlignment="Center"
+                                    Checked="chkAdditionalStirrup_Checked"
+                                    Content="Thép đai bổ sung"
+                                    Unchecked="chkAdditionalStirrup_Unchecked" />
+                            </Grid>
+                        </GroupBox.Header>
+                        <Grid x:Name="grdAdditionalStirrup" IsEnabled="False">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="112" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="26" />
+                                <RowDefinition Height="64" />
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="36" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Đường kính" />
+                            <ComboBox
+                                x:Name="cbbAdditionalStirrupFi"
+                                Grid.Column="1"
+                                SelectionChanged="cbbAdditionalStirrupFi_SelectionChanged" />
+                            <TextBlock Grid.Row="1" Text="Khoảng cách" />
+                            <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+                                <RadioButton
+                                    x:Name="rdbLikeMain"
+                                    Margin="12,2"
+                                    Checked="rdbLikeMain_Checked"
+                                    Content="Theo cốt đai chính"
+                                    GroupName="AdditionalStirrupSpacing"
+                                    IsChecked="True" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="70" />
+                                    </Grid.ColumnDefinitions>
+                                    <RadioButton
+                                        x:Name="rdbManual"
+                                        Margin="12,2"
+                                        Checked="rdbManual_Checked"
+                                        Content="Phân bố đều, A (mm)"
+                                        GroupName="AdditionalStirrupSpacing" />
+                                    <TextBox
+                                        x:Name="txtAdditionalStirrupA"
+                                        Grid.Column="1"
+                                        num:clsRCB_NumericInput.IsNumeric="True"
+                                        Text="600"
+                                        TextChanged="txtAdditionalStirrupA_TextChanged" />
+                                </Grid>
+                            </StackPanel>
+                            <TextBlock Grid.Row="3" Text="Kiểu cốt đai" />
+                            <ComboBox
+                                x:Name="cbbAdditionalStirrupType"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                SelectionChanged="cbbAdditionalStirrupType_SelectionChanged" />
+                            <TextBlock Grid.Row="4" Text="Số lượng" />
+                            <ComboBox
+                                x:Name="cbbAdditionalStirrupN"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                SelectionChanged="cbbAdditionalStirrupN_SelectionChanged" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <CheckBox
+                        x:Name="chkFoundationBeam"
+                        Margin="16,4,4,4"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Checked="chkFoundationBeam_Checked"
+                        Content="Dầm móng"
+                        FontSize="14"
+                        Unchecked="chkFoundationBeam_Unchecked" />
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="btnNoteSettings"
+                            Width="154"
+                            Margin="0,0,5,0"
+                            Click="btnNoteSettings_Click"
+                            Content="Vị trí ghi chú"
+                            Visibility="Collapsed" />
+                        <Button
+                            x:Name="btnSaveAndContinue"
+                            MinWidth="122"
+                            Margin="0,0,5,0"
+                            Click="btnSaveAndContinue_Click"
+                            Content="Lưu và tiếp tục"
+                            PreviewMouseLeftButtonDown="btnSaveAndContinue_PreviewMouseLeftButtonDown"
+                            Style="{StaticResource KCS_SuccessButton}"
+                            ToolTip="Thêm dầm vào tầng hiện tại"
+                            Visibility="Collapsed" />
+                        <Button
+                            x:Name="btnDraw"
+                            MinWidth="122"
+                            Margin="0,0,5,0"
+                            Click="btnDraw_Click"
+                            Content="Vẽ"
+                            Style="{StaticResource KCS_SuccessButton}" />
+                        <Button
+                            x:Name="btnExit"
+                            Click="btnExit_Click"
+                            Content="Kết thúc"
+                            Style="{StaticResource KCS_DangerButton}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

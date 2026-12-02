@@ -1,0 +1,133 @@
+﻿<UserControl
+    x:Class="ucRCB_NhanThep"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:num="clr-namespace:kcs_rcb_core"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Top"
+    Background="{DynamicResource KCS_BGWhiteColor}"
+    FontFamily="Segoe UI">
+    <Control.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Control.Resources>
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Bottom">
+            <TextBlock
+                FontSize="11"
+                FontStyle="Italic"
+                Foreground="{DynamicResource KCS_TextSecondaryColor}"
+                Text="Các ô L/H nhận phép tính +, -, *, / và dấu ngoặc; nhấn Enter để tính và áp dụng."
+                TextWrapping="Wrap" />
+        </Border>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border
+                VerticalAlignment="Top"
+                BorderBrush="{DynamicResource KCS_BGGrayColor}"
+                BorderThickness="1"
+                ClipToBounds="True"
+                CornerRadius="3">
+                <ContentPresenter
+                    x:Name="imagetype"
+                    Height="96"
+                    Cursor="Hand"
+                    MouseLeftButtonDown="imagetype_MouseLeftButtonDown"
+                    ToolTip="Chọn kiểu nhấn dầm" />
+            </Border>
+            <StackPanel
+                Grid.Row="1"
+                Margin="0,5,0,0"
+                VerticalAlignment="Top">
+                <TextBlock
+                    x:Name="retainedProfilesNote"
+                    Text="Giữ cấu hình biên từ dữ liệu cũ. Chọn loại dầm khác để khởi tạo lại theo mẫu."
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
+                <DockPanel x:Name="rowStation" Margin="0,0,0,2">
+                    <TextBox
+                        x:Name="txtStation"
+                        Width="100"
+                        num:clsRCB_NumericInput.IsNumeric="True"
+                        DockPanel.Dock="Right"
+                        Text="0" />
+                    <TextBlock
+                        x:Name="lblStation"
+                        VerticalAlignment="Center"
+                        Text="L1 (mm)" />
+                </DockPanel>
+                <DockPanel x:Name="rowStation2" Margin="0,0,0,2">
+                    <TextBox
+                        x:Name="txtStation2"
+                        Width="100"
+                        num:clsRCB_NumericInput.IsNumeric="True"
+                        DockPanel.Dock="Right"
+                        Text="0" />
+                    <TextBlock
+                        x:Name="lblStation2"
+                        VerticalAlignment="Center"
+                        Text="L2 (mm)" />
+                </DockPanel>
+                <DockPanel x:Name="rowStation3" Margin="0,0,0,2">
+                    <TextBox
+                        x:Name="txtStation3"
+                        Width="100"
+                        num:clsRCB_NumericInput.IsNumeric="True"
+                        DockPanel.Dock="Right"
+                        Text="0" />
+                    <TextBlock
+                        x:Name="lblStation3"
+                        VerticalAlignment="Center"
+                        Text="L3 (mm)" />
+                </DockPanel>
+                <DockPanel x:Name="rowValue" Margin="0,0,0,2">
+                    <TextBox
+                        x:Name="txtValue"
+                        Width="100"
+                        num:clsRCB_NumericInput.IsNumeric="True"
+                        DockPanel.Dock="Right"
+                        Text="0" />
+                    <TextBlock
+                        x:Name="lblH1"
+                        VerticalAlignment="Center"
+                        Text="H1 (mm)" />
+                </DockPanel>
+                <DockPanel x:Name="rowValue2">
+                    <TextBox
+                        x:Name="txtValue2"
+                        Width="100"
+                        num:clsRCB_NumericInput.IsNumeric="True"
+                        DockPanel.Dock="Right"
+                        Text="0" />
+                    <TextBlock
+                        x:Name="lblH2"
+                        VerticalAlignment="Center"
+                        Text="H2 (mm)" />
+                </DockPanel>
+                <DockPanel x:Name="rowCorner" Visibility="Collapsed">
+                    <ComboBox
+                        x:Name="cbbCorner"
+                        Width="96"
+                        DockPanel.Dock="Right"
+                        SelectionChanged="cbbCorner_SelectionChanged">
+                        <ComboBoxItem Content="90°" />
+                        <ComboBoxItem Content="45°" />
+                    </ComboBox>
+                    <TextBlock VerticalAlignment="Center" Text="Góc vát" />
+                </DockPanel>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

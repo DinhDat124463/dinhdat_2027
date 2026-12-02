@@ -1,0 +1,462 @@
+﻿<UserControl
+    x:Class="ucRCB_GeometryEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:num="clr-namespace:kcs_rcb_core"
+    HorizontalAlignment="Stretch"
+    Background="{DynamicResource KCS_BGWhiteColor}"
+    FontFamily="Segoe UI">
+    <Control.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_FormTemplete.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Colors.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_Effect.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ButtonRadioStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_DataGridStyle.xaml" />
+                <ResourceDictionary Source="/kcs_common_wpf;component/Themes/KCS_ScrollBarStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Control.Resources>
+    <DockPanel LastChildFill="True">
+        <Grid DockPanel.Dock="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="4" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="4" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="0" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                Grid.Row="1"
+                Grid.Column="1"
+                FontSize="11"
+                FontStyle="Italic"
+                Foreground="{DynamicResource KCS_TextSecondaryColor}"
+                Text="Nhấn Enter để áp dụng thay đổi."
+                TextWrapping="Wrap" />
+        </Grid>
+        <StackPanel>
+            <GroupBox
+                x:Name="grpSupport"
+                Margin="0"
+                Padding="0"
+                Header="Gối đỡ / cột"
+                Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="6" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="6" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="82" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="54" />
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="32" />
+                        </Grid.RowDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="Cột / gối" />
+                        <ComboBox
+                            x:Name="cbbSupport"
+                            Grid.Column="1"
+                            Margin="0,0,0,2"
+                            SelectionChanged="cbbSupport_SelectionChanged" />
+                        <TextBlock
+                            Grid.Row="1"
+                            VerticalAlignment="Center"
+                            Text="Loại gối" />
+                        <ComboBox
+                            x:Name="cbbSupportType"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,0,0,2"
+                            DisplayMemberPath="Value"
+                            SelectedValuePath="Key"
+                            SelectionChanged="cbbSupportType_SelectionChanged"
+                            ToolTip="Công xôn và đầu tự do chỉ được chọn cho gối đầu hoặc cuối toàn tuyến dầm." />
+                        <Border
+                            x:Name="supportDiagram"
+                            Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            Height="84"
+                            Margin="0,4,0,6"
+                            BorderBrush="{DynamicResource KCS_BGGrayColor}"
+                            BorderThickness="1"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed">
+                            <Viewbox Stretch="Uniform">
+                                <Grid Width="220" Height="82">
+                                    <Grid.RenderTransform>
+                                        <ScaleTransform x:Name="supportDiagramDirection" CenterX="110" />
+                                    </Grid.RenderTransform>
+                                    <Path
+                                        x:Name="supportDiagramBeam"
+                                        Fill="{DynamicResource KCS_SuccessLightColor}"
+                                        Stroke="{DynamicResource KCS_TextLink}"
+                                        StrokeThickness="1.8" />
+                                    <Path
+                                        x:Name="supportDiagramBody"
+                                        Fill="{DynamicResource KCS_BGGrayColor}"
+                                        Stroke="{DynamicResource KCS_TextSecondaryColor}" />
+                                    <Path
+                                        x:Name="supportDiagramHatch"
+                                        Stroke="{DynamicResource KCS_TextSecondaryColor}"
+                                        StrokeThickness="0.6" />
+                                    <Path
+                                        x:Name="supportDiagramAxis"
+                                        Stroke="{DynamicResource KCS_TextSecondaryColor}"
+                                        StrokeDashArray="6 3 1 3"
+                                        StrokeThickness="0.8" />
+                                </Grid>
+                            </Viewbox>
+                        </Border>
+                        <Grid Grid.Row="3" Grid.ColumnSpan="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="2" />
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="18" />
+                                    <RowDefinition Height="30" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="B (mm)" />
+                                <TextBlock x:Name="lblSupportH" Grid.Column="2" Text="H (mm)" />
+                                <TextBox
+                                    x:Name="txtSupportB"
+                                    Grid.Row="1"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    PreviewKeyDown="txtSupportB_PreviewKeyDown"
+                                    TextChanged="txtSupportB_TextChanged"
+                                    ToolTip="Bề rộng gối theo tuyến dầm" />
+                                <TextBox
+                                    x:Name="txtSupportH"
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    PreviewKeyDown="txtSupportH_PreviewKeyDown"
+                                    ToolTip="Kích thước H của tiết diện gối" />
+                            </Grid>
+                        </Grid>
+                        <TextBlock
+                            Grid.Row="4"
+                            VerticalAlignment="Center"
+                            Text="Dx (mm)" />
+                        <Grid Grid.Row="4" Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="5" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="2" />
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="1" Grid.Column="1">
+                                    <TextBox
+                                        x:Name="txtSupportDx"
+                                        num:clsRCB_NumericInput.IsNumeric="True"
+                                        PreviewKeyDown="txtSupportDx_PreviewKeyDown"
+                                        TextChanged="txtSupportDx_TextChanged"
+                                        ToolTip="Khoảng cách từ mép trái gối đến trục" />
+                                </Border>
+                            </Grid>
+                            <StackPanel
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Button
+                                    x:Name="btnLeftAxis"
+                                    Margin="0,0,3,2"
+                                    Click="btnLeftAxis_Click"
+                                    Content="←"
+                                    Style="{DynamicResource KCS_GrayButton}"
+                                    Tag="Left"
+                                    ToolTip="Mép trái cột/gối trùng trục: Dx = 0" />
+                                <Button
+                                    x:Name="btnCenterAxis"
+                                    Margin="0,0,3,2"
+                                    Click="btnCenterAxis_Click"
+                                    Content="Giữa"
+                                    Style="{DynamicResource KCS_GrayButton}"
+                                    Tag="Center"
+                                    ToolTip="Đặt Dx bằng B / 2" />
+                                <Button
+                                    x:Name="btnRightAxis"
+                                    Margin="0,0,0,2"
+                                    Click="btnRightAxis_Click"
+                                    Content="→"
+                                    Style="{DynamicResource KCS_GrayButton}"
+                                    Tag="Right"
+                                    ToolTip="Mép phải cột/gối trùng trục: Dx = B" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Row="5" Grid.ColumnSpan="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="2" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="3" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="1">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource KCS_TextSecondaryColor}"
+                                    Text="Dx tính từ mép trái gối đến trục."
+                                    TextWrapping="Wrap" />
+                            </Border>
+                        </Grid>
+                        <TextBlock
+                            Grid.Row="6"
+                            VerticalAlignment="Center"
+                            Text="Δ cao gối" />
+                        <Grid Grid.Row="6" Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="2" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="1">
+                                <TextBox
+                                    x:Name="txtSupportDy"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    PreviewKeyDown="txtSupportDy_PreviewKeyDown"
+                                    ToolTip="Chênh cao mặt trên của dầm đỡ hoặc console so với mặt trên dầm lân cận, đơn vị mm" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+            <GroupBox
+                x:Name="grpBeam"
+                Margin="0"
+                Padding="0"
+                Header="Tiết diện / cao độ dầm"
+                Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="6" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="6" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid Visibility="{Binding Visibility, ElementName=profileDetailsBorder}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="6" />
+                            </Grid.RowDefinitions>
+                            <Border
+                                x:Name="profileDetailsBorder"
+                                Grid.Row="1"
+                                BorderBrush="{DynamicResource KCS_BGGrayColor}"
+                                BorderThickness="1"
+                                CornerRadius="3">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="6" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="6" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="6" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock FontWeight="SemiBold" Text="Chi tiết nhấn" />
+                                        <ContentControl
+                                            x:Name="profileEditorHost"
+                                            Grid.Row="1"
+                                            Margin="0,3,0,0" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="4" />
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="18" />
+                                    <RowDefinition Height="30" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Loại dầm" />
+                                <ComboBox
+                                    x:Name="cbbBeamType"
+                                    Grid.Row="1"
+                                    DisplayMemberPath="Value"
+                                    SelectedValuePath="Key"
+                                    SelectionChanged="cbbBeamType_SelectionChanged" />
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="2" Grid.RowSpan="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="4" />
+                            </Grid.RowDefinitions>
+                            <TextBlock VerticalAlignment="Center" Text="L (mm)" />
+                            <TextBox
+                                x:Name="txtBeamLength"
+                                Grid.Column="2"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                PreviewKeyDown="txtBeamLength_PreviewKeyDown"
+                                ToolTip="Chiều dài giữa hai trục của nhịp đang chọn" />
+                            <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="B (mm)" />
+                            <TextBox
+                                x:Name="txtBeamB"
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                PreviewKeyDown="txtBeamB_PreviewKeyDown"
+                                TextChanged="txtBeamB_TextChanged" />
+                            <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="H (mm)" />
+                            <TextBox
+                                x:Name="txtBeamH"
+                                Grid.Row="4"
+                                Grid.Column="2"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                PreviewKeyDown="txtBeamH_PreviewKeyDown" />
+                            <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Dx (mm)" />
+                            <Grid Grid.Row="6" Grid.Column="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="5" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox
+                                    x:Name="txtBeamDx"
+                                    num:clsRCB_NumericInput.IsNumeric="True"
+                                    PreviewKeyDown="txtBeamDx_PreviewKeyDown"
+                                    ToolTip="Khoảng cách từ mép trái tiết diện đến trục định vị" />
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+                                    <Button
+                                        x:Name="btnBeamAlignLeft"
+                                        Margin="0,0,3,0"
+                                        AutomationProperties.Name="Căn mép trái trùng trục định vị"
+                                        Click="btnBeamAlignLeft_Click"
+                                        Content="←"
+                                        Style="{DynamicResource KCS_GrayButton}"
+                                        ToolTip="Đặt mép trái tiết diện (mép trên mặt bằng) trùng trục định vị, Dx = 0" />
+                                    <Button
+                                        x:Name="btnBeamAlignCenter"
+                                        Margin="0,0,3,0"
+                                        AutomationProperties.Name="Căn tim trùng trục định vị"
+                                        Click="btnBeamAlignCenter_Click"
+                                        Content="Giữa"
+                                        Style="{DynamicResource KCS_GrayButton}"
+                                        ToolTip="Đặt tim tiết diện trùng trục định vị, Dx = B/2" />
+                                    <Button
+                                        x:Name="btnBeamAlignRight"
+                                        AutomationProperties.Name="Căn mép phải trùng trục định vị"
+                                        Click="btnBeamAlignRight_Click"
+                                        Content="→"
+                                        Style="{DynamicResource KCS_GrayButton}"
+                                        ToolTip="Đặt mép phải tiết diện (mép dưới mặt bằng) trùng trục định vị, Dx = B" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Grid.Row="8" VerticalAlignment="Center" Text="Dy (mm)" ToolTip="Cao độ tương đối của dầm so với cao độ chuẩn" />
+                            <TextBox
+                                x:Name="txtBeamDy"
+                                Grid.Row="8"
+                                Grid.Column="2"
+                                num:clsRCB_NumericInput.IsNumeric="True"
+                                PreviewKeyDown="txtBeamDy_PreviewKeyDown"
+                                ToolTip="Cao độ tương đối của dầm so với cao độ chuẩn" />
+                        </Grid>
+                        <Grid Grid.Row="6">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="0" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="1">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource KCS_TextSecondaryColor}"
+                                    Text="Chênh cao: dương nâng lên, âm hạ xuống."
+                                    TextWrapping="Wrap" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="0" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="1">
+                    <TextBlock
+                        x:Name="txtValidationMessage"
+                        FontSize="12"
+                        Foreground="{DynamicResource KCS_DangerColor}"
+                        TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </StackPanel>
+    </DockPanel>
+</UserControl>
