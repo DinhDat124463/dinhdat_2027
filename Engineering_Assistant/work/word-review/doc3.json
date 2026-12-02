@@ -1,0 +1,607 @@
+{
+  "metadata": {
+    "number": 3,
+    "file": "D:\\Al ChatBot\\Hỗ trợ kỹ thuật.docx",
+    "bytes": 3287067,
+    "xml_bytes": 45375,
+    "paragraphs": 51,
+    "characters": 3650,
+    "tables": 0,
+    "media_count": 12,
+    "media_bytes": 3268651,
+    "cached_word_stats": {
+      "Pages": "13",
+      "Words": "670",
+      "Characters": "3822",
+      "Paragraphs": "8"
+    },
+    "headings_count": 7,
+    "math_count": 0,
+    "tracked_deletions": 0,
+    "tracked_insertions": 0
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Tại sao phần mềm SSD tải trọng quy về lực tập trung tại nút chứ không là phân bố đều trên dàn ?",
+      "images": []
+    },
+    {
+      "index": 1,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ hiện tại phần mềm SSD đang hỗ trợ tải phân bố đều trên dàn anh ạ .",
+      "images": []
+    },
+    {
+      "index": 2,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Nếu quy tải về nút để trong thanh k xuất hiện momen, chỉ xuất hiện lực dọc để dễ tính toán theo lý thuyết hồi xưa.",
+      "images": []
+    },
+    {
+      "index": 3,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Còn thực tế, là nó phải phân bố đều, Việc quy đổi này chủ yếu xuất phát từ hạn chế công cụ tính toán ngày xưa nên mới phải quy về nút",
+      "images": []
+    },
+    {
+      "index": 4,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Và phần này cũng tùy quan điểm tính ạ.",
+      "images": []
+    },
+    {
+      "index": 5,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Trong phần mềm PFD 2015 anh chưa thấy chỗ khai báo vật liệu bê tông đài cọc ?",
+      "images": []
+    },
+    {
+      "index": 6,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Phần tính đài cọc hiện tính thép theo công thức gần đúng (thiên về an toàn) trong các giáo trình nền móng trước đây (As = M/0.9Rsh0) nên không phụ thuộc vào bê tông ạ",
+      "images": []
+    },
+    {
+      "index": 7,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Bảng tính đài cọc không xuất được bảng tính lún à em anh thấy mỗi bảng tính thép ?",
+      "images": []
+    },
+    {
+      "index": 8,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image1.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd.jpg",
+      "images": []
+    },
+    {
+      "index": 10,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ hiện tại phần mềm PFD đã hỗ trợ tính toán và xuất dữ liệu tính toán lún ra file PDF rồi ạ. Anh thử thực hiện theo các bước dưới hình ảnh này anh nha",
+      "images": []
+    },
+    {
+      "index": 11,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image2.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd2.jpg",
+      "images": []
+    },
+    {
+      "index": 13,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image3.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd3.jpg",
+      "images": []
+    },
+    {
+      "index": 15,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Em ơi, anh muốn xoay đài cọc theo phương ngược lại thì như nào ?",
+      "images": []
+    },
+    {
+      "index": 16,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image4.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd4.jpg",
+      "images": []
+    },
+    {
+      "index": 18,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ anh chuột phải vào đài đó và chọn góc xoay của đài đó ạ. Anh có 2 cách bố trí, 1 là bố trí cố định số lượng cọc. 2 là chọn góc xoay ạ",
+      "images": [
+        {
+          "target": "media/image5.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd5.jpg",
+      "images": []
+    },
+    {
+      "index": 21,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image6.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd6.jpg",
+      "images": []
+    },
+    {
+      "index": 24,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Em kiểm tra giúp anh pm còn hạn sử dụng ko, tiện nhờ anh em test giúp mình mô hình bên thẩm tra thiết kế nói ko đảm bảo khả năng chịu lực với. mình cảm ơn nhiều",
+      "images": []
+    },
+    {
+      "index": 25,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Trong phạm vi công việc, em chỉ hỗ trợ các vấn đề liên quan đến lỗi hoặc hướng dẫn sử dụng phần mềm; các vấn đề tính toán nếu anh có thắc mắc anh có thể đặt câu hỏi trên diễn đàn anh ạ https://www.ketcausoft.com/forum",
+      "images": []
+    },
+    {
+      "index": 26,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "CHO MÌNH XIN LINK HƯỚNG DẪN KHAI BÁO TẢI trọng ETAB GEN NHA",
+      "images": []
+    },
+    {
+      "index": 27,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Anh tham khảo video ở các link này anh nha:",
+      "images": []
+    },
+    {
+      "index": 28,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "https://www.youtube.com/watch?v=8UoP510k8So&list=PL7FyXRzt8qby7k_awTUdRUP5sqXPfv3E_&index=20",
+      "images": []
+    },
+    {
+      "index": 29,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "https://www.ketcausoft.com/huong-dan/list/kcs-etabs-gen-phan-mem-ho-tro-etabs",
+      "images": []
+    },
+    {
+      "index": 31,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Mình không dùng được lệnh tắt ketcausoft trong cad. ai hỗ trợ giúp mình với",
+      "images": []
+    },
+    {
+      "index": 32,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời:",
+      "images": []
+    },
+    {
+      "index": 33,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Bước 1: Anh dùng lệnh Secureload và nhập giá trị bằng 0",
+      "images": []
+    },
+    {
+      "index": 34,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Bước 2: Anh dùng lệnh Appload trong Autocad sau đó load đủ 2 lisp này là được anh nha",
+      "images": []
+    },
+    {
+      "index": 35,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image7.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/appload.jpg",
+      "images": []
+    },
+    {
+      "index": 41,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Các anh ơi, cho em hỏi chút ạ, trong 2 bảng tổ hợp tải trọng này thì em dùng bảng nào cho đúng ạ, e ko phải dân chuyên nên ko hiểu hết ạ",
+      "images": []
+    },
+    {
+      "index": 42,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image8.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/thtt.jpg",
+      "images": []
+    },
+    {
+      "index": 45,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image9.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/thtt2.jpg",
+      "images": []
+    },
+    {
+      "index": 47,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ bên dưới có ghi các tổ hợp tương ứng với các trường hợp tính toán anh nha. anh có thể tham khảo ở đây ạ",
+      "images": []
+    },
+    {
+      "index": 49,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image10.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/thtt3.jpg",
+      "images": []
+    },
+    {
+      "index": 51,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "CHỖ ĐỘ LÚN CHO PHÉP CÓ THỂ ĐIỀU CHỈNH LẠI 8CM THAY VÌ 10CM NHƯ MẶC ĐỊNH KHÔNG CẢ NHÀ",
+      "images": []
+    },
+    {
+      "index": 52,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image11.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd7.jpg",
+      "images": []
+    },
+    {
+      "index": 54,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ hiện tại phần mềm đang mặc định là 10cm anh nha",
+      "images": []
+    },
+    {
+      "index": 56,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Hiện tại mình muốn quay lại về Layer cũ thì như nào bạn nhỉ",
+      "images": []
+    },
+    {
+      "index": 57,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ hiện tại KetcauSoft có 2 màu Layer để người dùng có thể tùy chọn sử dụng theo cảm quan.",
+      "images": []
+    },
+    {
+      "index": 58,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Nếu anh muốn sử dụng lại layer cũ, anh chỉ cần dùng lệnh KSS rồi chọn lại layer cũ là được ạ.",
+      "images": []
+    },
+    {
+      "index": 59,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image12.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/kss.jpg",
+      "images": []
+    }
+  ],
+  "relationships": {
+    "rId8": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd2.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId13": {
+      "target": "media/image5.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId18": {
+      "target": "https://www.youtube.com/watch?v=8UoP510k8So&list=PL7FyXRzt8qby7k_awTUdRUP5sqXPfv3E_&index=20",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId26": {
+      "target": "media/image12.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId3": {
+      "target": "settings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings"
+    },
+    "rId21": {
+      "target": "media/image9.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId7": {
+      "target": "media/image2.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId12": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd4.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId17": {
+      "target": "https://www.ketcausoft.com/forum",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId25": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd7.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId2": {
+      "target": "styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    },
+    "rId16": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd6.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId20": {
+      "target": "media/image8.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId1": {
+      "target": "numbering.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering"
+    },
+    "rId6": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId11": {
+      "target": "media/image4.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId24": {
+      "target": "media/image11.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId5": {
+      "target": "media/image1.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId15": {
+      "target": "media/image6.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId23": {
+      "target": "media/image10.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId28": {
+      "target": "theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    "rId10": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd3.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId19": {
+      "target": "media/image7.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId4": {
+      "target": "webSettings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings"
+    },
+    "rId9": {
+      "target": "media/image3.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId14": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/pfd5.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId22": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/thtt2.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId27": {
+      "target": "fontTable.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable"
+    }
+  }
+}

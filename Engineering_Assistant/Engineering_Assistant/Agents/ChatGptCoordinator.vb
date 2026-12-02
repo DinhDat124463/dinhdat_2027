@@ -52,15 +52,19 @@ Friend NotInheritable Class ChatGptCoordinator
             .stage = "route", .scope = request.Scope, .project = request.ProjectName, .history = previous,
             .currentMessage = request.CurrentMessage.Text, .attachments = ChatAttachmentStore.Read_Context(request.CurrentMessage.Attachments, request.Images),
             .documents = documents, .employees = catalog})
+        Dim pending = Find_Pending_Clarification(request.History)
+        If pending IsNot Nothing Then input("pendingClarification") = pending
         Dim decision = Await Account.Ask_Async(input, "route.schema.json", token, request.Images).ConfigureAwait(False)
         Dim text As String = String.Empty
         Dim completionStatus As String = "completed"
+        Dim clarification As JObject = Nothing
         Select Case CStr(decision("action"))
             Case "answer"
                 text = CStr(decision("text"))
             Case "clarify"
                 text = CStr(decision("text"))
                 completionStatus = "needs_information"
+                clarification = decision
             Case "delegate"
                 Dim order = Process_Message_Async_Ex_Create_Order(request, decision, msg_error)
                 If msg_error.Count > 0 Then Return New CoordinatorReply(request.CurrentMessage.Id, msg_error)
@@ -97,6 +101,7 @@ Friend NotInheritable Class ChatGptCoordinator
                 text = CStr(response("text"))
                 If Not String.IsNullOrWhiteSpace(text) Then
                     If result.Status = "needs_information" Then
+                        clarification = response
                         text = "Chưa đủ căn cứ trong các hồ sơ đã đọc." & Environment.NewLine & text
                         text &= Environment.NewLine & String.Join(Environment.NewLine, result.MissingInformation)
                     End If
@@ -111,7 +116,43 @@ Friend NotInheritable Class ChatGptCoordinator
         If msg_error.Count > 0 Then Return New CoordinatorReply(request.CurrentMessage.Id, msg_error)
         Dim agentName = EmployeeCatalog.CoordinatorName & " · " & Account.Provider
         If Account.Model.Length > 0 Then agentName &= " · " & Account.Model
-        Return New CoordinatorReply(request.CurrentMessage.Id, text.Trim(), agentName, completionStatus)
+        Dim reply As New CoordinatorReply(request.CurrentMessage.Id, text.Trim(), agentName, completionStatus)
+        If clarification IsNot Nothing Then Process_Message_Async_Ex_Read_Choices(clarification, reply)
+        Return reply
+    End Function
+
+    Private Shared Sub Process_Message_Async_Ex_Read_Choices(response As JObject, reply As CoordinatorReply)
+        Dim groups = TryCast(response("quickReplies"), JArray)
+        If groups Is Nothing Then Return
+        Dim seen As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+        For Each group In groups.OfType(Of JObject)()
+            Dim label = CStr(group("label"))?.Trim()
+            Dim values = TryCast(group("options"), JArray)
+            If String.IsNullOrWhiteSpace(label) OrElse values Is Nothing Then Continue For
+            If label.Contains(vbLf) OrElse label.Contains(vbCr) Then Continue For
+            Dim labels = values.Values(Of String)().Where(Function(value) Not String.IsNullOrWhiteSpace(value))
+            Dim choices = labels.Select(Function(value) value.Trim()).Where(Function(value) Not value.Contains(vbLf) AndAlso Not value.Contains(vbCr))
+            Dim options = choices.Distinct(StringComparer.OrdinalIgnoreCase).ToArray()
+            If options.Length >= 2 AndAlso seen.Add(label) Then
+                reply.QuickReplies.Add(New ClarificationGroup With {.Label = label, .Options = options})
+            End If
+        Next
+    End Sub
+
+    Private Shared Function Find_Pending_Clarification(history As IReadOnlyList(Of ChatMessage)) As JObject
+        ' Replies are stored directly after their user message, even when they arrive out of order.
+        For replyIndex As Integer = history.Count - 1 To 1 Step -1
+            Dim reply = history(replyIndex)
+            If reply.Role <> ChatMessage.AssistantRole Then Continue For
+            Dim requestIndex = replyIndex - 1
+            Dim source = history(requestIndex)
+            If reply.IsExampleReply OrElse source.Role <> ChatMessage.UserRole OrElse
+               reply.InReplyTo.GetValueOrDefault() <> source.Id Then Return Nothing
+            Dim completion = source.Progress.LastOrDefault()
+            If completion Is Nothing OrElse completion.State <> "needs_information" Then Return Nothing
+            Return New JObject From {{"requestIndex", requestIndex}, {"questionIndex", replyIndex}}
+        Next
+        Return Nothing
     End Function
 
     Private Function Process_Message_Async_Ex_Create_Order(request As CoordinatorRequest, decision As JObject,

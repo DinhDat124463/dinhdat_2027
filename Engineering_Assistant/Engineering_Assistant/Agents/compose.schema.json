@@ -2,7 +2,19 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "text": { "type": "string" }
+    "text": { "type": "string" },
+    "quickReplies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["label", "options"]
+      }
+    }
   },
-  "required": ["text"]
+  "required": ["text", "quickReplies"]
 }

@@ -1,0 +1,10 @@
+/nologo
+/platform:x86
+/out:"D:\dinhdat_2027\Engineering_Assistant\work\attachment-checks\AttachmentCheck.exe"
+/r:"D:\dinhdat_2027\Engineering_Assistant\Engineering_Assistant\bin\Debug\Engineering_Assistant.exe"
+/r:"D:\dinhdat_2027\Engineering_Assistant\Engineering_Assistant\bin\Debug\Newtonsoft.Json.dll"
+/r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\WindowsBase.dll"
+/r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\PresentationCore.dll"
+/r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\PresentationFramework.dll"
+/r:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Xaml.dll"
+"D:\dinhdat_2027\Engineering_Assistant\work\attachment-checks\AttachmentCheck.cs"

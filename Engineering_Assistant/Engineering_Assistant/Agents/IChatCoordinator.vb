@@ -67,6 +67,7 @@ Public NotInheritable Class CoordinatorReply
     Public ReadOnly Property Text As String
     Public ReadOnly Property AgentName As String
     Public ReadOnly Property CompletionStatus As String
+    Public ReadOnly Property QuickReplies As New List(Of ClarificationGroup)
     Public ReadOnly Property Errors As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
     Public Sub New(inReplyTo As Guid, text As String, Optional agentName As String = ChatMessage.TestAgentName,

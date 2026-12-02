@@ -20,6 +20,7 @@ Thanh bên trái chứa **Chat mới**, các thư mục **Dự án** có thể m
 | Bấm **Chat mới trong dự án** bên trong một thư mục dự án | Bắt đầu một chủ đề khác thuộc đúng dự án đó. |
 | Chọn một chat trong lịch sử | Hiện lại toàn bộ các tin nhắn theo thứ tự gửi và bản nháp đang soạn của chat đó. |
 | Nhấn **Enter** hoặc bấm **Gửi** | Lưu tin nhắn và gửi cho nhà cung cấp, model đang chọn. **Shift+Enter** để xuống dòng. |
+| Kéo chuột chọn chữ trong tin nhắn hoặc câu trả lời, rồi nhấn **Ctrl+C** | Sao chép phần văn bản đã chọn. Nội dung lịch sử chỉ đọc, không bị sửa khi gõ hoặc dán. |
 | Bấm **⋯** cạnh tên chat, chọn **Đổi tên** | Nhập tên mới rồi bấm **Lưu tên** hoặc nhấn **Enter**. Lịch sử và vị trí của chat trong dự án được giữ lại. |
 | Bấm **⋯** cạnh tên chat, chọn **Xoá đoạn chat…** | Kiểm tra tên được hiển thị rồi bấm **Xoá** để xoá toàn bộ hội thoại, hoặc **Hủy** để quay lại. |
 

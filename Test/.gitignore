@@ -1,0 +1,51 @@
+# Thư mục kiểm thử: chỉ lưu mã, script và tài liệu kiểm thử.
+# Bỏ qua dữ liệu dự án, bản build, DLL/EXE/PDB, log, ảnh, DWG và kết quả chạy.
+# Cần lưu một fixture cụ thể (ví dụ tệp .rcb26 nhỏ) thì thêm tay: git add -f <đường dẫn>.
+
+# Bỏ qua mọi tệp, giữ việc duyệt thư mục con
+*
+!*/
+
+# Mã và script kiểm thử
+!.gitignore
+!*.cs
+!*.vb
+!*.ps1
+!*.psm1
+!*.bat
+!*.cmd
+!*.xaml
+
+# Project và cấu hình build của harness
+!*.sln
+!*.csproj
+!*.vbproj
+!*.props
+!*.targets
+
+# Tài liệu, hướng dẫn, danh sách di chuyển
+!*.md
+
+# Thư mục build và kết quả, kể cả khi chứa tệp thuộc danh sách trên
+bin/
+obj/
+.vs/
+artifacts/
+TestResults/
+canonical-obj/
+obj-*/
+
+# Bản sao source sản phẩm và mã sinh tự động (không đưa source công ty lên repo cá nhân)
+before/
+after/
+Source-*/
+*-obj/
+*AssemblyAttributes.vb
+*before*.vb
+*before*.xaml
+KSD-goc-*/
+RCCd/DetailLayoutWpf/App/
+*.g.vb
+*.g.i.vb
+*.g.cs
+*.g.i.cs

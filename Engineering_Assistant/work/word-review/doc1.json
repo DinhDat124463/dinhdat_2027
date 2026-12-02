@@ -1,0 +1,445 @@
+{
+  "metadata": {
+    "number": 1,
+    "file": "D:\\Al ChatBot\\Các lỗi thường gặp khi sử dụng KetcauSoft.docx",
+    "bytes": 4386329,
+    "xml_bytes": 43043,
+    "paragraphs": 32,
+    "characters": 2914,
+    "tables": 0,
+    "media_count": 14,
+    "media_bytes": 4367655,
+    "cached_word_stats": {
+      "Pages": "11",
+      "Words": "483",
+      "Characters": "2758",
+      "Paragraphs": "6"
+    },
+    "headings_count": 16,
+    "math_count": 0,
+    "tracked_deletions": 0,
+    "tracked_insertions": 0
+  },
+  "paragraphs": [
+    {
+      "index": 1,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Cho mình hỏi sao Etabs Gen chọn lưới trục chỉ chọn được trục theo phương X mà phương Y chọn lại không được",
+      "images": []
+    },
+    {
+      "index": 2,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ anh thử kiểm tra lại các trục theo phương Y hiện tại có phải là các đối tượng Line không anh nha, Nếu không phải là đối tượng Line thì phần mềm sẽ không nhận diện được ạ.",
+      "images": []
+    },
+    {
+      "index": 4,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Cho mình hỏi sao cách  để hiện mặt cắt xem chi tiết gia cường này ở đâu vậy",
+      "images": []
+    },
+    {
+      "index": 5,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image1.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/giacuong.jpg",
+      "images": []
+    },
+    {
+      "index": 7,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Trả lời: Dạ anh tham khảo cách thể hiện mặt cắt ở bài viết này anh nha https://ketcausoft.com/tailieu/posts/chi-tiet-gia-cuong-dai-dam-tai-vi-tri-giao-nhau",
+      "images": []
+    },
+    {
+      "index": 8,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Anh cho em hỏi phần mềm tính móng không đọc file được ?",
+      "images": []
+    },
+    {
+      "index": 9,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image2.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/mdb-reader.jpg\nTrả lời: Có thể máy mình chỉ đang nhận dạng Access 32 bit, anh làm theo hướng dẫn anh nha:",
+      "images": [
+        {
+          "target": "media/image3.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/mdb-1.jpg",
+      "images": []
+    },
+    {
+      "index": 12,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image4.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/mdb-2.jpg",
+      "images": []
+    },
+    {
+      "index": 14,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Máy mình khi mở phần mềm lên bị hiển thị như này thì sửa như nào nhỉ?",
+      "images": [
+        {
+          "target": "media/image5.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/rcb.jpg\nTrả lời: Dạ anh đổi ngôn ngữ của phần mềm thành tiếng việt anh nha.",
+      "images": []
+    },
+    {
+      "index": 16,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image6.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/rcb2.jpg",
+      "images": []
+    },
+    {
+      "index": 18,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Mình tùy chỉnh phần tải trọng sàn thì bị lỗi như hình: \nLink hình ảnh: https://www.ketcausoft.com/images/upload/8956/etabs-gen.jpg",
+      "images": [
+        {
+          "target": "media/image7.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/etabs-gen1.jpg\nTrả lời: Em thấy là anh chưa khai báo lớp tải sàn anh ạ, Anh khai báo lớp tải sàn như hình dưới anh nha.",
+      "images": [
+        {
+          "target": "media/image8.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/etabs-gen.jpg",
+      "images": []
+    },
+    {
+      "index": 21,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Khi mình sử dụng lệnh trong autocad bị lỗi nil",
+      "images": [
+        {
+          "target": "media/image9.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/nill.jpg",
+      "images": []
+    },
+    {
+      "index": 23,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Trả lời: Dạ anh dùng lệnh APP Load, tìm đến đường dẫn như trên ảnh, load 2 file ketcausoft.lsp và ACAD2013 , AutoNetload.lsp rồi kéo nó vào startup suit xem được không anh nha.",
+      "images": [
+        {
+          "target": "media/image10.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/1-1.jpg",
+      "images": []
+    },
+    {
+      "index": 25,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Em ơi , anh nhập trong autocad báo thiếu mẫu hatch thì xử lí như nào em nhỉ?\nTrả lời: A copy 2 file mẫu hatch này copy vào thư mục support trong thư mục của autocad của mình anh nha.",
+      "images": [
+        {
+          "target": "media/image11.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "style": "",
+      "style_name": "",
+      "outline": null,
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/hatch.jpg",
+      "images": []
+    },
+    {
+      "index": 27,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Đạt ơi, sao anh bật etabs lên rồi mà eta vẫn báo lỗi kết nối em nhỉ?",
+      "images": []
+    },
+    {
+      "index": 28,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Trả lời: Anh thử chạy Autocad và Etabs dưới quyền Admin anh nha.",
+      "images": [
+        {
+          "target": "media/image12.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/eta.jpg",
+      "images": []
+    },
+    {
+      "index": 30,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Cho mình hỏi lỗi này là chỉnh cỡ chữ ở đâu nhỉ?",
+      "images": []
+    },
+    {
+      "index": 31,
+      "style": "NoSpacing",
+      "style_name": "No Spacing",
+      "outline": null,
+      "text": "",
+      "images": [
+        {
+          "target": "media/image13.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/champhay2.jpg\nTrả lời: Dạ anh thử kiểm tra lại thiết lập hệ dấu xem đúng như trong hình chưa anh nha, nếu chưa đúng thì phải xóa hết đi và cài đặt lại bộ phần mềm anh ạ",
+      "images": [
+        {
+          "target": "media/image14.png",
+          "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "style": "Heading1",
+      "style_name": "heading 1",
+      "outline": "0",
+      "text": "Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/champhay.jpg",
+      "images": []
+    }
+  ],
+  "relationships": {
+    "rId8": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/mdb-reader.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId13": {
+      "target": "media/image6.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId18": {
+      "target": "media/image11.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId3": {
+      "target": "settings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings"
+    },
+    "rId21": {
+      "target": "media/image14.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId7": {
+      "target": "media/image2.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId12": {
+      "target": "media/image5.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId17": {
+      "target": "media/image10.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId2": {
+      "target": "styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    },
+    "rId16": {
+      "target": "media/image9.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId20": {
+      "target": "media/image13.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId1": {
+      "target": "numbering.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering"
+    },
+    "rId6": {
+      "target": "https://ketcausoft.com/tailieu/posts/chi-tiet-gia-cuong-dai-dam-tai-vi-tri-giao-nhau",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId11": {
+      "target": "https://www.ketcausoft.com/images/upload/8956/mdb-2.jpg",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink"
+    },
+    "rId5": {
+      "target": "media/image1.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId15": {
+      "target": "media/image8.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId23": {
+      "target": "theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    "rId10": {
+      "target": "media/image4.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId19": {
+      "target": "media/image12.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId4": {
+      "target": "webSettings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings"
+    },
+    "rId9": {
+      "target": "media/image3.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId14": {
+      "target": "media/image7.png",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
+    },
+    "rId22": {
+      "target": "fontTable.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable"
+    }
+  }
+}

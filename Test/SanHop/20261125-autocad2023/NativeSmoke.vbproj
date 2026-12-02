@@ -1,0 +1,15 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"><PropertyGroup><OutputType>Library</OutputType><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><PlatformTarget>x64</PlatformTarget><OutputPath>AutoCAD2023\bin\</OutputPath><IntermediateOutputPath>smoke-obj\</IntermediateOutputPath><RootNamespace>SanHopCadTest</RootNamespace><AssemblyName>SanHopCadTest</AssemblyName><OptionInfer>On</OptionInfer></PropertyGroup><ItemGroup><Reference Include="System" />
+<Reference Include="System.Core" />
+<Reference Include="System.Xaml" />
+<Reference Include="WindowsBase" />
+<Reference Include="PresentationCore" />
+<Reference Include="PresentationFramework" />
+<Reference Include="Microsoft.VisualBasic" />
+<Reference Include="acmgd"><HintPath>C:\Program Files\Autodesk\AutoCAD 2023\acmgd.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="accoremgd"><HintPath>C:\Program Files\Autodesk\AutoCAD 2023\accoremgd.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="acdbmgd"><HintPath>C:\Program Files\Autodesk\AutoCAD 2023\acdbmgd.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="kcs_common"><HintPath>D:\dinhdat_2027\Test\SanHop\20261125-autocad2023\AutoCAD2023\bin\kcs_common.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="kcs_common_wpf"><HintPath>D:\dinhdat_2027\Test\SanHop\20261125-autocad2023\AutoCAD2023\bin\kcs_common_wpf.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="kcs_drawingvisual"><HintPath>D:\dinhdat_2027\Test\SanHop\20261125-autocad2023\AutoCAD2023\bin\kcs_drawingvisual.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="kcs_sanhop_core"><HintPath>D:\dinhdat_2027\Test\SanHop\20261125-autocad2023\AutoCAD2023\bin\kcs_sanhop_core.dll</HintPath><Private>False</Private></Reference>
+<Reference Include="Newtonsoft.Json"><HintPath>D:\dinhdat_2027\Test\SanHop\20261125-autocad2023\AutoCAD2023\bin\Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference><Compile Include="NativeSmoke.vb" /></ItemGroup><Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" /></Project>

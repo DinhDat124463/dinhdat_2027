@@ -1,0 +1,51 @@
+[0 | Heading1] Tại sao phần mềm SSD tải trọng quy về lực tập trung tại nút chứ không là phân bố đều trên dàn ?
+[1 | ] Trả lời: Dạ hiện tại phần mềm SSD đang hỗ trợ tải phân bố đều trên dàn anh ạ .
+[2 | ] Nếu quy tải về nút để trong thanh k xuất hiện momen, chỉ xuất hiện lực dọc để dễ tính toán theo lý thuyết hồi xưa.
+[3 | ] Còn thực tế, là nó phải phân bố đều, Việc quy đổi này chủ yếu xuất phát từ hạn chế công cụ tính toán ngày xưa nên mới phải quy về nút
+[4 | ] Và phần này cũng tùy quan điểm tính ạ.
+[5 | Heading1] Trong phần mềm PFD 2015 anh chưa thấy chỗ khai báo vật liệu bê tông đài cọc ?
+[6 | ] Trả lời: Phần tính đài cọc hiện tính thép theo công thức gần đúng (thiên về an toàn) trong các giáo trình nền móng trước đây (As = M/0.9Rsh0) nên không phụ thuộc vào bê tông ạ
+[7 | Heading1] Bảng tính đài cọc không xuất được bảng tính lún à em anh thấy mỗi bảng tính thép ?
+[8 | ]  [IMAGES: media/image1.png]
+[9 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd.jpg
+[10 | ] Trả lời: Dạ hiện tại phần mềm PFD đã hỗ trợ tính toán và xuất dữ liệu tính toán lún ra file PDF rồi ạ. Anh thử thực hiện theo các bước dưới hình ảnh này anh nha
+[11 | ]  [IMAGES: media/image2.png]
+[12 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd2.jpg
+[13 | ]  [IMAGES: media/image3.png]
+[14 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd3.jpg
+[15 | Heading1] Em ơi, anh muốn xoay đài cọc theo phương ngược lại thì như nào ?
+[16 | ]  [IMAGES: media/image4.png]
+[17 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd4.jpg
+[18 | ] Trả lời: Dạ anh chuột phải vào đài đó và chọn góc xoay của đài đó ạ. Anh có 2 cách bố trí, 1 là bố trí cố định số lượng cọc. 2 là chọn góc xoay ạ [IMAGES: media/image5.png]
+[19 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd5.jpg
+[21 | ]  [IMAGES: media/image6.png]
+[23 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/pfd6.jpg
+[24 | Heading1] Em kiểm tra giúp anh pm còn hạn sử dụng ko, tiện nhờ anh em test giúp mình mô hình bên thẩm tra thiết kế nói ko đảm bảo khả năng chịu lực với. mình cảm ơn nhiều
+[25 | ] Trả lời: Trong phạm vi công việc, em chỉ hỗ trợ các vấn đề liên quan đến lỗi hoặc hướng dẫn sử dụng phần mềm; các vấn đề tính toán nếu anh có thắc mắc anh có thể đặt câu hỏi trên diễn đàn anh ạ https://www.ketcausoft.com/forum
+[26 | Heading1] CHO MÌNH XIN LINK HƯỚNG DẪN KHAI BÁO TẢI trọng ETAB GEN NHA
+[27 | ] Trả lời: Anh tham khảo video ở các link này anh nha:
+[28 | ] https://www.youtube.com/watch?v=8UoP510k8So&list=PL7FyXRzt8qby7k_awTUdRUP5sqXPfv3E_&index=20
+[29 | ] https://www.ketcausoft.com/huong-dan/list/kcs-etabs-gen-phan-mem-ho-tro-etabs
+[31 | Heading1] Mình không dùng được lệnh tắt ketcausoft trong cad. ai hỗ trợ giúp mình với
+[32 | ] Trả lời:
+[33 | ] Bước 1: Anh dùng lệnh Secureload và nhập giá trị bằng 0
+[34 | ] Bước 2: Anh dùng lệnh Appload trong Autocad sau đó load đủ 2 lisp này là được anh nha
+[35 | ]  [IMAGES: media/image7.png]
+[36 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/appload.jpg
+[41 | ] Các anh ơi, cho em hỏi chút ạ, trong 2 bảng tổ hợp tải trọng này thì em dùng bảng nào cho đúng ạ, e ko phải dân chuyên nên ko hiểu hết ạ
+[42 | ]  [IMAGES: media/image8.png]
+[43 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/thtt.jpg
+[45 | ]  [IMAGES: media/image9.png]
+[46 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/thtt2.jpg
+[47 | ] Trả lời: Dạ bên dưới có ghi các tổ hợp tương ứng với các trường hợp tính toán anh nha. anh có thể tham khảo ở đây ạ
+[49 | ]  [IMAGES: media/image10.png]
+[50 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/thtt3.jpg
+[51 | ] CHỖ ĐỘ LÚN CHO PHÉP CÓ THỂ ĐIỀU CHỈNH LẠI 8CM THAY VÌ 10CM NHƯ MẶC ĐỊNH KHÔNG CẢ NHÀ
+[52 | ]  [IMAGES: media/image11.png]
+[53 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/pfd7.jpg
+[54 | ] Trả lời: Dạ hiện tại phần mềm đang mặc định là 10cm anh nha
+[56 | ] Hiện tại mình muốn quay lại về Layer cũ thì như nào bạn nhỉ
+[57 | ] Trả lời: Dạ hiện tại KetcauSoft có 2 màu Layer để người dùng có thể tùy chọn sử dụng theo cảm quan.
+[58 | ] Nếu anh muốn sử dụng lại layer cũ, anh chỉ cần dùng lệnh KSS rồi chọn lại layer cũ là được ạ.
+[59 | ]  [IMAGES: media/image12.png]
+[60 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/kss.jpg

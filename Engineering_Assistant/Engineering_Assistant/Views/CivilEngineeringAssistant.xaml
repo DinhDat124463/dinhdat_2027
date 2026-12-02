@@ -590,8 +590,12 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="21" Foreground="{StaticResource Ui_TextColor}"
-                                   AutomationProperties.Name="Tin nhắn của bạn" />
+                        <TextBox Text="{Binding Text, Mode=OneWay}" Style="{StaticResource {x:Type TextBox}}"
+                                 IsReadOnly="True" IsReadOnlyCaretVisible="False" IsUndoEnabled="False" AcceptsReturn="True"
+                                 TextWrapping="Wrap" TextBlock.LineHeight="21" Margin="0,2.5" Padding="0" MinHeight="0"
+                                 BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top"
+                                 HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+                                 Foreground="{StaticResource Ui_TextColor}" AutomationProperties.Name="Tin nhắn của bạn" />
                     </StackPanel>
                 </Border>
                 <Expander x:Name="workProgress" Visibility="Collapsed" Margin="0,0,0,12"
@@ -643,8 +647,12 @@
                                    TargetUpdated="Format_Progress_Text" Loaded="Format_Progress_Text"
                                    Margin="0,7,0,0" FontSize="12" FontWeight="SemiBold"
                                    Foreground="{StaticResource Ui_TextMuted}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding Text}" Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="22"
-                                   Foreground="{StaticResource Ui_TextColor}" AutomationProperties.Name="Phản hồi của agent điều phối" />
+                        <TextBox Text="{Binding Text, Mode=OneWay}" Style="{StaticResource {x:Type TextBox}}"
+                                 IsReadOnly="True" IsReadOnlyCaretVisible="False" IsUndoEnabled="False" AcceptsReturn="True"
+                                 TextWrapping="Wrap" TextBlock.LineHeight="22" Margin="0,6,0,0" Padding="0" MinHeight="0"
+                                 BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top"
+                                 HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+                                 Foreground="{StaticResource Ui_TextColor}" AutomationProperties.Name="Phản hồi của agent điều phối" />
                     </StackPanel>
                 </Grid>
             </DataTemplate>
@@ -664,7 +672,12 @@
                                 <TextBlock Text="Ví dụ minh họa" FontSize="11" Foreground="#8A6100" />
                             </Border>
                         </StackPanel>
-                        <TextBlock Text="{Binding Text}" Margin="0,6,0,12" TextWrapping="Wrap" LineHeight="21" Foreground="{StaticResource Ui_TextColor}" />
+                        <TextBox Text="{Binding Text, Mode=OneWay}" Style="{StaticResource {x:Type TextBox}}"
+                                 IsReadOnly="True" IsReadOnlyCaretVisible="False" IsUndoEnabled="False" AcceptsReturn="True"
+                                 TextWrapping="Wrap" TextBlock.LineHeight="21" Margin="0,6,0,12" Padding="0" MinHeight="0"
+                                 BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top"
+                                 HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+                                 Foreground="{StaticResource Ui_TextColor}" AutomationProperties.Name="Phản hồi minh họa" />
                         <Border Style="{StaticResource Ui_Card}" Padding="4">
                             <ItemsControl x:Name="evidenceList" ItemsSource="{Binding Source={StaticResource PreviewData}, XPath=Documents/Document}">
                                 <ItemsControl.ItemTemplate>
@@ -1090,6 +1103,30 @@
                         <StackPanel MaxWidth="760" Margin="24,20,24,8">
                             <ItemsControl x:Name="messageList"
                                           ItemTemplate="{StaticResource MessageTemplate}" AutomationProperties.Name="Nội dung cuộc trò chuyện" />
+                            <ItemsControl x:Name="clarificationChoices" Margin="44,0,12,0"
+                                          AutomationProperties.Name="Lựa chọn trả lời nhanh">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <ItemsControl ItemsSource="{Binding Options}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Style="{StaticResource KCS_WhiteButton}" Margin="0,4,6,0" Padding="10,4"
+                                                                Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                Click="Select_Clarification_Option" AutomationProperties.Name="{Binding}">
+                                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                             <!-- Shown while the agent is still answering the open chat. -->
                             <StackPanel x:Name="replyIndicator" Orientation="Horizontal" Margin="0,0,0,16" Visibility="Collapsed"
                                         AutomationProperties.Name="Agent đang soạn phản hồi" AutomationProperties.LiveSetting="Polite">

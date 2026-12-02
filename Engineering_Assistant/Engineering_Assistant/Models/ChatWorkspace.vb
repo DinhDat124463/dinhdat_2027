@@ -106,11 +106,17 @@ Public Class ChatConversation
     End Function
 End Class
 
+Public NotInheritable Class ClarificationGroup
+    Public Property Label As String
+    Public Property Options As String()
+End Class
+
 Public Class ChatMessage
     Implements System.ComponentModel.INotifyPropertyChanged
 
     Public Event PropertyChanged As System.ComponentModel.PropertyChangedEventHandler Implements System.ComponentModel.INotifyPropertyChanged.PropertyChanged
     Public ReadOnly Property Progress As New ObservableCollection(Of EmployeeProgress)
+    Public ReadOnly Property QuickReplies As New List(Of ClarificationGroup)
     Public ReadOnly Property Attachments As New ObservableCollection(Of ChatAttachment)
     Private processing As Boolean
 

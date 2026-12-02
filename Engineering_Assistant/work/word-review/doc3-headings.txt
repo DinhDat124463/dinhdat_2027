@@ -1,0 +1,7 @@
+[0 | Heading1] Tại sao phần mềm SSD tải trọng quy về lực tập trung tại nút chứ không là phân bố đều trên dàn ?
+[5 | Heading1] Trong phần mềm PFD 2015 anh chưa thấy chỗ khai báo vật liệu bê tông đài cọc ?
+[7 | Heading1] Bảng tính đài cọc không xuất được bảng tính lún à em anh thấy mỗi bảng tính thép ?
+[15 | Heading1] Em ơi, anh muốn xoay đài cọc theo phương ngược lại thì như nào ?
+[24 | Heading1] Em kiểm tra giúp anh pm còn hạn sử dụng ko, tiện nhờ anh em test giúp mình mô hình bên thẩm tra thiết kế nói ko đảm bảo khả năng chịu lực với. mình cảm ơn nhiều
+[26 | Heading1] CHO MÌNH XIN LINK HƯỚNG DẪN KHAI BÁO TẢI trọng ETAB GEN NHA
+[31 | Heading1] Mình không dùng được lệnh tắt ketcausoft trong cad. ai hỗ trợ giúp mình với

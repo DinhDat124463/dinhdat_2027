@@ -8,7 +8,19 @@
     "keywords": { "type": "array", "items": { "type": "string" } },
     "employeeId": { "type": "string" },
     "task": { "type": "string" },
-    "expectedOutput": { "type": "string" }
+    "expectedOutput": { "type": "string" },
+    "quickReplies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["label", "options"]
+      }
+    }
   },
-  "required": ["action", "text", "documentIds", "keywords", "employeeId", "task", "expectedOutput"]
+  "required": ["action", "text", "documentIds", "keywords", "employeeId", "task", "expectedOutput", "quickReplies"]
 }

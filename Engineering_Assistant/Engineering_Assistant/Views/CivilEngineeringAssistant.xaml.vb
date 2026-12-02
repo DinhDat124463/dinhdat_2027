@@ -143,6 +143,8 @@ Public Class CivilEngineeringAssistant
 
     Private Sub Update_Reply_Indicator()
         If currentChat Is Nothing Then Return
+        Dim latest = currentChat.Messages.LastOrDefault()
+        clarificationChoices.ItemsSource = latest?.QuickReplies
         Dim folder = historyStore.CurrentFolder
         For Each message In currentChat.Messages
             Dim turn As (Folder As String, ChatId As Guid) = (Nothing, Guid.Empty)
@@ -176,6 +178,31 @@ Public Class CivilEngineeringAssistant
             End If
             label.Inlines.Add(run)
         Next
+    End Sub
+
+    Private Sub Select_Clarification_Option(sender As Object, e As RoutedEventArgs)
+        Dim button = DirectCast(sender, Button)
+        Dim group = TryCast(button.Tag, ClarificationGroup)
+        Dim optionText = TryCast(button.DataContext, String)
+        Dim latest = currentChat?.Messages.LastOrDefault()
+        If group Is Nothing OrElse optionText Is Nothing OrElse latest Is Nothing OrElse Not latest.QuickReplies.Contains(group) Then Return
+
+        Dim prefix = group.Label & ": "
+        Dim draft = requestInput.Text
+        Dim optionsByLength = group.Options.OrderByDescending(Function(value) value.Length)
+        Dim alternatives = optionsByLength.Select(Function(value) System.Text.RegularExpressions.Regex.Escape(value))
+        Dim pattern = "^" & System.Text.RegularExpressions.Regex.Escape(prefix) & "(?:" & String.Join("|", alternatives) & ")(?![\p{L}\p{N}])"
+        Dim match = System.Text.RegularExpressions.Regex.Match(draft, pattern, System.Text.RegularExpressions.RegexOptions.Multiline)
+        Dim insertion = prefix & optionText
+        If match.Success Then
+            requestInput.Select(match.Index, match.Length)
+        Else
+            requestInput.Select(draft.Length, 0)
+            If draft.Length > 0 AndAlso Not draft.EndsWith(vbLf, StringComparison.Ordinal) Then insertion = Environment.NewLine & insertion
+        End If
+        requestInput.SelectedText = insertion
+        requestInput.Select(requestInput.Text.Length, 0)
+        requestInput.Focus()
     End Sub
 
     Private Sub Use_Suggestion(sender As Object, e As RoutedEventArgs)
@@ -412,6 +439,7 @@ Public Class CivilEngineeringAssistant
                     .EmployeeId = EmployeeCatalog.CoordinatorId, .State = state, .Message = completedMessage
                 }
                 Dim reply As New ChatMessage(answer.Text, role:=ChatMessage.AssistantRole, inReplyTo:=answer.InReplyTo, agentName:=answer.AgentName)
+                If state = "needs_information" Then reply.QuickReplies.AddRange(answer.QuickReplies)
                 Dim store As New ChatHistoryStore(originFolder)
                 recorded = Await Task.Run(Function() store.Save_Reply(spaceId, request.ChatId, reply, msg_error, completion))
             End If

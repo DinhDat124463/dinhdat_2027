@@ -1,0 +1,20 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <RootNamespace>RcbTitleBlockTests</RootNamespace><AssemblyName>RcbTitleBlockTests</AssemblyName>
+    <StartupObject>RcbTitleBlockTests.Program</StartupObject><OptionExplicit>On</OptionExplicit><OptionInfer>On</OptionInfer><OptionStrict>Off</OptionStrict>
+    <OutputPath>bin\</OutputPath><IntermediateOutputPath>obj\</IntermediateOutputPath>
+    <ProductDirectory Condition="'$(ProductDirectory)' == ''">D:\kcs-devteam-2027\detailing-softs\rcb\2026\kcs_rcb_core\bin\Debug</ProductDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xml"/><Reference Include="System.Xml.Linq"/>
+    <Reference Include="WindowsBase"/><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/>
+    <Reference Include="kcs_rcb_core"><HintPath>$(ProductDirectory)\kcs_rcb_core.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="kcs_common"><HintPath>$(ProductDirectory)\kcs_common.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="kcs_drawingvisual"><HintPath>$(ProductDirectory)\kcs_drawingvisual.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="kcs_common_wpf"><HintPath>$(ProductDirectory)\kcs_common_wpf.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(ProductDirectory)\Newtonsoft.Json.dll</HintPath><Private>True</Private></Reference>
+    <Compile Include="Program.vb"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets"/>
+</Project>

@@ -1,0 +1,6 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<PropertyGroup Condition="'$(MSBuildProjectName)' == 'kcs_sanhop_app' Or '$(MSBuildProjectName)' == 'kcs_sanhop_core' Or '$(MSBuildProjectName)' == 'kcs_sanhop_oda'">
+<OutputPath>D:\ChatGPT_Temp_Test\SanHop\20261202-box-move-fast\$(SanHopHost)\bin\</OutputPath>
+<IntermediateOutputPath>D:\ChatGPT_Temp_Test\SanHop\20261202-box-move-fast\$(SanHopHost)\obj\$(MSBuildProjectName)\</IntermediateOutputPath>
+</PropertyGroup>
+</Project>

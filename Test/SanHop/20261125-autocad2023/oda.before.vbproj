@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <RootNamespace>kcs_sanhop_oda</RootNamespace>
+    <AssemblyName>kcs_sanhop_oda</AssemblyName>
+    <OutputType>Library</OutputType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>true</IncrementalBuild>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>kcs_sanhop_oda.xml</DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <IncrementalBuild>false</IncrementalBuild>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>kcs_sanhop_oda.xml</DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="System.Threading.Tasks" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows" />
+    <Import Include="System.Windows.Controls" />
+    <Import Include="System.Windows.Data" />
+    <Import Include="System.Windows.Documents" />
+    <Import Include="System.Windows.Input" />
+    <Import Include="System.Windows.Shapes" />
+    <Import Include="System.Windows.Media" />
+    <Import Include="System.Windows.Media.Imaging" />
+    <Import Include="System.Windows.Navigation" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="My Project\AssemblyInfo.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+    </EmbeddedResource>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Import Include="kcs_drawingvisual" />
+    <Import Include="kcs_sanhop_core" />
+  </ItemGroup>
+  <Import Project="..\..\..\common\kcs_common_v2\kcs_common_extensions.projitems" Label="Shared" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\common\kcs_common\kcs_common.vbproj">
+      <Name>kcs_common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\common\kcs_common_wpf\kcs_common_wpf.vbproj">
+      <Name>kcs_common_wpf</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\common\kcs_drawingvisual\kcs_drawingvisual.vbproj">
+      <Name>kcs_drawingvisual</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\common\kcs_design_core_v2\kcs_design_core_v2.vbproj">
+      <Name>kcs_design_core_v2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\common\kcs_common_oda\kcs_common_oda.vbproj">
+      <Name>kcs_common_oda</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\kcs_sanhop_core\kcs_sanhop_core.vbproj">
+      <Name>kcs_sanhop_core</Name>
+    </ProjectReference>
+    <Reference Include="Newtonsoft.Json">
+      <Private>True</Private>
+      <HintPath>..\..\..\common\kcs_common\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Compile Include="Moduls\clsOdaCadClient.vb" />
+    <Compile Include="Moduls\clsSanHopDrawingHost.vb" />
+    <Compile Include="Moduls\clsOdaDocument.vb" />
+    <Compile Include="Moduls\molConvert_OdaEntities.vb" />
+    <Compile Include="Moduls\molDraw_MainFunc.vb" />
+    <Compile Include="Moduls\molFunc_Block.vb" />
+    <Compile Include="Moduls\molFunc_DIM_Leader.vb" />
+    <Compile Include="Moduls\molFunc_HATCH.vb" />
+    <Compile Include="Moduls\molFunc_Line_PLine_CIR.vb" />
+    <Compile Include="Moduls\molFunc_Text.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\vOdaDrawing.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Views\vOdaDrawing.xaml.vb">
+      <DependentUpon>vOdaDrawing.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Controls\ucOdaDocument.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Compile Include="Controls\ucOdaDocument.xaml.vb">
+      <DependentUpon>ucOdaDocument.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <PropertyGroup>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <Target Name="CopySanHopOdaRuntime" AfterTargets="Build">
+    <ItemGroup>
+      <SanHopOdaRuntime Include="$(MSBuildProjectDirectory)\..\..\..\common\kcs_common_oda\bin\$(Configuration)\ODA\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SanHopOdaRuntime)" DestinationFiles="@(SanHopOdaRuntime-&gt;'$(OutputPath)ODA\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

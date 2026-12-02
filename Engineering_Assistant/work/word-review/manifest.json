@@ -1,0 +1,65 @@
+[
+  {
+    "number": 1,
+    "file": "D:\\Al ChatBot\\Các lỗi thường gặp khi sử dụng KetcauSoft.docx",
+    "bytes": 4386329,
+    "xml_bytes": 43043,
+    "paragraphs": 32,
+    "characters": 2914,
+    "tables": 0,
+    "media_count": 14,
+    "media_bytes": 4367655,
+    "cached_word_stats": {
+      "Pages": "11",
+      "Words": "483",
+      "Characters": "2758",
+      "Paragraphs": "6"
+    },
+    "headings_count": 16,
+    "math_count": 0,
+    "tracked_deletions": 0,
+    "tracked_insertions": 0
+  },
+  {
+    "number": 2,
+    "file": "D:\\Al ChatBot\\Full_Final.docx",
+    "bytes": 467745937,
+    "xml_bytes": 8754320,
+    "paragraphs": 11735,
+    "characters": 1262345,
+    "tables": 24,
+    "media_count": 1354,
+    "media_bytes": 466748166,
+    "cached_word_stats": {
+      "Pages": "2153",
+      "Words": "237435",
+      "Characters": "1353381",
+      "Paragraphs": "3175"
+    },
+    "headings_count": 609,
+    "math_count": 0,
+    "tracked_deletions": 0,
+    "tracked_insertions": 0
+  },
+  {
+    "number": 3,
+    "file": "D:\\Al ChatBot\\Hỗ trợ kỹ thuật.docx",
+    "bytes": 3287067,
+    "xml_bytes": 45375,
+    "paragraphs": 51,
+    "characters": 3650,
+    "tables": 0,
+    "media_count": 12,
+    "media_bytes": 3268651,
+    "cached_word_stats": {
+      "Pages": "13",
+      "Words": "670",
+      "Characters": "3822",
+      "Paragraphs": "8"
+    },
+    "headings_count": 7,
+    "math_count": 0,
+    "tracked_deletions": 0,
+    "tracked_insertions": 0
+  }
+]

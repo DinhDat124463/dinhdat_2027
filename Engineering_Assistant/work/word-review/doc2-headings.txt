@@ -1,0 +1,609 @@
+[6414 | Heading2] 1: AutoCAD - Sửa lỗi không thể click đúp để edit text trong Layout
+[6422 | Heading2] 2: AutoCAD - In hoặc không in một Layer
+[6434 | Heading2] 3: AutoCAD - Tắt thông báo Proxy Infomation
+[6446 | Heading2] 4: Kiểm tra ổn định ngoài mặt phẳng của cột vát trong khung thép nhà tiền chế
+[6458 | Heading2] 5: KetcauSoft - Lỗi Cannot create ActiveX component
+[6469 | Heading2] 6: SAFE - Sử dụng vùng cứng để mô hình cột khi tính đài cọc
+[6481 | Heading2] 7: Một số câu hỏi về tổ hợp - phần 1 (tháng 4 năm 2019)
+[6486 | Heading2] 1. Khi thiết kế cốt thép dầm và cột thì phải sử dụng tổ hợp tải trọng nào ? Ví dụ em có 9 combo và 1 bao
+[6492 | Heading2] 2. Hệ số vượt tải của tải trọng và hệ số tổ hợp trong tải trọng có liên quan gì đến nhau không ?
+[6497 | Heading2] 3. Với nhà thấp tầng, những tổ hợp chỉ gồm có TT + gió có cần xét đến không ạ ?
+[6508 | Heading2] 8: SAFE - Tắt chế độ hiển thị hệ lưới ảo
+[6521 | Heading2] 9: KSS - Ứng dụng quản lý STYLE của KetcauSoft
+[6532 | Heading2] 10: Etabs - Khai báo sàn làm việc một phương
+[6547 | Heading2] 11: Tra cứu hệ số khí động c bằng phần mềm KCS QuickC
+[6560 | Heading2] 12: Tại sao SCT của Cọc khi tính theo SNIP thường bé hơn so với công thức Nhật Bản
+[6576 | Heading2] 13: Quy trình thiết kế kết cấu sử dụng phần mềm KetcauSoft
+[6598 | Heading2] 14: Chiều dài tính toán của cột Bê tông cốt thép
+[6605 | Heading3] a. Khung 1 tầng, 1 nhịp có mái đủ cứng để truyền tải trọng ngang:
+[6608 | Heading3] b. Khung 1 tầng, nhiều nhịp có mái đủ cứng để truyền tải trọng ngang, hệ số Ψ lấy như mục a nhân với:
+[6611 | Heading3] c. Khung nhiều tầng có từ 2 nhịp trở lên, có liên kết cứng giữa dầm và cột:
+[6614 | Heading3] d. Khung nhiều tầng 1 nhịp, có liên kết cứng giữa dầm và cột, sàn đổ toàn khối:
+[6617 | Heading3] e. Khung như mục d với sàn lắp ghép, lấy Ψ như mục d nhân với 1.25
+[6624 | Heading2] 15: AutoCad - Canh lề Text, copy nội dung Text
+[6641 | Heading2] 16: KetcauSoft - Chuyển đổi hình thức sử dụng phần mềm
+[6647 | Heading2] Chuyển đổi giữa các hình thức đăng ký
+[6658 | Heading2] Sử dụng tài khoản Online
+[6663 | Heading2] Hỗ trợ khách hàng
+[6668 | Heading2] 17: Lấy dữ liệu tính móng từ SAP
+[6689 | Heading2] 18: Etabs - Thiết lập chế độ End Length Offsets
+[6706 | Heading2] 19: Kiểm tra điều kiện P-Delta trong tình huống thiết kế kháng chấn
+[6711 | Heading3] Công thức xác định
+[6714 | Heading3] Điều kiện khống chế
+[6720 | Heading3] Áp dụng trong thực hành
+[6731 | Heading2] 20: Etabs - Thiết lập phân tích theo giai đoạn thi công
+[6751 | Heading2] 21: Đăng ký dùng thử phần mềm KetcauSoft
+[6769 | Heading2] 22: Etabs - Khắc phục lỗi không xuất được ra file Access
+[6778 | Heading2] 23: Tính toán sức chịu tải của cọc ép khi có khoan dẫn
+[6795 | Heading2] 24: Cường độ tính toán của cốt thép CB500
+[6808 | Heading2] 25: Xử lý bê tông vùng giao Cột và Dầm sàn như thế nào ?
+[6836 | Heading2] 26: RCS - Thép mũ giữa 2 ô sàn có kích thước khác nhau
+[6848 | Heading2] 27: AutoCAD - In hoặc không in một Layer
+[6861 | Heading2] 28: Excel - Khai báo Trust Locations
+[6882 | Heading2] 29: RCC - Thiết lập hàm lượng cốt thép giới hạn
+[6896 | Heading2] 30: Diện tích tiết diện thực của Bu lông
+[6916 | Heading2] 31: KetcauSoft - Lỗi đường dẫn không tồn tại
+[6930 | Heading2] 32: Kiểm tra tỉ số nén theo TCVN 9386:2012
+[6950 | Heading2] 33: Tạo hàm nội suy bằng Chart trong Excel
+[6959 | Heading2] 34: KetcauSoft - Chiều dài nối chồng cốt thép
+[6972 | Heading2] 35: Hàm lượng 1% cho thép cọc khoan nhồi ?
+[6985 | Heading2] 36: KetcauSoft - Danh sách các lệnh trong AutoCAD
+[6993 | Heading2] CTK - Phần mềm thống kê cốt thép
+[7012 | Heading2] KCS STK - Phần mềm thống kê thép hình
+[7028 | Heading2] KCS LAT - Phần mềm vẽ và thống kê lanh tô
+[7035 | Heading2] KCS Ploter - Phần mềm in tự động trong AutoCAD
+[7045 | Heading2] KCS SFD - Vẽ và thống kê cốt thép móng băng
+[7049 | Heading2] PFDe - Vẽ và thống kê cốt thép móng cọc
+[7053 | Heading2] PTSection - Vẽ mặt cắt sàn Ứng suất trước
+[7057 | Heading2] QuickDraw - Triển khai các chi tiết kế cấu
+[7082 | Heading2] RCB - Phần mềm vẽ và thống kê cốt thép Dầm
+[7107 | Heading2] RCCd - Phần mềm vẽ và thống kê cốt thép Cột
+[7111 | Heading2] RCS - Phần mềm vẽ và thống kê cốt thép Sàn
+[7136 | Heading2] VCT - Phần mềm vẽ chi tiết cầu thang
+[7144 | Heading2] 37: Etabs - Tra cứu tài liệu về lý thuyết tính toán
+[7157 | Heading2] 38: KetcauSoft - Sửa lỗi Invalid Input cho các phần mềm PFDe và SFD
+[7172 | Heading2] 39: Thiết lập chung cho các phần mềm KetcauSoft
+[7187 | Heading2] 77: Etabs 2015 - Cách tạo file mới với các khai báo thường dùng
+[7202 | Heading2] 78: Khai báo tải trọng động đất bằng phổ (Response spectrum) trong Etabs 2015
+[7208 | Heading2] Khai báo phổ
+[7221 | Heading2] Khai báo tải trọng động đất dựa vào phổ đã khai báo
+[7235 | Heading2] 79: RCB - Điều chỉnh vị trí cắt thép bố sung
+[7248 | Heading2] 80: Tổ hợp SRSS - Sự sai khác giữa tổ hợp tải trọng và tổ hợp nội lực
+[7275 | Heading2] 81: RCC - Cường độ bê tông Rb bị lấy giảm đi do hệ số điều kiện làm việc
+[7291 | Heading2] 82: AutoCAD - Chế độ in ảnh đính kèm có hoặc không có khung
+[7311 | Heading2] 83: Etabs 2015 - Những tính năng mới nổi bật
+[7321 | Heading2] 84: AutoCAD - Sửa lỗi phím Delete không hoạt động
+[7335 | Heading2] 85: Etabs 2015 - Chức năng Copy và Dán dữ liệu cho phần tử
+[7343 | Heading2] 86: Etabs - Chia phần tử Line tại vị trí giao cắt
+[7351 | Heading2] 87: PBC - Lưu ý khi thay đổi thông số cọc
+[7363 | Heading2] 88: Etabs 2015 - Chức năng Shell Uniform Load Sets
+[7386 | Heading2] 89: Etabs 2015 - Khai báo bổ sung loại đường kính cho cốt thép
+[7401 | Heading2] 90: Etabs 2015 - Khai báo bổ sung loại đường kính cho cốt thép
+[7416 | Heading2] 91: Etabs 2015 - Khai báo số lượng Mode phân tích dao động
+[7433 | Heading2] 92: RCC - Khai báo chiều dài làm việc thực tế của cột
+[7447 | Heading2] 93: AutoCAD - Đặt layer mặc định cho HATCH
+[7461 | Heading2] 94: Etabs - Phương pháp kiểm tra mô hình và đánh giá kết quả
+[7469 | Heading2] 95: PFD - Xuất dữ liệu từ Etabs 2013, Etabs 2018
+[7474 | Heading1] Đối với phiên bản Etabs 2018
+[7487 | Heading1] Đối với các phiên bản Etabs 2013 đến 2017
+[7509 | Heading2] 96: RCBc - Xuất dữ liệu từ Etabs 2013, Etabs 2018
+[7514 | Heading1] Với phiên bản Etabs 2018
+[7525 | Heading1] Với phiên bản Etabs 2013 - 2017
+[7547 | Heading2] 97: AutoCAD - Giới thiệu chức năng SheetSet
+[7556 | Heading2] 98: Etabs - So sánh các trường hợp gán tải trọng Gió
+[7566 | Heading2] 99: AutoCAD - Đặt chế độ lưu file có định dạng thấp hơn
+[7579 | Heading2] 100: AutoCAD - Làm gì khi command line trong CAD bị biến mất ?
+[7591 | Heading2] 101: Revit - Family Level, DIM, Section phù hợp với phong cách Việt Nam
+[7605 | Heading2] 102: Revit - Family TAG thép theo kiểu Việt Nam
+[7619 | Heading2] 103: RCC - Xuất dữ liệu từ Etabs 2013, Etabs 2018
+[7624 | Heading1] Đối với phiên bản Etabs 2018
+[7637 | Heading1] Đối với phiên bản Etabs 2013 đến 2017
+[7659 | Heading2] 104: SAFE - Sử dụng chế độ khóa đỉnh cột để hạn chế sai sót trong bài toán đài cọc lệch tâm
+[7664 | Heading2] Ý nghĩa
+[7670 | Heading2] Thiết lập chế độ khóa đỉnh cột
+[7677 | Heading2] 105: Khắc phục lỗi không load được file DLL trong AutoCAD
+[7682 | Heading2] Xác định nguyên nhân
+[7684 | Heading2] Khắc phục
+[7697 | Heading2] 106: Ý nghĩa của hệ số xuất hiện khi thiết kế đài cọc
+[7713 | Heading2] 107: Giá trị chuyển dịch tỉ đối được chuẩn hóa
+[7734 | Heading2] 108: Thay đổi lệnh tắt của các phần mềm
+[7749 | Heading2] 109: RCC - Quy ước về hệ trục tọa độ
+[7765 | Heading2] 110: Không thiết lập tự động thêm liên kết khi chia ảo Vách trong Etabs
+[7776 | Heading2] 111: Kiểm tra Vách phẳng theo giả thiết vùng biên chịu mô men
+[7792 | Heading2] Download
+[7800 | Heading2] 112: RCC - Tính toán cốt thép theo chu vi và theo một phương
+[7817 | Heading2] 113: Bài toán đài cọc lệch tâm, đài cọc dưới nhiều cột
+[7830 | Heading2] 114: Lý thuyết tính toán ổn định cột vát theo TCVN
+[7839 | Heading2] 115: Ý nghĩa của hệ số CF
+[7849 | Heading2] 116: Modal Participating Mass Ratio và Effective Modal Mass
+[7854 | Heading2] Khối lượng tham gia dao động - Modal Participating Mass Ratio (MPMR)
+[7857 | Heading2] Khối lượng hữu hiệu - Effective Modal Mass (EMM)
+[7862 | Heading2] So sánh
+[7872 | Heading2] 117: AutoCAD.Net - Hãy để VBA yên nghỉ
+[7894 | Heading2] 118: Etabs - Sử dụng các khai báo vật liệu và tiết diện từ file có sẵn
+[7912 | Heading2] 119: Etabs - Tạo thêm hệ trục tọa độ
+[7937 | Heading2] 120: Etabs - Ý nghĩa của hệ số Pattern Live Load Factor (PLLF)
+[7959 | Heading2] 121: Phân phối lại nội lực cho dầm bê tông cốt thép
+[7964 | Heading2] Khái niệm cơ bản về khớp dẻo
+[7984 | Heading2] Quy định trong tiêu chuẩn TCXD 198:1997
+[7986 | Heading2] Quy định trong tiêu chuẩn EC2
+[7989 | Heading2] Tài liệu tham khảo
+[7997 | Heading2] 122: KCS IFD - Tính toán với số liệu cường độ đất nền giả thiết
+[8012 | Heading2] 123: Etabs 2013 - Lựa chọn các tổ hợp khi xuất nội lực
+[8032 | Heading2] 124: SAFE - Chức năng chụp ảnh màn hình
+[8045 | Heading2] 125: Những điểm mới trong tiêu chuẩn thiết kế móng cọc TCVN 10304:2014
+[8074 | Heading2] 126: Thành phần động của tải trọng gió phụ thuộc như thế nào vào khối lượng công trình
+[8093 | Heading3] Kết luận
+[8098 | Heading2] Tài liệu tham khảo
+[8104 | Heading2] 127: Cài đặt phần mềm KetcauSoft cho các phiên bản AutoCAD khác nhau
+[8117 | Heading2] 128: Etabs - Khắc phục lỗi khi khai báo Diaphragm
+[8140 | Heading2] 129: Lưu ý khi đặt đường dẫn cho phần mềm trong AutoCAD
+[8154 | Heading2] 130: Lưu ý khi đặt đường dẫn cho phần mềm trong AutoCAD
+[8168 | Heading2] 131: Tính toán độ võng của dầm theo TCVN
+[8181 | Heading2] 132: Cài đặt menu của KetcauSoft trong AutoCAD
+[8186 | Heading2] Các bước cài đặt
+[8206 | Heading2] 133: Khi nào thì phải tính toán tải trọng Động đất
+[8211 | Heading2] Mức độ quan trọng
+[8215 | Heading2] Gia tốc nền thiết kế
+[8222 | Heading2] 134: Nét in theo định dạng của KetcauSoft
+[8227 | Heading2] Download
+[8229 | Heading2] Hướng dẫn sử dụng
+[8240 | Heading2] 135: Etabs - Bổ sung loại đường kính cốt thép
+[8253 | Heading2] 136: Etabs - Hướng dẫn tính toán móng băng
+[8263 | Heading2] 137: Trình cài đặt các phần mềm của KetcauSoft
+[8268 | Heading2] Giới thiệu
+[8276 | Heading2] Hướng dẫn sử dụng
+[8284 | Heading2] 138: Cài đặt và đăng ký phần mềm PFDe
+[8289 | Heading2] Cài đặt
+[8291 | Heading2] Đăng ký
+[8297 | Heading2] 139: Hướng dẫn tính toán móng cọc bằng phần mềm SAFE
+[8306 | Heading2] 140: Chọn đơn vị trong Etabs 2013
+[8311 | Heading2] Lựa chọn đơn vị trong Etabs
+[8313 | Heading3] Cách 1: chọn đơn vị khi tạo một dự án mới
+[8318 | Heading3] Cách 2: chọn đơn vị khi đang xây dựng mô hình
+[8325 | Heading2] Thiết lập đơn vị thể hiện cho từng loại giá trị
+[8334 | Heading2] 141: RCB - Chiều dài neo thép Dầm vào Cột, Vách
+[8347 | Heading2] 142: Etabs - Nguyên nhân dẫn đến kết quả chu kỳ dao động của công trình quá lớn
+[8365 | Heading2] 143: Etabs - Tránh lỗi quên đính kèm file txt chứa phổ phản ứng
+[8379 | Heading2] 144: Lưu ý khi xuất file MDB
+[8391 | Heading2] 145: Tất cả các đường dẫn phải là không dấu Tiếng Việt
+[8400 | Heading2] 146: Hướng dẫn tính toán sàn bằng phần mềm SAFE
+[8408 | Heading2] 147: Etabs 2013 - Xuất dữ liệu dạng dao động
+[8414 | Heading4] Bước 1:
+[8417 | Heading4] Bước 2:
+[8420 | Heading4] Bước 3:
+[8423 | Heading4] Bước 4:
+[8426 | Heading4] Bước 5:
+[8435 | Heading2] 148: Chiều cao làm việc của cốt thép
+[8450 | Heading2] 149: Tính toán diện tích cốt thép theo hàm lượng tối thiểu
+[8462 | Heading2] 150: Cài đặt các phần mềm trong AutoCAD
+[8471 | Heading2] 151: Cài đặt và đăng ký phần mềm RCS
+[8476 | Heading2] Cài đặt
+[8478 | Heading2] Đăng ký
+[8483 | Heading2] 152: Cần phải cài đặt Net FrameWork 3.5 để sử dụng phần mềm của KetcauSoft
+[8493 | Heading2] 153: AutoCAD - Hiệu chỉnh và cập nhật các hiệu chỉnh cho Block Attribute
+[8505 | Heading2] 154: AutoCAD - Link dữ liệu giữa Excel và AutoCAD
+[8511 | Heading3] Bước 1: Trong Excel, copy các ô giá trị mà bạn muốn link sang AutoCAD
+[8514 | Heading3] Bước 2: Trong AutoCAD, click vào menu Edit > Paste Special
+[8517 | Heading3] Bước 3: Chọn chế độ Paste Link
+[8523 | Heading2] 155: AutoCAD - Mở nhiều file bản vẽ trên 1 cửa sổ
+[8535 | Heading2] 156: AutoCAD - Hiển thị thanh chọn chế độ Model - Layout
+[8548 | Heading2] 157: AutoCAD - Sửa lỗi không thực hiện được lệnh Align
+[8553 | Heading2] Bước 1: Sử dụng lệnh ARX để kích hoạt lệnh ALIGN
+[8563 | Heading2] Bước 2: Thiết lập chế độ tự động load file geom3d.arx
+[8576 | Heading2] 158: Kiểm soát việc xác minh các file LISP và DLL khi khởi động AutoCAD 2014
+[8589 | Heading3] Trusted Loacations
+[8599 | Heading2] 159: Lỗi hiện thông báo Check Warnings khi tính toán Etabs
+[8618 | Heading2] 160: AutoCAD - Sửa lỗi Text trong DIM bị nhảy kích thước khi Move hoặc Copy
+[8624 | Heading4] 1. Truy cập cửa sổ Dimension Style Manager
+[8627 | Heading4] 2. Truy cập của sổ Modify Dimension Style để hiệu chỉnh kiểu DIM
+[8630 | Heading4] 3. Thay đổi giá trị Height của kiểu Text về bằng 0
+[8636 | Heading2] 161: Tính toán tải trọng Gió tác dụng lên Nhà cao tầng theo TCVN
+[8641 | Heading2] 1. Các thông tin cần thiết về công trình
+[8642 | Heading3] 1.1. Địa điểm xây dự
+[8649 | Heading3] 1.2. Các thông số hình học của công trình
+[8656 | Heading2] 2. Phương pháp quy đổi và gán tải trọng Gió lên mô hình kết cấu.
+[8662 | Heading2] 3. Tính toán thành phần tĩnh
+[8676 | Heading2] 4. Tính toán thành phần động
+[8695 | Heading2] 5. Ví dụ tính toán
+[8707 | Heading3] 5.1. Tính toán thành phần tĩnh
+[8721 | Heading3] 5.2. Tính toán thành phần động
+[8728 | Heading4] 5.2.1. Tính toán thành phần động của tải trọng gió cho dạng dao động thứ 1
+[8739 | Heading4] 5.2.2. Tính toán thành phần động của tải trọng gió cho dạng dao động thứ 2
+[8750 | Heading2] Thảo luận
+[8753 | Heading2] Download
+[8757 | Heading2] Tài liệu tham khảo
+[8767 | Heading2] 162: So sánh giá trị thành phần tĩnh và thành phần động của tải trọng Gió
+[8772 | Heading2] 1. Cơ sở lý thuyết
+[8788 | Heading2] 2. Ví dụ tính toán
+[8806 | Heading3] Khảo sát ảnh hưởng của độ cứng
+[8814 | Heading3] Khảo sát ảnh hưởng của tỉ lệ H/B
+[8818 | Heading3] Khảo sát ảnh hưởng của dạng địa hình
+[8823 | Heading3] Khảo sát ảnh hưởng của dạng dao động
+[8829 | Heading2] Tổng kết
+[8832 | Heading2] Download
+[8836 | Heading2] Tài liệu tham khảo
+[8843 | Heading2] 163: Etabs - Giảm độ cứng của các cấu kiện Cột, Dầm, Vách
+[8848 | Heading2] Vấn đề suy giảm độ cứng của cấu kiện bê tông cốt thép
+[8853 | Heading2] Mô hình hóa trong Etabs
+[8859 | Heading2] Tham khảo
+[8866 | Heading2] 164: Phương pháp xây dựng BDTT và tính toán diện tích cốt thép cho cấu kiện chịu nén LTX
+[8879 | Heading2] 165: Chiều dài neo và nối cốt thép
+[9017 | Heading2] 166: Lực ép nhỏ nhất và Lực ép lớn nhất của Cọc ép
+[9030 | Heading2] 167: Etabs - Kiểm tra khả năng chịu lực của Vách
+[9038 | Heading2] 168: Bảng Excel tính toán cốt thép Đài cọc từ nội lực có sẵn (Etabs, Safe, v.v..)
+[9043 | Heading2] Giới thiệu
+[9047 | Heading2] Download
+[9053 | Heading2] 169: Etabs - Mở file của phiên bản cao hơn
+[9068 | Heading2] 170: Etabs - Mở file của phiên bản cao hơn
+[9083 | Heading2] 171: Kiểm tra điều kiện chuyển vị lệch tầng cho phép của nhà cao tầng
+[9098 | Heading2] 172: Tính toán tải trọng Gió cho công trình có mặt bằng hình tròn
+[9103 | Heading2] 1. Cơ sở lý thuyết
+[9117 | Heading2] 2. Tính toán thực hành
+[9128 | Heading2] Download
+[9134 | Heading2] 173: Hướng dẫn lập bảng Excel thiết kế Đài cọc
+[9139 | Heading3] Đề bài
+[9142 | Heading3] Bài 1. Thông số đầu vào
+[9151 | Heading3] Bài 2. Kiểm tra tải trọng đầu cọc
+[9157 | Heading2] Bài 3. Thiết kế cốt thép cho Đài cọc
+[9170 | Heading2] Download
+[9172 | Heading2] Thảo luận
+[9178 | Heading2] 174: File lisp giúp cắt các phần Dầm giao nhau
+[9192 | Heading2] 175: Tổ hợp tải trọng và tổ hợp nội lực
+[9215 | Heading2] 176: Nội suy (Interpolation)
+[9225 | Heading2] 177: AutoCAD - Sử dụng file lisp tạo lệnh tắt để chuyển nhanh Layer và gọi lệnh vẽ
+[9230 | Heading2] Nội dung file LSP
+[9235 | Heading2] Download
+[9241 | Heading2] 178: AutoCAD - Lệnh cắt DIM, dóng DIM và cách khắc phục lỗi nhảy DIM
+[9246 | Heading2] Sử dụng lệnh cắt DIM, dóng DIM
+[9254 | Heading2] Cách khắc phục lỗi nhảy DIM
+[9267 | Heading2] 179: Tính toán diện tích cốt thép cho Sàn BTCT dựa vào nội lực từ Etabs
+[9272 | Heading2] 1. Bài toán thực tế
+[9278 | Heading2] 2. Hệ tọa độ địa phương và biểu diễn mô men uốn đối với phần tử shell trong Etabs
+[9284 | Heading2] 3. Áp dụng trong tính toán và thiết kế cốt thép sàn
+[9298 | Heading2] 180: Những mâu thuẫn khi phân tích kết cấu làm việc đồng thời với nền đất sử dụng phương pháp mô hình cọc bằng liên kết đàn hồi
+[9303 | Heading2] I. Ảnh hưởng của mô hình spring tới kết quả phân tích kết cấu
+[9305 | Heading3] 1.1. Sự thay đổi tính chất động học
+[9311 | Heading3] 1.2. Sự thay đổi giá trị của tải trọng
+[9313 | Heading3] 1.3. Sự phân phối lại nội lực
+[9320 | Heading2] II. Những mâu thuẫn khi sử dụng mô hình spring
+[9323 | Heading2] III. Kết luận
+[9331 | Heading2] 181: CHIỀU DÀI TRUNG BÌNH CỦA THANH THÉP TRONG CẤU KIỆN CÓ MẶT BẰNG HÌNH TRÒN
+[9344 | Heading2] 182: Tại sao diện tích cốt thép cột tầng mái lại lớn hơn ở các tầng dưới ?
+[9363 | Heading2] 183: CÔNG NGHỆ SẢN XUẤT PANEL BÊ TÔNG ỨNG SUẤT TRƯỚC
+[9371 | Heading2] 184: Móng mềm
+[9389 | Heading2] 185: Hệ biến dạng đồng điệu
+[9398 | Heading2] 186: TÂM CỨNG, TÂM KHỐI LƯỢNG, TÂM HÌNH HỌC
+[9403 | Heading2] Tâm cứng
+[9420 | Heading2] Tâm khối lượng
+[9425 | Heading2] Tâm hình học
+[9429 | Heading2] Ý nghĩa của việc xác định tâm cứng, tâm khối lượng và tâm hình học
+[9437 | Heading2] 187: Khi nào thì cấu kiện được coi là Dầm ?
+[9458 | Heading2] 188: Biểu đồ tương tác
+[9463 | Heading2] Khái niệm
+[9471 | Heading2] Nguyên lý xây dựng biểu đồ tương tác
+[9474 | Heading2] Tác dụng của biểu đồ tương tác
+[9475 | Heading3] Sử dụng biểu đồ tương tác để kiểm tra khả năng chịu lực của tiết diện
+[9477 | Heading3] Sử dụng biểu đồ tương tác để tính toán gần đúng diện tích cốt thép
+[9483 | Heading2] 189: Hạn chế chuyển vị cho nhà cao tầng bằng cách sử dụng Outtrigger (dầm gánh)
+[9488 | Heading2] Khái niệm
+[9489 | Heading3] Outtrigger
+[9491 | Heading3] Belt wall
+[9496 | Heading2] Nguyên lý hoạt động
+[9502 | Heading2] Vị trí tối ưu
+[9512 | Heading2] Áp dụng
+[9522 | Heading2] Download
+[9525 | Heading2] Tài liệu tham khảo
+[9531 | Heading2] 190: CÔNG NGHỆ THI CÔNG TRONG XÂY DỰNG CẦU PHÚ MỸ
+[9539 | Heading2] 191: AutoCAD - Sửa lỗi không thực hiện được lệnh APPLOAD
+[9544 | Heading2] Bước 1: Sử dụng lệnh ARX để kích hoạt lệnh APPLOAD
+[9554 | Heading2] Bước 2: Thiết lập chế độ tự động load file appload.arx
+[9567 | Heading2] 192: CÔNG NGHỆ THI CÔNG STUD CHO DẦM THÉP
+[9572 | Heading2] Nguyên lý
+[9577 | Heading2] 193: HỆ SỐ ỨNG XỬ
+[9582 | Heading2] Khái niệm hệ số ứng xử
+[9584 | Heading2] Quan niệm hiện đại trong thiết kế kháng chấn
+[9586 | Heading2] Khả năng làm việc ngoài giới hạn đàn hồi của kết cấu bê tông cốt thép
+[9593 | Heading2] Quan hệ giữa hệ số ứng xử q và độ dộ dẻo μ
+[9597 | Heading2] Tài liệu tham khảo
+[9603 | Heading2] 194: Giả thiết tiết diện phẳng
+[9608 | Heading2] THÍ NGHIỆM UỐN DẦM CỦA BERNOULLI
+[9616 | Heading2] ỨNG DỤNG TRONG THIẾT KẾ KẾT CẤU
+[9624 | Heading2] Tài liệu tham khảo
+[9630 | Heading2] 195: Phương pháp thiết kế theo trạng thái giới hạn
+[9635 | Heading2] TRẠNG THÁI GIỚI HẠN THỨ NHẤT (TTGH1)
+[9643 | Heading2] TRẠNG THÁI GIỚI HẠN THỨ HAI (TTGH2)
+[9651 | Heading2] Tài liệu tham khảo
+[9657 | Heading2] 196: Các đặc trưng cường độ của bê tông
+[9663 | Heading2] I. Tiêu chuẩn Việt Nam
+[9664 | Heading3] I.1. Cấp độ bền.
+[9667 | Heading3] I.2. Mác bê tông.
+[9670 | Heading3] I.3. Tương quan giữa cấp độ bền và mác bê tông
+[9676 | Heading3] I.4. Cường độ của bê tông
+[9677 | Heading4] I.4.1. Giá trị trung bình của cường độ chịu nén: Rtb
+[9683 | Heading4] I.4.2. Giá trị đặc trưng của cường độ: Rc
+[9691 | Heading4] I.4.3. Giá trị tiêu chuẩn của cường độ chịu nén: Rbn
+[9697 | Heading4] I.4.4. Giá trị tính toán của cường độ chịu nén: Rb
+[9740 | Heading2] II. Tiêu chuẩn BS 8110
+[9744 | Heading2] III. Tiêu chuẩn eurocode 2
+[9749 | Heading2] Tài liệu tham khảo
+[9755 | Heading2] 197: VB .NET - ĐỌC DỮ LIỆU TỪ ETABS
+[9768 | Heading2] I. CÁC THIẾT LẬP CẦN THIẾT CHO VB
+[9770 | Heading3] I.1. Chuyển phần mềm sang chế độ 32 bit, thiết lập được tiến hành trong mục Project > [tên project] Properties ... > Compile > Advanced Compile Options > Taget CPU
+[9774 | Heading3] I.2. Tham chiếu đến thư viện System.Data.OleDb
+[9777 | Heading2] II. CHUẨN BỊ DỮ LIỆU
+[9793 | Heading2] III. XÂY DỰNG GIAO DIỆN VÀ CÁC MODUL
+[9800 | Heading2] IV. NỘI DUNG CỦA molMAIN
+[9803 | Heading2] V. ĐỌC DỮ LIỆU 1 DÒNG
+[9809 | Heading2] VI. ĐỌC DỮ LIỆU CẢ BẢNG
+[9815 | Heading2] VII. LỌC DỮ LIỆU
+[9837 | Heading2] 198: VB .NET - XUẤT DỮ LIỆU RA FILE EXCEL
+[9843 | Heading2] I. CHUẨN BỊ DỮ LIỆU
+[9850 | Heading2] II. TRIỂN KHAI PROJECT
+[9872 | Heading2] 199: Shortening - Nguyên nhân, mâu thuẫn và phương pháp hạn chế sai sót
+[9877 | Heading2] Khái niệm
+[9880 | Heading2] Nguyên nhân
+[9886 | Heading2] Mẫu thuẫn
+[9888 | Heading2] Phương pháp hạn chế sai sót
+[9894 | Heading2] Clip ví dụ so sánh nội lực trong Etabs
+[9898 | Heading2] 200: AutoCAD - Ứng dụng XREF trong thể hiện bản vẽ Kết cấu
+[9903 | Heading2] 1. Khả năng ứng dụng của XREF
+[9909 | Heading2] 2. Cách sử dụng XREF
+[9921 | Heading2] 3. Các vấn đề cần lưu ý khi sử dụng Xref
+[9934 | Heading2] 201: AutoCAD - Hướng dẫn đóng gói hồ sơ bằng chức năng eTransmit
+[9939 | Heading2] CÁCH SỬ DỤNG
+[9956 | Heading2] 202: Sự suy giảm độ cứng của kết cấu bê tông cốt thép
+[9969 | Heading2] 203: Hàm lượng tối đa của cốt thép Dầm
+[9990 | Heading2] 204: Nguyên lý tính toán giằng móng
+[10008 | Heading2] 205: Etabs -Phân tích kết cấu theo mô hình làm việc đồng thời với nền đất
+[10013 | Heading2] Ý TƯỞNG
+[10015 | Heading2] CÔNG CỤ
+[10018 | Heading2] NGUYÊN LÝ MÔ HÌNH HÓA NỀN ĐẤT
+[10020 | Heading2] ÁP DỤNG TRONG THIẾT KẾ MÓNG CỌC
+[10029 | Heading2] 206: Etabs - Import lưới trục từ file DXF của AutoCAD
+[10037 | Heading2] 207: Etabs - Hướng dẫn thiết kế vách
+[10042 | Heading2] I. Giới thiệu chung
+[10058 | Heading2] II. Clip hướng dẫn
+[10062 | Heading2] 208: Phương pháp xây dựng biểu đồ tương tác cho cột tiết diện chữ nhật
+[10067 | Heading2] 1. Phương pháp xây dựng mặt cắt đứng của biểu đồ tương tác
+[10080 | Heading2] Cách xác định thành phần lực dọc và mô men do bê tông đóng góp
+[10088 | Heading2] 209: Vấn đề tối ưu trong thiết kế móng cọc
+[10093 | Heading2] Cân nhắc lựa chọn sức chịu tải của Cọc
+[10095 | Heading2] Cân nhắc sử dụng tải trọng tiêu chuẩn để tính toán
+[10098 | Heading2] Sử dụng hệ số giảm hoạt tải
+[10100 | Heading2] Tối ưu hóa tiết diện các cấu kiện phần thân
+[10102 | Heading2] Sử dụng vật liệu hoàn thiện nhẹ
+[10104 | Heading2] Sử dụng mô hình phân tích kết cấu có kể đến sự làm việc đồng thời giữa phần móng và phần thân
+[10106 | Heading2] Tăng 20% sức chịu tải của cọc đối với trường hợp tổ hợp có tải trọng ngang
+[10108 | Heading2] Cuối cùng
+[10114 | Heading2] 210: Tài liệu chuyên ngành
+[10119 | Heading2] Liên quan đến tiêu chuẩn nước ngoài
+[10124 | Heading2] Liên quan đến phương pháp tính toán
+[10134 | Heading2] Liên quan đến việc phân tích kết cấu
+[10139 | Heading2] 211: Các tiêu chuẩn Việt Nam về thiết kế Kết cấu
+[10144 | Heading2] TỔNG THỂ
+[10151 | Heading2] PHẦN NGẦM
+[10167 | Heading2] PHẦN THÂN
+[10170 | Heading2] CÁC TIÊU CHUẨN KHÁC
+[10175 | Heading2] 212: Tính toán tải trọng động đất theo TCVN 9386:2012
+[10180 | Heading2] I. Xác định các thông số cơ bản
+[10188 | Heading2] II. Xác định khối lượng tham gia dao động
+[10190 | Heading2] III. Xác định chu kỳ và dạng của các dạng dao động
+[10192 | Heading2] IV. Xác định phổ phản ứng gia tốc thiết kế
+[10194 | Heading2] V. Xác định tải trọng động đất
+[10196 | Heading3] V.1. Phương pháp phân tích tĩnh lực ngang tương đương (mục 4.3.3.2)
+[10204 | Heading3] V.2. Phương pháp phân tích phổ phản ứng dạng dao động
+[10209 | Heading2] VI. Tổ hợp các hệ quả của các thành phần tác động động đất
+[10215 | Heading2] VII. Tổ hợp tác động động đất với các tác động khác
+[10220 | Heading2] VIII. Tính toán chuyển vị
+[10225 | Heading2] File ví dụ
+[10227 | Heading2] Tài liệu tham khảo
+[10233 | Heading2] 213: Tính toán cốt thép kép theo giới hạn định trước - giải pháp cho dầm chịu mô men lớn
+[10356 | Heading2] 214: Dầm cao và dầm chuyển (deep beam and transfer beam)
+[10361 | Heading2] Dầm cao
+[10368 | Heading2] Dầm chuyển
+[10376 | Heading2] Lý thuyết tính toán
+[10378 | Heading2] Tài liệu
+[10387 | Heading2] 215: Phải xem xét trị số giới hạn chuyển vị ngang của kết cấu nhà cao tầng như thế nào ?
+[10454 | Heading3] Thảo luận của KetcauSoft
+[10464 | Heading2] 216: RCBc - Hướng dẫn sử dụng
+[10469 | Heading2] DOWNLOAD FILE MẪU VÀ FILE HƯỚNG DẪN
+[10473 | Heading2] XUẤT DỮ LIỆU TỪ ETABS
+[10480 | Heading2] VÍ DỤ TÍNH TOÁN
+[10487 | Heading2] QUẢN LÝ MẶT BẰNG
+[10493 | Heading2] THIẾT LẬP THÔNG SỐ TÍNH TOÁN VÀ HÀM LƯỢNG CỐT THÉP
+[10497 | Heading2] THIẾT KẾ CỐT THÉP CHO DẦM
+[10507 | Heading3] Khu vực hiển thị thông tin thiết kế
+[10519 | Heading3] Khu vực điều chỉnh nhịp Dầm
+[10528 | Heading3] Khu vực lựa chọn đường kính cốt thép sử dụng
+[10530 | Heading3] Khu vực tinh chỉnh
+[10537 | Heading2] 217: Giới thiệu phần mềm Etabs
+[10542 | Heading2] 1. Phương pháp phần tử hữu hạn
+[10544 | Heading2] 2. Chức năng của phần mềm Etabs
+[10546 | Heading2] 3. Các loại đối tượng trong Etabs
+[10551 | Heading2] 4. Phương pháp học Etabs
+[10558 | Heading2] 218: Xây dựng mô hình
+[10564 | Heading2] 1. Xây dựng mô hình theo lưới mặc định
+[10567 | Heading2] 2. Lựa chọn tiêu chuẩn tính toán cốt thép
+[10570 | Heading2] 3. Khai báo vật liệu
+[10573 | Heading2] 4. Khai báo các loại tiết diện
+[10576 | Heading2] 5. Các công cụ xây dựng mô hình
+[10580 | Heading2] 6. Giới thiệu chế độ All Story, Similar Story, One Story
+[10582 | Heading2] 7. Hiệu chỉnh tầng
+[10584 | Heading2] 8. Xây dựng mô hình bằng cách Import dữ liệu từ AutoCAD
+[10589 | Heading2] 9. Các tùy chọn khung nhìn
+[10591 | Heading2] 10. Các công cụ kiểm tra mô hình
+[10595 | Heading2] 219: Khai báo tải trọng
+[10600 | Heading2] 1. Khái niệm về trường hợp tải trọng và tổ hợp nội lực
+[10604 | Heading2] 2. Khai báo các loại tải trọng thẳng đứng
+[10606 | Heading2] 3. Khai báo tải trọng gió
+[10610 | Heading2] 4. Khai báo tải trọng động đất
+[10614 | Heading2] 5. Tổ hợp nội lực
+[10618 | Heading2] 220: Phân tích nội lực
+[10623 | Heading2] 1. Thiết lập chế độ tự động chia sàn
+[10625 | Heading2] 2. Thiết lập chế độ phân tích nội lực
+[10627 | Heading2] 3. Đọc nội lực
+[10629 | Heading2] 4. Xuất nội lực
+[10632 | Heading2] 5. Phân tích nội lực sử dụng chế độ Sequential Construction Case
+[10636 | Heading2] 221: Tính toán diện tích cốt thép
+[10641 | Heading2] 1. Tính toán diện tích cốt thép Dầm và Cột
+[10643 | Heading2] 2. Kiểm tra diện tích cốt thép cho Vách
+[10647 | Heading2] 222: Hướng dẫn Etabs Online
+[10652 | Heading2] Chương trình đào tạo này hoàn toàn miễn phí.
+[10657 | Heading2] Nội dung khóa học (Click vào tiêu đề của từng chương để theo dõi)
+[10694 | Heading2] Các câu hỏi thường gặp
+[10699 | Heading2] 223: Xác định hệ số nền K dựa trên Tải trọng và Độ lún
+[10709 | Heading2] 224: Hệ số điều kiện làm việc γb3 trong tính toán thép cột
+[10723 | Heading2] 225: RCB - Giải thích neo cốt thép
+[10728 | Heading2] Hỏi:
+[10739 | Heading2] Trả lời:
+[10751 | Heading2] 226: Hướng dẫn đổi password và lấy lại password cho tài khoản Online
+[10770 | Heading2] 227: Hướng dẫn quản lý tài khoản cho hình thức sử dụng Doanh nghiệp
+[10798 | Heading2] 228: Cấu tạo râu thép liên kết cọc UST vào đài cọc
+[10814 | Heading2] 229: WDL - Quy ước về bề rộng đón gió
+[10824 | Heading2] 230: KetcauSoft - Các hình thức sử dụng phần mềm
+[10892 | Heading2] 231: Xác định gia tốc cực đại của chuyển động tại đỉnh công trình
+[10905 | Heading2] 232: Hướng dẫn thêm nét in của Ketcausoft
+[10922 | Heading2] 233: Hoạt tải sử dụng
+[11096 | Heading2] 234: RCSc - Hướng dẫn sử dụng
+[11101 | Heading2] Xuất dữ liệu từ SAFE ra file (*.mdb)
+[11105 | Heading2] Sử dụng phần mềm
+[11109 | Heading2] 235: Etabs - Thiết lập Mass Source
+[11124 | Heading2] 236: KetcauSoft - Quản lý vật liệu bê tông cốt thép
+[11136 | Heading2] 237: Hướng dẫn upload file dữ liệu địa chất
+[11154 | Heading2] 238: Hướng dẫn xác định sơ bộ kích thước móng băng
+[11209 | Heading2] 239: AutoCAD - Thiết lập cách hiển thị cho lệnh Layiso
+[11224 | Heading2] 240: AutoCAD Tools - Canh lề text và Copy nội dung text
+[11232 | Heading2] 241: AutoCAD Tools - Vẽ nhanh hệ lưới trục Kết cấu
+[11240 | Heading2] 242: DWG Trueview - Mở tất cả định dạng file CAD
+[11252 | Heading2] 243: Thiết kế lỗ mở trên Dầm
+[11262 | Heading2] 244: Etabs - Kết quả tính toán cốt thép đai
+[11272 | Heading2] 245: Sử dụng phần mềm KetcauSoft cho window 32 bit
+[11287 | Heading2] 246: Thiết kế móng cọc nhà dân
+[11354 | Heading2] 247: Các dạng ứng xử thoát nước A, B, C của vật liệu trong phần mềm Plaxis
+[11411 | Heading2] 248: Mô hình Chống - Giằng (phương pháp giàn ảo - STM)
+[11421 | Heading2] 249: Khắc phục lỗi khóa cứng cho Autocad 2020
+[11443 | Heading2] 250: Khắc phục lỗi treo máy khi xuất mdb etabs 2016, 2017
+[11458 | Heading2] 251: Bài toán cột cắm trên dầm
+[11511 | Heading2] 252: Hàm lượng tối thiểu của cốt thép dầm
+[11523 | Heading2] 253: Thiết kế móng cọc theo yêu cầu kháng chấn
+[11528 | Heading3] 1. TCVN 10304:2014 mục 12
+[11533 | Heading3] 2. TCVN 9386:2012 phần 1, mục 4.4.2.6
+[11539 | Heading3] 3. TCVN 9386:2012 phần 2, mục 5.4.1.2.(6)
+[11552 | Heading2] 254: Hướng dẫn đặt loại trừ cho KetcauSoft trong Kaspersky
+[11575 | Heading2] 255: Hiệu chỉnh XREF trong AutoCAD 2018 (menu Ribbon)
+[11586 | Heading2] 256: AutoCAD - Lỗi Text Attribute không hiển thị sau khi tạo block
+[11597 | Heading2] 257: Mô đun tổng biến dạng Eo của Đất là gì ?
+[11617 | Heading2] 258: Thiết lập dấu chấm và phẩy trong Excel
+[11633 | Heading2] 259: Có cần phải chất tải lệch tầng lệch nhịp khi tính toán kết cấu nhà cao tầng?
+[11653 | Heading2] 260: Etabs - Xóa file CAD đã import
+[11663 | Heading2] 261: Xử lý lỗi mất tải khi xuất từ Etabs sang Safe do sử dụng Uniform LoadSets
+[11671 | Heading3] Bước 1: Khởi động Etabs Gen:
+[11673 | Heading3] Bước 2: Chọn chức năng chuyển đổi file $et.
+[11676 | Heading3] Bước 3: Chọn các file .$et (Etabs) và file *.F2K (SAFE xuất từ Etabs sang nhưng đang mất tải trọng)
+[11685 | Heading2] 262: Xử lý lỗi mất tải khi xuất từ Etabs sang Safe do sử dụng Uniform load sets (Phần 2)
+[11690 | Heading2] Cách 2: Sử dụng Excel và chỉnh sửa file $et thủ công (Etabs 2016,2017)
+[11692 | Heading3] Bước 1: Từ trong Etabs vào bảng Display > Show Table > Chọn bảng như trong hình:
+[11695 | Heading3] Bước 2: Copy nội dung trong bảng vào file Excel. https://ketcausoft.com/tailieu/posts/excel-chuyen-doi-uniforn-load-sets-trong-etabs-.
+[11697 | Heading3] Bước 3: Trong bảng Excel có cột cuối cùng đã được đặt hàm sẵn. Các bạn copy nội dung của cột này.
+[11699 | Heading3] Bước 4: Mở file $et và tìm đến dòng $ SHELL OBJECT LOADS. Chọn hết nội dung bên dưới dòng này đến dòng có chữ $ tiếp theo rồi paste thay thế bằng nội dung vừa copy từ excel vào. Sau đó Save file.
+[11701 | Heading3] Bước 5 : Import file $et ban nãy vào Etabs. Với file này chúng ta có thể sử dụng để xuất file Safe tính toán sàn, móng.
+[11705 | Heading2] 263: Lựa chọn bề rộng dầm bẹt
+[11729 | Heading2] 264: Sửa lỗi hiển thị của Etabs v18
+[11739 | Heading2] 265: DATAEXTRACTION - AUTOCAD ví dụ xuất tọa độ cọc
+[11744 | Heading2] 1. Lệnh DATAEXTRACTION.
+[11746 | Heading2] 2. Bài toán xuất tọa độ cọc.
+[11773 | Heading2] 266: Cách nhanh nhất để import points từ Excel vào Autocad.
+[11779 | Heading2] 1. Lệnh vẽ điểm point trong Autocad.
+[11782 | Heading2] 2. Hàm excel
+[11792 | Heading2] 267: Sửa lỗi font khi xuất PDF từ phần mềm PDF FactoryPro
+[11801 | Heading2] 268: Cọc khoan nhồi
+[11815 | Heading2] 269: Tính sức chịu tải của cọc chống
+[11861 | Heading2] 270: Cách quản lý hiển thị hàng và cột trong Excel
+[11887 | Heading2] 271: Cách giữ giá trị thuộc tính của block khi phá block thuộc tính trong AutoCAD
+[11903 | Heading2] 272: Cách khắc phục lỗi co viền khi in bản vẽ trong AutoCAD
+[11920 | Heading2] 273: Quản lý in ấn trong Excel
+[11936 | Heading2] 274: Cách in fit Excel khi bị quá khổ giấy
+[11954 | Heading2] 275: Cách khôi phục lại đối tượng bị xóa sau khi đã triển khai các chi tiết khác trong AutoCAD
+[11968 | Heading2] 276: Giá trị phần dài hạn của hoạt tải theo TCVN 2737:2023
+[11981 | Heading3] Thảo luận thêm
+[11990 | Heading2] 277: Cách tạo đơn vị cho Dim trong AutoCAD
+[12003 | Heading2] 278: Cách khắc phục hiển thị Hatch bị vỡ trong AutoCAD
+[12019 | Heading2] 279: Cách khắc phục lỗi bị khóa Layer sau khi sử dụng lệnh Layiso
+[12034 | Heading2] 280: Hướng dẫn tính toán hệ số hiệu ứng giật Gf theo TCVN 2737-2023
+[12041 | Heading3] 1. Định nghĩa
+[12043 | Heading3] 2. Tính toán
+[12069 | Heading3] 3. Ví dụ minh hoạ
+[12089 | Heading3] 4. So sánh kết quả tính toán hệ số hiệu ứng giật Gf  giữa cách tính tiêu chuẩn theo mục 10.2.7 và công thức tính đơn giản theo phụ lục E
+[12096 | Heading2] 281: Cách đặt Layer mặc định cho Dim trong AutoCAD
+[12111 | Heading2] 282: Cách khắc phục lỗi nội dung TEXT bị ngược khi sử dụng lệnh MIRROR trong AutoCAD
+[12124 | Heading2] 283: Cách khắc phục đường nét bị hiển thị dạng "răng cưa" trong AutoCAD
+[12140 | Heading2] 284: Thiết lập độ nghiêng giới hạn của dầm, sàn trong Etabs
+[12154 | Heading2] 285: Mẹo khởi động nhanh AutoCAD
+[12167 | Heading2] 286: Load Lisp AutoCAD nhanh
+[12177 | Heading2] 287: Mẹo copy nhanh Sheet Excel (Layout AutoCAD)
+[12186 | Heading2] 288: Mẹo Scale không thay đổi giá trị DIM trong AutoCAD
+[12195 | Heading2] 289: Tạo nhanh Block Attribute trong AutoCAD
+[12210 | Heading2] 290: Cách dùng lệnh Filter lên nhiều bảng trong một Sheet Excel
+[12224 | Heading2] 291: Chèn hình ảnh vào comment trong Excel
+[12242 | Heading2] 292: Tính năng Fillet hàng loạt cho một hình trong AutoCAD
+[12259 | Heading2] 293: Thay thế tất cả Block chỉ định bằng Block khác
+[12277 | Heading2] 294: Đổi gốc tọa độ của block không làm thay đổi vị trí
+[12304 | Heading2] 295: Sắp xếp Text (dóng hàng, dãn dòng) trong AutoCAD
+[12324 | Heading2] 296: Điều chỉnh tốc độ khi zoom trong AutoCAD
+[12336 | Heading2] 297: Lỗi in chữ bị rỗng ruột trong AutoCAD
+[12354 | Heading2] 298: Chuyển đổi chữ thường thành chữ hoa và ngược lại trong AutoCAD
+[12377 | Heading2] 299: Hướng dẫn về Diễn đàn KetcauSoft
+[12384 | Heading3] Tính năng ẩn danh
+[12389 | Heading3] Upload ảnh và file
+[12398 | Heading2] 300: Cắt nhanh đối tượng hàng loạt trong AutoCAD
+[12414 | Heading2] 301: Cách tạo LineType Text bất kỳ trong AutoCAD
+[12436 | Heading2] 302: Thiết lập bắt điểm cho Hatch trong AutoCAD
+[12451 | Heading2] 303: Khắc phục lỗi không mở được KCS Inside
+[12462 | Heading2] 304: Đánh số thứ tự không cần lisp trong AutoCAD
+[12489 | Heading2] 305: Lỗi không thể kéo thả để mở file AutoCAD
+[12516 | Heading2] 306: Lỗi bản vẽ AutoCAD bị mất Hatch
+[12531 | Heading2] 307: Khắc phục lỗi không thể cắt dim, dóng dim
+[12561 | Heading2] 308: Gộp nhiều layer thành một trong AutoCAD
+[12586 | Heading2] 309: Ghép chuỗi thỏa mãn điều kiện trong Excel
+[12609 | Heading2] 310: Vẽ chi tiết giao cắt nhanh sử dụng MLine
+[12635 | Heading2] 311: Vẽ Dim nhanh trong AutoCAD
+[12658 | Heading2] 312: Vẽ đường BreakLine không sử dụng Lisp trong AutoCAD
+[12682 | Heading2] 313: Tạo thanh cuộn để thu gọn bảng dữ liệu Excel
+[12716 | Heading2] 314: Tính móng nông cho trường hợp Pmin < 0
+[12728 | Heading2] Thảo luận:
+[12730 | Heading2] Tài liệu tham khảo:
+[12735 | Heading2] 315: Xuất mô hình 3D từ AutoCAD sang SAP2000, Etabs
+[12761 | Heading2] 316: Chọn đối tượng chèn lên nhau trong AutoCAD
+[12781 | Heading2] 317: Dóng và giãn dim đều nhau trong AutoCAD
+[12801 | Heading2] 318: Thêm loại trừ cho KetcauSoft trong Windows Defender
+[12829 | Heading2] 319: Khắc phục lỗi kết nối ETABS API
+[12841 | Heading2] 320: Etabs - Xem chu kỳ dao động của công trình
+[12859 | Heading2] 321: Etabs - Cài đặt số lượng mode dao động
+[12865 | Heading3] Đối với ETABS v18
+[12868 | Heading3] Đối với các bản ETABS từ v19 trở lên
+[12877 | Heading2] 322: Giằng nên bố trí ở cốt móng hay cốt nền ?
+[12903 | Heading2] 323: Thiết kế móng đơn hợp khối như thế nào
+[12920 | Heading2] 324: Động đất yếu có phải cấu tạo kháng chấn không ?
+[12935 | Heading2] 325: Tổ hợp tải trọng dùng trong tính toán trạng thái giới hạn 2 - TTGH2
+[12944 | Heading3] Bài toán kiểm tra sự mở rộng của vết nứt
+[12966 | Heading3] Tính võng
+[12969 | Heading3] Chuyển vị
+[12971 | Heading3] Độ lún
+[12973 | Heading3] Tổng hợp các trường hợp cần sử dụng để tính toán các bài toán ở TTGH2
+[12979 | Heading2] 326: Shell-Thin và Shell-Thick là gì ? Chúng khác nhau như thế nào khi khai báo sàn ?
+[12992 | Heading2] 327: AutoCAD - Cách tắt tab Start
+[13001 | Heading2] 328: Tải trọng nước trong Bể bơi thuộc phân loại tải trọng nào
+[13006 | Heading3] 1. Phân loại tải trọng nước theo TCVN 2737:2023
+[13012 | Heading3] 2. Giá trị của tải trọng nước
+[13014 | Heading3] 3. Sự tham gia của tải trọng do người trong bể bơi
+[13024 | Heading2] 329: Tải trọng để tính toán nền móng công trình
+[13031 | Heading3] Về trường hợp áp dụng
+[13037 | Heading3] Về giá trị tải trọng
+[13040 | Heading3] Về tổ hợp tính toán
+[13043 | Heading3] Tổng kết
+[13045 | Heading3] Lưu ý khác
+[13053 | Heading2] 330: Phương pháp khắc phục khi dầm không thỏa mãn điều kiện chống xoắn
+[13063 | Heading3] Bài toán xoắn thuần túy (tác dụng độc lập của mô men xoắn)
+[13075 | Heading3] Bài toán xoắn - uốn và xoắn - cắt đồng thời
+[13081 | Heading3] Trình tự đánh giá và khắc phục khi bài toán chống xoắn không đảm bảo

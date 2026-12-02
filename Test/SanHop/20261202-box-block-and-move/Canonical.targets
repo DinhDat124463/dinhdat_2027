@@ -1,0 +1,5 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<PropertyGroup Condition="'$(MSBuildProjectName)' == 'kcs_sanhop_app' Or '$(MSBuildProjectName)' == 'kcs_sanhop_core' Or '$(MSBuildProjectName)' == 'kcs_sanhop_oda'">
+<IntermediateOutputPath>D:\ChatGPT_Temp_Test\SanHop\20261202-box-block-and-move\$(SanHopHost)\canonical-obj\$(MSBuildProjectName)\</IntermediateOutputPath>
+</PropertyGroup>
+</Project>

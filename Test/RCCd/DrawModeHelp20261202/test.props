@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)'=='kcs_rccd_app' Or $(MSBuildProjectName.Contains('_wpftmp'))">
+    <BaseIntermediateOutputPath>D:\dinhdat_2027\Test\RCCd\DrawModeHelp20261202\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <OutDir>D:\dinhdat_2027\Test\RCCd\DrawModeHelp20261202\bin\</OutDir>
+  </PropertyGroup>
+</Project>

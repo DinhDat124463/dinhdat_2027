@@ -1,0 +1,38 @@
+[1 | Heading1] Cho mình hỏi sao Etabs Gen chọn lưới trục chỉ chọn được trục theo phương X mà phương Y chọn lại không được
+[2 | ] Trả lời: Dạ anh thử kiểm tra lại các trục theo phương Y hiện tại có phải là các đối tượng Line không anh nha, Nếu không phải là đối tượng Line thì phần mềm sẽ không nhận diện được ạ.
+[4 | Heading1] Cho mình hỏi sao cách  để hiện mặt cắt xem chi tiết gia cường này ở đâu vậy
+[5 | ]  [IMAGES: media/image1.png]
+[6 | ] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/giacuong.jpg
+[7 | ] Trả lời: Dạ anh tham khảo cách thể hiện mặt cắt ở bài viết này anh nha https://ketcausoft.com/tailieu/posts/chi-tiet-gia-cuong-dai-dam-tai-vi-tri-giao-nhau
+[8 | Heading1] Anh cho em hỏi phần mềm tính móng không đọc file được ?
+[9 | NoSpacing]  [IMAGES: media/image2.png]
+[10 | Heading1] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/mdb-reader.jpg
+Trả lời: Có thể máy mình chỉ đang nhận dạng Access 32 bit, anh làm theo hướng dẫn anh nha: [IMAGES: media/image3.png]
+[11 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/mdb-1.jpg
+[12 | NoSpacing]  [IMAGES: media/image4.png]
+[13 | NoSpacing] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/mdb-2.jpg
+[14 | Heading1] Máy mình khi mở phần mềm lên bị hiển thị như này thì sửa như nào nhỉ? [IMAGES: media/image5.png]
+[15 | NoSpacing] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/rcb.jpg
+Trả lời: Dạ anh đổi ngôn ngữ của phần mềm thành tiếng việt anh nha.
+[16 | ]  [IMAGES: media/image6.png]
+[17 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/rcb2.jpg
+[18 | Heading1] Mình tùy chỉnh phần tải trọng sàn thì bị lỗi như hình: 
+Link hình ảnh: https://www.ketcausoft.com/images/upload/8956/etabs-gen.jpg [IMAGES: media/image7.png]
+[19 | NoSpacing] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/etabs-gen1.jpg
+Trả lời: Em thấy là anh chưa khai báo lớp tải sàn anh ạ, Anh khai báo lớp tải sàn như hình dưới anh nha. [IMAGES: media/image8.png]
+[20 | NoSpacing] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/etabs-gen.jpg
+[21 | Heading1] Khi mình sử dụng lệnh trong autocad bị lỗi nil [IMAGES: media/image9.png]
+[22 | Heading1] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/nill.jpg
+[23 | Heading1] Trả lời: Dạ anh dùng lệnh APP Load, tìm đến đường dẫn như trên ảnh, load 2 file ketcausoft.lsp và ACAD2013 , AutoNetload.lsp rồi kéo nó vào startup suit xem được không anh nha. [IMAGES: media/image10.png]
+[24 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/1-1.jpg
+[25 | Heading1] Em ơi , anh nhập trong autocad báo thiếu mẫu hatch thì xử lí như nào em nhỉ?
+Trả lời: A copy 2 file mẫu hatch này copy vào thư mục support trong thư mục của autocad của mình anh nha. [IMAGES: media/image11.png]
+[26 | ] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/hatch.jpg
+[27 | Heading1] Đạt ơi, sao anh bật etabs lên rồi mà eta vẫn báo lỗi kết nối em nhỉ?
+[28 | Heading1] Trả lời: Anh thử chạy Autocad và Etabs dưới quyền Admin anh nha. [IMAGES: media/image12.png]
+[29 | Heading1] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/eta.jpg
+[30 | Heading1] Cho mình hỏi lỗi này là chỉnh cỡ chữ ở đâu nhỉ?
+[31 | NoSpacing]  [IMAGES: media/image13.png]
+[32 | Heading1] Link hình ảnh câu hỏi: https://www.ketcausoft.com/images/upload/8956/champhay2.jpg
+Trả lời: Dạ anh thử kiểm tra lại thiết lập hệ dấu xem đúng như trong hình chưa anh nha, nếu chưa đúng thì phải xóa hết đi và cài đặt lại bộ phần mềm anh ạ [IMAGES: media/image14.png]
+[33 | Heading1] Link hình ảnh câu trả lời: https://www.ketcausoft.com/images/upload/8956/champhay.jpg

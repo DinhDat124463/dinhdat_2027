@@ -1,0 +1,8 @@
+<Project>
+ <PropertyGroup Condition="'$(MSBuildProjectName)'=='kcs_rccd_app' Or '$(MSBuildProjectName)'=='kcs_rccd_core' Or '$(MSBuildProjectName)'=='kcs_rccd_oda_2026' Or $(MSBuildProjectName.Contains('_wpftmp'))">
+  <BaseIntermediateOutputPath>D:\dinhdat_2027\Test\RCCd\MarkDiameter2027\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+  <OutDir>D:\dinhdat_2027\Test\RCCd\MarkDiameter2027\bin\</OutDir>
+ </PropertyGroup>
+</Project>
+
+
