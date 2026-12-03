@@ -41,7 +41,7 @@ Public NotInheritable Class CoordinatorRequest
         Dim attachments = History.Concat({CurrentMessage}).SelectMany(Function(message) message.Attachments).ToList()
         Dim availableDocuments As New List(Of ProjectDocument)
         If Scope = "project" Then availableDocuments.AddRange(space.Documents)
-        For Each attachment In attachments.Where(Function(item) item.ContentType = "application/pdf")
+        For Each attachment In attachments.Where(Function(item) item.ContentType = "application/pdf" OrElse item.ContentType = "image/vnd.dwg")
             availableDocuments.Add(New ProjectDocument(attachment.Id, attachment.FilePath, attachment.Name))
         Next
         Me.Library = library

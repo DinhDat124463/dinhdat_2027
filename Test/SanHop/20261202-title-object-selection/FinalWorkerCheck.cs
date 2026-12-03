@@ -1,0 +1,6 @@
+using System;using System.IO;using System.Reflection;using System.Linq;using System.Collections.Generic;using System.Threading;using System.Threading.Tasks;using kcs_sanhop_core;using D=kcs_drawingvisual.clsSYS_TYPE;
+class FinalWorkerCheck {
+ static string bin;
+ [STAThread]static int Main(string[] a){bin=a[0];AppDomain.CurrentDomain.AssemblyResolve+=(s,e)=>{var p=Path.Combine(bin,new AssemblyName(e.Name).Name+".dll");return File.Exists(p)?Assembly.LoadFrom(p):null;};try{return Run(a[1]);}catch(Exception ex){Console.WriteLine(ex);return 1;}}
+ [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)] static int Run(string file){var reader=Assembly.LoadFrom(Path.Combine(bin,"kcs_sanhop_oda.dll")).GetType("kcs_sanhop_oda.clsSanHopDwgReader",true);var errors=new List<string>();Func<D.KCS_DrawingObjectData,Task<List<string>>> pick=d=>Task.FromResult(d.Select(x=>x.handle).Distinct().ToList());var result=((Task<D.KCS_DrawingObjectData>)reader.GetMethod("Read_Dwg_Objects").Invoke(null,new object[]{file,pick,errors,CancellationToken.None})).GetAwaiter().GetResult();if(result==null||errors.Count!=0||result.OfType<cSTR_DrawingTitleBlockReference>().Single().attribute.Count!=3)throw new Exception(string.Join(";",errors));Console.WriteLine("PASS Final ODA worker reflection entry and ATT import");return 0;}
+}

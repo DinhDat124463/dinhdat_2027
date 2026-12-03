@@ -7,15 +7,17 @@ Friend NotInheritable Class DocumentAnalyst
     Implements ISpecialistEmployee
 
     Private ReadOnly account As CodexAccountClient
+    Private ReadOnly employee As EmployeeDefinition
 
-    Friend Sub New(account As CodexAccountClient)
+    Friend Sub New(account As CodexAccountClient, employee As EmployeeDefinition)
         Me.account = account
+        Me.employee = employee
     End Sub
 
     Public Async Function Execute_Work_Async(order As EmployeeWorkOrder, request As CoordinatorRequest,
                                              token As CancellationToken) As Task(Of EmployeeWorkResult) Implements ISpecialistEmployee.Execute_Work_Async
         Dim result As New EmployeeWorkResult With {
-            .WorkOrderId = order.Id, .EmployeeId = EmployeeCatalog.DocumentAnalystId, .Status = "failed"
+            .WorkOrderId = order.Id, .EmployeeId = employee.Id, .Status = "failed"
         }
         Dim msg_error As List(Of String) = result.Errors
         msg_error.Clear()
@@ -33,8 +35,8 @@ Friend NotInheritable Class DocumentAnalyst
                 Continue For
             End If
             Await request.Report_Progress_Async(New EmployeeProgress With {
-                .EmployeeId = EmployeeCatalog.DocumentAnalystId,
-                .Message = EmployeeCatalog.DocumentAnalystName & " đang đọc «" & document.Name & "»."
+                .EmployeeId = employee.Id,
+                .Message = employee.Name & " đang đọc «" & document.Name & "»."
             }).ConfigureAwait(False)
             Dim readErrors As New List(Of String)
             Dim found = Await Task.Run(
@@ -54,14 +56,14 @@ Friend NotInheritable Class DocumentAnalyst
         End If
 
         Await request.Report_Progress_Async(New EmployeeProgress With {
-            .EmployeeId = EmployeeCatalog.DocumentAnalystId,
-            .Message = EmployeeCatalog.DocumentAnalystName & " đang phân tích nội dung và kiểm tra nguồn trích dẫn."
+            .EmployeeId = employee.Id,
+            .Message = employee.Name & " đang phân tích nội dung và kiểm tra nguồn trích dẫn."
         }).ConfigureAwait(False)
         Dim excerpts = passages.Select(Function(passage, index) New With {
             .source = index + 1, .document = passage.Document.Name, .page = passage.Page, .clause = passage.Clause,
             .ocr = library.ContainsKey(passage.Document.Id) AndAlso library(passage.Document.Id).OcrLanguage.Length > 0, .text = passage.Text})
         Dim input = JObject.FromObject(New With {
-            .stage = "analyze_documents", .task = order.Task, .expectedOutput = order.ExpectedOutput,
+            .stage = "analyze_documents", .employee = employee.Name, .task = order.Task, .expectedOutput = order.ExpectedOutput,
             .project = order.ProjectName, .passages = excerpts})
         Try
             Dim analysis = Await account.Ask_Async(input, "evidence.schema.json", token).ConfigureAwait(False)
@@ -79,18 +81,21 @@ Friend NotInheritable Class DocumentAnalyst
             result.MissingInformation.Add("«" & document.Name & "» là bản scan chưa có lớp văn bản. Cần bản PDF có văn bản hoặc đã OCR.")
             Return
         End If
-        Dim query = order.Task & " " & String.Join(" ", order.Keywords)
-        Dim hits = request.Library.Search(query, {entry.Id}, limit:=6)
-        If hits.Count = 0 Then hits = request.Library.Search(String.Join(" ", order.Keywords), {entry.Id}, limit:=6)
+        Dim query = request.CurrentMessage.Text & " " & order.Task & " " & String.Join(" ", order.Keywords)
+        Dim hits = request.Library.Search_Document_Passages(query, entry.Id, limit:=6)
+        If hits.Count = 0 Then
+            result.MissingInformation.Add("Chưa tìm thấy đoạn văn làm căn cứ trong «" & document.Name & "».")
+            Return
+        End If
         For Each hit In hits
             passages.Add(New DocumentPassage(document, hit.Chunk.Page, hit.Chunk.Text, hit.Chunk.Clause))
         Next
     End Sub
 
-    Private Shared Function Execute_Work_Async_Ex_Validate_Order(order As EmployeeWorkOrder, request As CoordinatorRequest,
+    Private Function Execute_Work_Async_Ex_Validate_Order(order As EmployeeWorkOrder, request As CoordinatorRequest,
                                                                 msg_error As List(Of String)) As List(Of ProjectDocument)
         Dim selected As New List(Of ProjectDocument)
-        If order.AssigneeId <> EmployeeCatalog.DocumentAnalystId OrElse order.RequesterId <> EmployeeCatalog.CoordinatorId OrElse
+        If order.AssigneeId <> employee.Id OrElse order.RequesterId <> EmployeeCatalog.CoordinatorId OrElse
            Not order.ProjectId.Equals(request.ProjectId) OrElse
            order.ChatId <> request.ChatId OrElse order.MessageId <> request.CurrentMessage.Id OrElse
            String.IsNullOrWhiteSpace(order.Task) OrElse String.IsNullOrWhiteSpace(order.ExpectedOutput) OrElse order.Documents.Count = 0 Then
@@ -108,7 +113,7 @@ Friend NotInheritable Class DocumentAnalyst
         Return selected
     End Function
 
-    Private Shared Sub Execute_Work_Async_Ex_Validate_Evidence(analysis As JObject, passages As List(Of DocumentPassage),
+    Private Sub Execute_Work_Async_Ex_Validate_Evidence(analysis As JObject, passages As List(Of DocumentPassage),
                                                               selected As List(Of ProjectDocument), result As EmployeeWorkResult)
         Dim msg_error As List(Of String) = result.Errors
         msg_error.Clear()
@@ -123,7 +128,7 @@ Friend NotInheritable Class DocumentAnalyst
             Dim source = passages(sourceNumber - 1)
             Dim rawQuote = CStr(citation("quote"))
             If String.IsNullOrWhiteSpace(rawQuote) Then
-                msg_error.Add("Nhân viên Phân tích hồ sơ chưa cung cấp đoạn trích.")
+                msg_error.Add(employee.Name & " chưa cung cấp đoạn trích.")
                 Return
             End If
             Dim quote = ProjectDocumentReader.Normalize_Text(rawQuote)
@@ -143,7 +148,7 @@ Friend NotInheritable Class DocumentAnalyst
         End If
         Dim summary = CStr(analysis("text"))
         If String.IsNullOrWhiteSpace(summary) Then
-            msg_error.Add("Nhân viên Phân tích hồ sơ chưa trả nội dung phân tích.")
+            msg_error.Add(employee.Name & " chưa trả nội dung phân tích.")
             Return
         End If
         result.Summary = summary.Trim()

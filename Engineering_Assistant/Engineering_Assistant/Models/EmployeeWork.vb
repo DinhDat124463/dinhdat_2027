@@ -13,6 +13,7 @@ Public NotInheritable Class EmployeeWorkOrder
     Public Property Task As String
     Public Property ExpectedOutput As String
     Public Property Documents As New List(Of ProjectDocument)
+    Public Property DrawingPages As New Dictionary(Of Guid, List(Of Integer))
     Public Property Keywords As New List(Of String)
 End Class
 
@@ -21,11 +22,17 @@ Public NotInheritable Class EmployeeEvidence
     Public Property DocumentName As String
     Public Property Page As Integer
     Public Property Clause As String = String.Empty
+    Public Property DrawingLocation As String = String.Empty
     Public Property Quote As String
 
     <JsonIgnore>
     Public ReadOnly Property DisplayText As String
         Get
+            If Not String.IsNullOrEmpty(DrawingLocation) Then
+                Dim sheet = DocumentName
+                If Page > 0 Then sheet &= " · Trang " & Page.ToString()
+                Return sheet & " · " & DrawingLocation & " — " & Quote
+            End If
             Dim location = DocumentName & If(String.IsNullOrEmpty(Clause), "", " · Điều " & Clause) & " · Trang " & Page.ToString()
             Return location & " — «" & Quote & "»"
         End Get

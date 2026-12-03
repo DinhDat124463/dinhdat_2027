@@ -1,0 +1,28 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+ <PropertyGroup>
+  <Configuration>Debug</Configuration><Platform>AnyCPU</Platform><OutputType>Library</OutputType>
+  <RootNamespace>ZoomPanCheck</RootNamespace><AssemblyName>RebarZoomPanView</AssemblyName>
+  <TargetFrameworkVersion>v4.8</TargetFrameworkVersion><MyType>Custom</MyType>
+  <OutputPath>bin\</OutputPath><BaseIntermediateOutputPath>view-obj\</BaseIntermediateOutputPath>
+  <OptionStrict>On</OptionStrict><OptionExplicit>On</OptionExplicit><OptionInfer>On</OptionInfer>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/>
+  <Reference Include="System.Xml"/><Reference Include="System.Xaml"/>
+  <Reference Include="WindowsBase"/><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/>
+  <Reference Include="kcs_rccd_core"><HintPath>bin\kcs_rccd_core.dll</HintPath></Reference>
+  <Reference Include="kcs_rccd_common"><HintPath>bin\kcs_rccd_common.dll</HintPath></Reference>
+  <Reference Include="kcs_common"><HintPath>bin\kcs_common.dll</HintPath></Reference>
+  <Reference Include="kcs_common_wpf"><HintPath>bin\kcs_common_wpf.dll</HintPath></Reference>
+  <Reference Include="kcs_drawingvisual"><HintPath>bin\kcs_drawingvisual.dll</HintPath></Reference>
+  <Import Include="System"/><Import Include="System.Collections.Generic"/><Import Include="System.Linq"/>
+  <Import Include="System.Windows"/><Import Include="System.Windows.Input"/><Import Include="System.Windows.Controls"/>
+  <Import Include="System.Windows.Media"/><Import Include="kcs_rccd_core"/>
+  <Page Include="D:\kcs-devteam-2027\detailing-softs\rccd\2026\kcs_rccd_core\View\vColumnRebar.xaml"><Link>vColumnRebar.xaml</Link><Generator>MSBuild:Compile</Generator></Page>
+  <Compile Include="D:\kcs-devteam-2027\detailing-softs\rccd\2026\kcs_rccd_core\View\vColumnRebar.xaml.vb" />
+  <Compile Include="D:\kcs-devteam-2027\detailing-softs\rccd\2026\kcs_rccd_core\View\vColumnRebar.Notes.vb" />
+  <Compile Include="D:\kcs-devteam-2027\detailing-softs\rccd\2026\kcs_rccd_core\View\vColumnRebar.Batch.vb" />
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

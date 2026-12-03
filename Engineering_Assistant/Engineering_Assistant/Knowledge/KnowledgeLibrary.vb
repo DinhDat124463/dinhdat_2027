@@ -77,11 +77,11 @@ End Class
 ''' </summary>
 Public NotInheritable Class KnowledgeLibrary
     Friend Const IndexFileName As String = ".cea-index.json"
-    Private Const FormatVersion As Integer = 3
+    Private Const FormatVersion As Integer = 4
     Private Const ChunkLength As Integer = 1400
     Private Shared ReadOnly SupportedExtensions As String() = {".pdf", ".txt", ".md"}
     Private Shared ReadOnly CodePattern As New Regex(
-        "\b(TCVN|TCXDVN|TCXD|QCVN|TCCS)\s*(\d{3,5}(?:-\d{1,2}(?!\d))?)(?:\s*[:_\-\s]\s*((?:19|20)\d{2}))?",
+        "\b(TCVN|TCXDVN|TCXD|QCVN|TCCS)\s*(\d{2,5}(?:-\d{1,2}(?!\d))?)(?!\d)(?:\s*[:_\-/\s]\s*(?:năm\s+)?((?:19|20)\d{2})(?!\d))?",
         RegexOptions.IgnoreCase Or RegexOptions.CultureInvariant)
     ' Clause headings such as "3.1.18 Tình huống tính toán" or "6.2 Tải trọng gió".
     Private Shared ReadOnly ClausePattern As New Regex("^\s*(\d{1,2}(?:\.\d{1,3}){1,4})\.?\s+\S", RegexOptions.CultureInvariant)
@@ -141,7 +141,12 @@ Public NotInheritable Class KnowledgeLibrary
     ''' <summary>Best passages for a question. Superseded editions rank lower but stay searchable.</summary>
     Friend Function Search(query As String, Optional documentIds As IEnumerable(Of Guid) = Nothing,
                            Optional limit As Integer = 8) As List(Of LibraryHit)
-        Return Volatile.Read(snapshot).Search(query, documentIds, limit)
+        Return Volatile.Read(snapshot).Search(query, documentIds, limit, matchStandards:=True)
+    End Function
+
+    ''' <summary>Ranks passages within a document already selected for a validated work order.</summary>
+    Friend Function Search_Document_Passages(query As String, documentId As Guid, limit As Integer) As List(Of LibraryHit)
+        Return Volatile.Read(snapshot).Search(query, {documentId}, limit, matchStandards:=False)
     End Function
 
     Private Function Build_Snapshot(folder As String, progress As IProgress(Of String), token As CancellationToken) As LibrarySnapshot
@@ -182,7 +187,9 @@ Public NotInheritable Class KnowledgeLibrary
     ''' it had been read with another language (which loses the diacritics).
     ''' </summary>
     Private Shared Function Needs_New_Ocr(known As LibraryDocument, ocrLanguage As String) As Boolean
-        If ocrLanguage Is Nothing OrElse String.Equals(known.OcrLanguage, ocrLanguage, StringComparison.OrdinalIgnoreCase) Then Return False
+        If ocrLanguage Is Nothing Then Return False
+        If known.OcrLanguage.Length > 0 AndAlso known.ReadError.Length > 0 Then Return True
+        If String.Equals(known.OcrLanguage, ocrLanguage, StringComparison.OrdinalIgnoreCase) Then Return False
         If known.NeedsOcr Then Return True
         Return known.OcrLanguage.Length > 0 AndAlso ScannedPdfReader.Is_Vietnamese(ocrLanguage)
     End Function
@@ -198,12 +205,35 @@ Public NotInheritable Class KnowledgeLibrary
             If info.Extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase) Then
                 Using pdf As PdfDocument = PdfDocument.Open(info.FullName)
                     document.PageCount = pdf.NumberOfPages
+                    Dim corruptPages As Integer = 0
+                    Dim containsPageImages As Boolean = False
+                    Dim shortPageTexts As New Dictionary(Of String, Integer)(StringComparer.Ordinal)
                     For Each page In pdf.GetPages()
                         token.ThrowIfCancellationRequested()
                         Dim text = ContentOrderTextExtractor.GetText(page)
+                        If page.NumberOfImages > 0 Then containsPageImages = True
+                        If Read_Document_Ex_Is_Corrupt_Text(text) Then
+                            corruptPages += 1
+                            clause = String.Empty
+                            Continue For
+                        End If
+                        If text.Length > 0 AndAlso text.Length <= 400 Then
+                            Dim pageText = ProjectDocumentReader.Normalize_Text(text)
+                            If pageText.Length > 0 Then
+                                Dim occurrences As Integer
+                                shortPageTexts.TryGetValue(pageText, occurrences)
+                                shortPageTexts(pageText) = occurrences + 1
+                            End If
+                        End If
                         If page.Number <= 2 Then firstPages.AppendLine(text)
                         clause = Add_Chunks(document, page.Number, text, clause)
                     Next
+                    ' Some scans expose only the same short watermark on every body page.
+                    Dim watermarkOnly = containsPageImages AndAlso shortPageTexts.Values.Any(
+                        Function(count) count >= 3 AndAlso count >= pdf.NumberOfPages * 0.9)
+                    If watermarkOnly OrElse corruptPages > pdf.NumberOfPages \ 2 Then
+                        document.Chunks.Clear()
+                    End If
                 End Using
                 If document.Chunks.Count = 0 AndAlso document.PageCount > 0 AndAlso ocrLanguage IsNot Nothing Then
                     ' Scanned standard: no text layer, so recognize the page images with Windows OCR.
@@ -227,6 +257,19 @@ Public NotInheritable Class KnowledgeLibrary
         End Try
         Detect_Code(document, Path.GetFileNameWithoutExtension(relative), firstPages.ToString())
         Return document
+    End Function
+
+    Private Shared Function Read_Document_Ex_Is_Corrupt_Text(text As String) As Boolean
+        ' An unmapped PDF font can yield control codes in place of letters. A few symbols inside
+        ' formulas are normal. Reject only pages where invalid glyphs dominate the extracted text.
+        Dim visibleCount As Integer = 0
+        Dim invalidCount As Integer = 0
+        For Each character In text
+            If Char.IsWhiteSpace(character) Then Continue For
+            visibleCount += 1
+            If Char.IsControl(character) OrElse character = ChrW(&HFFFD) Then invalidCount += 1
+        Next
+        Return invalidCount >= 4 AndAlso invalidCount * 3 >= visibleCount
     End Function
 
     ''' <summary>Splits a page at clause headings, then into pieces of about ChunkLength characters.</summary>
@@ -259,7 +302,7 @@ Public NotInheritable Class KnowledgeLibrary
         Return clause
     End Function
 
-    Private Shared Sub Detect_Code(document As LibraryDocument, fileName As String, firstPages As String)
+    Friend Shared Sub Detect_Code(document As LibraryDocument, fileName As String, firstPages As String)
         ' Only the file name says which standard a file IS; its pages also cite many other standards.
         Dim match = CodePattern.Match(fileName)
         If Not match.Success Then Return
@@ -273,6 +316,32 @@ Public NotInheritable Class KnowledgeLibrary
             If edition IsNot Nothing Then document.Year = Integer.Parse(edition.Groups(3).Value, CultureInfo.InvariantCulture)
         End If
     End Sub
+
+    ''' <summary>Nothing means unrestricted. An empty list means at least one named edition is unavailable.</summary>
+    Friend Shared Function Find_Requested_Standards(query As String, documents As IEnumerable(Of LibraryDocument)) As List(Of LibraryDocument)
+        Dim references = CodePattern.Matches(If(query, String.Empty))
+        If references.Count = 0 Then Return Nothing
+
+        Dim selected As New List(Of LibraryDocument)
+        For Each reference As Match In references
+            Dim code = reference.Groups(1).Value.ToUpperInvariant() & " " & reference.Groups(2).Value
+            Dim matches = documents.Where(Function(doc) doc.Code = code OrElse doc.Code.StartsWith(code & "-", StringComparison.OrdinalIgnoreCase)).ToList()
+            If reference.Groups(3).Success Then
+                Dim year = Integer.Parse(reference.Groups(3).Value, CultureInfo.InvariantCulture)
+                matches = matches.Where(Function(doc) doc.Year = year).ToList()
+            Else
+                Dim editions = matches.GroupBy(Function(doc) doc.Code)
+                matches = New List(Of LibraryDocument)
+                For Each group In editions
+                    Dim latest = group.Max(Function(doc) doc.Year)
+                    matches.AddRange(group.Where(Function(doc) doc.Year = latest))
+                Next
+            End If
+            If matches.Count = 0 Then Return New List(Of LibraryDocument)
+            selected.AddRange(matches)
+        Next
+        Return selected.Distinct().ToList()
+    End Function
 
     Private Shared Sub Mark_Superseded(documents As List(Of LibraryDocument))
         For Each edition In documents.Where(Function(doc) doc.Code.Length > 0).GroupBy(Function(doc) doc.Code)
@@ -380,10 +449,21 @@ Public NotInheritable Class KnowledgeLibrary
             terms(term) = count + 1
         End Sub
 
-        Friend Function Search(query As String, documentIds As IEnumerable(Of Guid), limit As Integer) As List(Of LibraryHit)
+        Friend Function Search(query As String, documentIds As IEnumerable(Of Guid), limit As Integer, matchStandards As Boolean) As List(Of LibraryHit)
             Dim queryTerms = Count_Terms(Tokenize(If(query, String.Empty))).Keys.Where(Function(term) documentFrequency.ContainsKey(term)).ToList()
             If queryTerms.Count = 0 Then Return New List(Of LibraryHit)
             Dim allowed = If(documentIds Is Nothing, Nothing, New HashSet(Of Guid)(documentIds))
+            Dim requested As List(Of LibraryDocument) = Nothing
+            If matchStandards Then requested = Find_Requested_Standards(query, Documents)
+            If requested IsNot Nothing Then
+                Dim requestedIds = requested.Select(Function(doc) doc.Id)
+                If allowed Is Nothing Then
+                    allowed = New HashSet(Of Guid)(requestedIds)
+                Else
+                    allowed.IntersectWith(requestedIds)
+                End If
+                If allowed.Count = 0 Then Return New List(Of LibraryHit)
+            End If
             Dim mentioned = Tokenize(query).ToList()
             Dim hits As New List(Of LibraryHit)
             For Each entry In entries
@@ -398,10 +478,13 @@ Public NotInheritable Class KnowledgeLibrary
                     score += weight * idf * frequency * (K1 + 1) / (frequency + K1 * (1 - B + B * entry.Length / Math.Max(1, averageLength)))
                 Next
                 If score <= 0 Then Continue For
-                ' Questions naming a standard ("theo TCVN 2737") should stay inside that standard.
-                If entry.Document.Code.Length > 0 AndAlso mentioned.Contains(entry.Document.Code.Split(" "c)(1).Split("-"c)(0)) Then score *= 1.8
+                ' A bare number is a ranking hint; only a named standard restricts the candidates.
+                If requested Is Nothing AndAlso entry.Document.Code.Length > 0 Then
+                    Dim number = entry.Document.Code.Split(" "c)(1).Split("-"c)(0)
+                    If mentioned.Contains(number) Then score *= 1.8
+                End If
                 If entry.Chunk.Clause.Length > 0 AndAlso mentioned.Contains(entry.Chunk.Clause) Then score *= 1.5
-                If entry.Document.Superseded Then score *= 0.6
+                If requested Is Nothing AndAlso entry.Document.Superseded Then score *= 0.6
                 If entry.Chunk.Text.Contains("......") Then score *= 0.3
                 hits.Add(New LibraryHit(entry.Document, entry.Chunk, score))
             Next

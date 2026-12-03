@@ -89,7 +89,9 @@ Friend NotInheritable Class CodexAccountClient
                         blocks.Add(JObject.FromObject(New With {
                             .type = "image", .source = New With {.type = "base64", .media_type = attachment.ContentType, .data = Convert.ToBase64String(bytes)}}))
                     Else
-                        Dim imagePath = Path.Combine(workDirectory, "image-" & (index + 1).ToString() & ".png")
+                        Dim extension = ".png"
+                        If attachment.ContentType = "image/jpeg" Then extension = ".jpg"
+                        Dim imagePath = Path.Combine(workDirectory, "image-" & (index + 1).ToString() & extension)
                         File.WriteAllBytes(imagePath, bytes)
                         temporaryImages.Add(imagePath)
                         arguments &= " --image """ & imagePath & """"

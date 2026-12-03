@@ -3,8 +3,22 @@
   "additionalProperties": false,
   "properties": {
     "action": { "type": "string", "enum": ["answer", "clarify", "delegate"] },
+    "standardLookup": { "type": "string", "enum": ["none", "lookup", "compare"] },
     "text": { "type": "string" },
-    "documentIds": { "type": "array", "items": { "type": "string" } },
+    "documentIds": { "type": "array", "items": { "type": "string" }, "description": "IDs of selected PDFs or DWGs. For drawing review, include the attachment IDs of selected drawing images that have an imageNumber." },
+    "drawingPages": {
+      "type": "array",
+      "description": "For a drawing review restricted to specified physical PDF pages, give the one-based page numbers for each restricted PDF. Use an empty array for full-document reviews and for other work.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "documentId": { "type": "string" },
+          "pages": { "type": "array", "items": { "type": "integer" } }
+        },
+        "required": ["documentId", "pages"]
+      }
+    },
     "keywords": { "type": "array", "items": { "type": "string" } },
     "employeeId": { "type": "string" },
     "task": { "type": "string" },
@@ -22,5 +36,5 @@
       }
     }
   },
-  "required": ["action", "text", "documentIds", "keywords", "employeeId", "task", "expectedOutput", "quickReplies"]
+  "required": ["action", "standardLookup", "text", "documentIds", "drawingPages", "keywords", "employeeId", "task", "expectedOutput", "quickReplies"]
 }

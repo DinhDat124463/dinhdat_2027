@@ -78,8 +78,9 @@ Public Class ChatArchive
         msg_error.Clear()
         Dim project As ChatWorkspace = Find_Project(projectId, msg_error)
         If project Is Nothing Then Return
-        If Not String.Equals(IO.Path.GetExtension(filePath), ".pdf", StringComparison.OrdinalIgnoreCase) OrElse Not IO.File.Exists(filePath) Then
-            msg_error.Add("Hãy chọn một tệp PDF đang có trên máy.")
+        Dim extension = IO.Path.GetExtension(filePath)
+        If Not {".pdf", ".dwg"}.Contains(extension, StringComparer.OrdinalIgnoreCase) OrElse Not IO.File.Exists(filePath) Then
+            msg_error.Add("Hãy chọn một tệp PDF hoặc DWG đang có trên máy.")
             Return
         End If
         Dim fullPath As String = IO.Path.GetFullPath(filePath)

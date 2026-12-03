@@ -30,11 +30,11 @@ Một chat xuất hiện trong lịch sử khi có tin nhắn đầu tiên. Dòn
 
 Bấm biểu tượng **kẹp giấy** cạnh model để chọn một hoặc nhiều tệp. Đặt con trỏ trong ô soạn và nhấn **Ctrl+V** để dán ảnh từ clipboard; có thể dán các tệp đã sao chép trong Explorer. Dán văn bản vẫn hoạt động bình thường. Các tệp chờ gửi hiện phía trên ô nhập, kèm ảnh thu nhỏ và nút **×** để bỏ tệp. Bấm **Gửi** hoặc Enter để gửi cùng nội dung đang soạn. Có thể gửi riêng tệp; tên tệp đầu tiên trở thành tiêu đề chat khi chưa có văn bản.
 
-- Hỗ trợ PDF, PNG, JPG/JPEG, BMP và văn bản TXT/MD/CSV. Tối đa **10 tệp mỗi tin**, mỗi tệp **20 MB**. Ảnh được lưu thành PNG, tối đa **4 MB**, mỗi cạnh tối đa 8000 pixel và tổng tối đa 40 triệu pixel; ảnh vượt giới hạn sẽ có thông báo để chọn vùng nhỏ hơn.
+- Hỗ trợ DWG, PDF, PNG, JPG/JPEG, BMP và văn bản TXT/MD/CSV. Tối đa **10 tệp mỗi tin**, mỗi tệp **20 MB**. Ảnh được lưu thành PNG, tối đa **4 MB**, mỗi cạnh tối đa 8000 pixel và tổng tối đa 40 triệu pixel; ảnh vượt giới hạn sẽ có thông báo để chọn vùng nhỏ hơn.
 - Bản nháp và tệp đã gửi được lưu cùng chat. Bản sao nằm trong thư mục `attachments` bên cạnh `history.json`, nên đổi chỗ hoặc xoá tệp nguồn không làm mất bản đã đính kèm. Khi chọn thư mục lưu mới chưa có lịch sử, các bản sao này cũng được chép sang. Khi sao lưu thủ công, sao lưu cả `history.json` và thư mục `attachments`.
 - Áp dụng cho cả chat cá nhân và chat trong dự án. Tệp đính kèm thuộc đúng chat đã gửi; các chat khác không tự nhận tệp đó. PDF trong **Hồ sơ dự án** vẫn dùng chung trong dự án như trước.
 - Điều phối nhận nội dung ảnh thực qua ChatGPT hoặc Claude, cùng văn bản của TXT/MD/CSV và tệp trong lịch sử chat. Mỗi lượt gửi lại tối đa **10 ảnh gần nhất**; các ảnh cũ hơn được ghi rõ là chưa gửi lại. Văn bản lấy tối đa **24.000 ký tự mỗi tệp**, có đánh dấu nếu bị cắt. Tệp mất hoặc không đọc được được báo rõ trong dữ liệu đầu vào.
-- PDF đính kèm được giao cho **Nhân viên Phân tích hồ sơ**, kể cả trong chat cá nhân, và vẫn kiểm tra trích dẫn cùng số trang. PDF scan chưa có OCR cần bổ sung PDF có lớp văn bản hoặc dán ảnh trang cần xem. DWG, Word và Excel chưa có bộ đọc trong bản này.
+- PDF đính kèm được giao cho **Nhân viên Phân tích hồ sơ**, kể cả trong chat cá nhân, và vẫn kiểm tra trích dẫn cùng số trang. PDF scan chưa có OCR cần bổ sung PDF có lớp văn bản hoặc dán ảnh trang cần xem. DWG được đọc qua Nhân viên Rà soát bản vẽ. Word và Excel cần bổ sung bộ đọc.
 
 ChatGPT nhận ảnh qua tham số `codex exec --image`; Claude nhận các khối ảnh qua đầu vào `stream-json` của Claude Code. Cả hai dùng phiên đăng nhập đang có. [Cấu trúc thông điệp ảnh của Claude](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode)
 
@@ -44,7 +44,7 @@ Thư viện là một thư mục chứa tiêu chuẩn (TCVN, QCVN…), mẫu thu
 
 1. Bấm **Thư viện kiến thức → Đổi…** ở cuối thanh bên trái và chọn thư mục, ví dụ `D:\TCVN`. Thư mục con cũng được đọc.
 2. Chờ dòng trạng thái báo **… tài liệu sẵn sàng**. Di chuột lên nút để xem từng tài liệu và tình trạng của nó.
-3. Hỏi trong bất kỳ chat nào, ví dụ "Hệ số độ tin cậy tải trọng gió theo TCVN 2737?". Nhân viên Điều phối giao cho Nhân viên Phân tích hồ sơ tìm trong thư viện; câu trả lời kèm nguồn dạng `TCVN 2737:2023 · Điều 10.1.6 · Trang 28`.
+3. Hỏi trong bất kỳ chat nào, ví dụ “Hệ số độ tin cậy tải trọng gió theo TCVN 2737:2023?”. Nhân viên Điều phối giao câu hỏi cho **Nhân viên Tra cứu tiêu chuẩn**. Kết quả kèm nguồn dạng `TCVN 2737:2023 · Điều 10.1.6 · Trang 28`. Nếu thư viện và hồ sơ của chat thiếu phiên bản được hỏi, ứng dụng sẽ yêu cầu bổ sung đúng PDF.
 
 - Đọc PDF có lớp văn bản, TXT và MD. PDF scan (chỉ có ảnh trang, ví dụ TCVN 5574:2018) được đọc bằng **OCR có sẵn trong Windows**; lần đầu mất khoảng 1 phút cho 200 trang, các lần sau dùng lại chỉ mục. Câu trả lời dựa trên bản OCR được ghi rõ để kỹ sư đối chiếu số liệu với bản gốc.
 - OCR tiếng Việt cần gói ngôn ngữ OCR tiếng Việt của Windows. Mở PowerShell bằng quyền Administrator và chạy `Add-WindowsCapability -Online -Name "Language.OCR~~~vi-VN~0.0.1.0"`, hoặc thêm tiếng Việt trong **Settings → Time & language → Language & region**. Khi chưa có gói này, ứng dụng dùng OCR tiếng Anh và báo **OCR thiếu dấu**; sau khi cài, bấm **↻** để đọc lại có dấu.
@@ -96,7 +96,15 @@ Khi bấm **Gửi** hoặc nhấn **Enter**, WPF lưu tin mới rồi tạo mộ
 
 ### Danh mục nhân viên
 
-`EmployeeCatalog` khai báo tám nhân viên gồm Điều phối, Phân tích hồ sơ, Tra cứu tiêu chuẩn, Tính toán thiết kế, Phân tích bản vẽ, Thao tác phần mềm, Kiểm tra kỹ thuật và Lập thuyết minh. Bản hiện tại kích hoạt **Nhân viên Điều phối** và **Nhân viên Phân tích hồ sơ**. Danh mục gửi cho mô hình chỉ chứa nhân viên có công cụ thực thi.
+`EmployeeCatalog` khai báo tám nhân viên. Bốn nhân viên đang hoạt động là **Điều phối**, **Phân tích hồ sơ**, **Tra cứu tiêu chuẩn** và **Rà soát bản vẽ**. Danh mục gửi cho mô hình chỉ chứa nhân viên có công cụ thực thi.
+
+### Rà soát bản vẽ
+
+Đọc DWG cần AutoCAD có Core Console trên máy. Ứng dụng đọc bản sao tạm bằng tiến trình nền, lấy chữ, kích thước và tọa độ trong Model/Layout cùng handle và layer. Trích dẫn DWG dẫn tới đối tượng cụ thể. Với tệp lớn, ứng dụng chọn tối đa 160 đối tượng có chữ phù hợp với câu hỏi và ghi phạm vi đã tra. Để kiểm tra trực quan đường nét hoặc ký hiệu chưa đọc được từ đối tượng CAD, gửi thêm PDF hoặc ảnh của vùng liên quan. Xref hoặc đối tượng Proxy thiếu dữ liệu được báo trong kết quả.
+
+Đính kèm bản vẽ DWG, PDF hoặc ảnh, dán ảnh vào chat, hoặc chọn bản vẽ DWG/PDF đã thêm vào hồ sơ dự án. Nêu tầng, mã cấu kiện hoặc trang nếu chỉ cần xem một phần hồ sơ. Ví dụ “Rà soát dầm D1 tầng 2, đối chiếu tiết diện ghi trên mặt bằng với mặt cắt A–A.”
+
+Nhân viên xem hình của từng trang được giao, kể cả PDF scan, và ghi vị trí quan sát theo tên tệp, trang, trục hoặc ký hiệu chi tiết. Khi hai vị trí ghi khác nhau, kết quả nêu cả hai giá trị để kỹ sư đối chiếu. Khi chữ mờ hoặc thiếu mặt cắt, nhân viên nêu phần cần bổ sung.
 
 ### Quy tắc phân công khi tích hợp AutoCAD, KSD và KBA
 

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sufficient": { "type": "boolean" },
+    "summary": { "type": "string" },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "integer" },
+          "location": { "type": "string" },
+          "observation": { "type": "string" }
+        },
+        "required": ["source", "location", "observation"]
+      }
+    },
+    "missingInformation": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["sufficient", "summary", "observations", "missingInformation"]
+}

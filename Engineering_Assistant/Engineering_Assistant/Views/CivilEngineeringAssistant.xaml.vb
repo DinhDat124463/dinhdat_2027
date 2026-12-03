@@ -281,7 +281,7 @@ Public Class CivilEngineeringAssistant
     Private Sub Choose_Attachments(sender As Object, e As RoutedEventArgs)
         msg_error.Clear()
         Try
-            Dim selected = kcs_common.clsFunc.Get_Open_File_Dialog("Tệp đính kèm (PDF, ảnh, văn bản)", ChatAttachmentStore.SupportedExtensions, isMultiSelect:=True)
+            Dim selected = kcs_common.clsFunc.Get_Open_File_Dialog("Tệp đính kèm (PDF, DWG, ảnh, văn bản)", ChatAttachmentStore.SupportedExtensions, isMultiSelect:=True)
             If String.IsNullOrEmpty(selected) Then Return
             Dim files = kcs_common.clsFunc_JSON.JSON_Convert_StringToClass(Of List(Of String))(selected)
             Add_Attachment_Files(files)
@@ -959,17 +959,17 @@ Public Class CivilEngineeringAssistant
         MyBase.OnClosed(e)
     End Sub
 
-    Private Sub Add_Project_Pdf(sender As Object, e As RoutedEventArgs)
+    Private Sub Add_Project_Document(sender As Object, e As RoutedEventArgs)
         msg_error.Clear()
         If currentSpace Is history.Personal Then Return
         Dim spaceId As Guid = currentSpace.Id
         Try
-            Dim selected As String = kcs_common.clsFunc.Get_Open_File_Dialog("Hồ sơ dự án PDF", "pdf")
+            Dim selected As String = kcs_common.clsFunc.Get_Open_File_Dialog("Hồ sơ dự án (PDF, DWG)", "pdf,dwg")
             If String.IsNullOrEmpty(selected) Then Return
             Dim saved = Save_Changes(Sub(archive) archive.Add_Document(spaceId, selected, msg_error))
             If saved IsNot Nothing Then Open_Saved_History(saved, spaceId, currentChat.Id)
         Catch ex As Exception
-            msg_error.Add("Không thể thêm PDF vào dự án." & Environment.NewLine & ex.Message)
+            msg_error.Add("Không thể thêm tài liệu vào dự án." & Environment.NewLine & ex.Message)
             Show_History_Error(msg_error)
         End Try
     End Sub

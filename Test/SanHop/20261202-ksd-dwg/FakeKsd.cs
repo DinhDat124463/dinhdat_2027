@@ -1,0 +1,3 @@
+﻿using System;using System.Threading;using System.Reflection;
+[assembly: AssemblyFileVersion("1.0.0.1")]
+class FakeKsd {static int Main(string[] args){Console.OutputEncoding=new System.Text.UTF8Encoding(false);string mode=args.Length>1?args[1]:"";if(mode=="sleep"){Thread.Sleep(15000);return 0;}Console.Error.Write(new string('e',200000));Console.Out.Write("{\"version\":1,\"objects\":[{\"type\":8,\"text_string\":\"Tiếng Việt\"}]}");return mode=="fail"?7:0;}}

@@ -1177,11 +1177,11 @@
                                     <StackPanel Margin="0,12,0,0">
                                         <Button x:Name="addProjectPdf" Margin="0,0,0,10" Padding="10,8" HorizontalContentAlignment="Center"
                                                 Style="{StaticResource Ui_OutlineButton}" BorderBrush="#A5D6A7" Foreground="{StaticResource Ui_Accent}"
-                                                Click="Add_Project_Pdf" ToolTip="Cho phép agent đọc PDF này trong dự án đang chọn"
-                                                AutomationProperties.Name="Thêm PDF vào hồ sơ dự án">
+                                                Click="Add_Project_Document" ToolTip="Cho phép agent đọc PDF hoặc DWG trong dự án đang chọn"
+                                                AutomationProperties.Name="Thêm PDF hoặc DWG vào hồ sơ dự án">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" />
-                                                <TextBlock Text="Thêm PDF…" Style="{StaticResource Ui_Text}" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBlock Text="Thêm PDF, DWG…" Style="{StaticResource Ui_Text}" FontSize="13" FontWeight="SemiBold" />
                                             </StackPanel>
                                         </Button>
                                         <ItemsControl x:Name="projectPdfList">
@@ -1202,7 +1202,7 @@
                                             <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" FontSize="30" Foreground="#C2CAD1" />
                                             <TextBlock Text="Chưa có hồ sơ" TextAlignment="Center" Margin="0,10,0,0"
                                                        FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Ui_TextColor}" />
-                                            <TextBlock Text="Thêm PDF bản vẽ hoặc thuyết minh để agent tra cứu khi trả lời." TextWrapping="Wrap"
+                                            <TextBlock Text="Thêm bản vẽ PDF, DWG hoặc thuyết minh PDF để agent tra cứu khi trả lời." TextWrapping="Wrap"
                                                        TextAlignment="Center" Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource Ui_TextMuted}" />
                                         </StackPanel>
                                         <ItemsControl x:Name="documentList" ItemsSource="{Binding XPath=Documents/Document}">
@@ -1411,7 +1411,7 @@
                                     <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="-6,0,0,0">
                                         <Button x:Name="attachFiles" Width="30" Height="28" Margin="3,0,4,0"
                                                 Style="{StaticResource KCS_FlatButtonHover}" Click="Choose_Attachments" Foreground="{StaticResource KCS_TextSecondaryColor}"
-                                                ToolTip="Đính kèm PDF, ảnh hoặc văn bản · Ctrl+V để dán ảnh" AutomationProperties.Name="Đính kèm tệp">
+                                                ToolTip="Đính kèm PDF, DWG, ảnh hoặc văn bản · Ctrl+V để dán ảnh" AutomationProperties.Name="Đính kèm tệp">
                                             <TextBlock Text="&#xE723;" FontFamily="Segoe MDL2 Assets" FontSize="16" />
                                         </Button>
                                         <TextBlock Text="&#xE950;" Style="{StaticResource Icon}" FontSize="12" Margin="6,0,4,0"

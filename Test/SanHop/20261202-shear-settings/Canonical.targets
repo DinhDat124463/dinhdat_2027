@@ -1,0 +1,5 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<PropertyGroup Condition="'$(MSBuildProjectName)' == 'kcs_sanhop_app' Or '$(MSBuildProjectName)' == 'kcs_sanhop_core' Or '$(MSBuildProjectName)' == 'kcs_sanhop_oda'">
+<IntermediateOutputPath>D:\dinhdat_2027\Test\SanHop\20261202-shear-settings\$(SanHopHost)\canonical-obj\$(MSBuildProjectName)\</IntermediateOutputPath>
+</PropertyGroup>
+</Project>

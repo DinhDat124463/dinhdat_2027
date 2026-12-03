@@ -8,14 +8,14 @@ Friend NotInheritable Class ChatAttachmentStore
     Friend Const MaximumPerMessage As Integer = 10
     Friend Const MaximumFileBytes As Long = 20L * 1024 * 1024
     Friend Const MaximumImageBytes As Long = 4L * 1024 * 1024
-    Friend Const SupportedExtensions As String = "pdf,png,jpg,jpeg,bmp,txt,md,csv"
+    Friend Const SupportedExtensions As String = "pdf,dwg,png,jpg,jpeg,bmp,txt,md,csv"
 
     Friend Shared Function Import_File(source As String, folder As String, msg_error As List(Of String)) As ChatAttachment
         msg_error.Clear()
         Try
             Dim extension = Path.GetExtension(source).ToLowerInvariant()
             If Not SupportedExtensions.Split(","c).Contains(extension.TrimStart("."c)) Then
-                msg_error.Add("Chưa hỗ trợ tệp «" & Path.GetFileName(source) & "». Hãy chọn PDF, PNG, JPG, BMP, TXT, MD hoặc CSV.")
+                msg_error.Add("Chưa hỗ trợ tệp «" & Path.GetFileName(source) & "». Hãy chọn PDF, DWG, PNG, JPG, BMP, TXT, MD hoặc CSV.")
                 Return Nothing
             End If
             Dim size = New FileInfo(source).Length
@@ -31,6 +31,7 @@ Friend NotInheritable Class ChatAttachmentStore
             End If
             Dim contentType = "text/plain"
             If extension = ".pdf" Then contentType = "application/pdf"
+            If extension = ".dwg" Then contentType = "image/vnd.dwg"
             Dim id = Guid.NewGuid()
             Dim storedName = id.ToString("N") & extension
             Dim destination = Path.Combine(folder, "attachments", storedName)
@@ -90,7 +91,7 @@ Friend NotInheritable Class ChatAttachmentStore
         For Each attachment In Enumerate_Attachments(archive)
             If attachment Is Nothing OrElse attachment.Id = Guid.Empty OrElse String.IsNullOrWhiteSpace(attachment.Name) OrElse
                String.IsNullOrWhiteSpace(attachment.StoredFileName) OrElse
-               Not System.Text.RegularExpressions.Regex.IsMatch(attachment.StoredFileName, "\A[a-f0-9]{32}\.(pdf|png|jpg|jpeg|bmp|txt|md|csv)\z") Then
+               Not System.Text.RegularExpressions.Regex.IsMatch(attachment.StoredFileName, "\A[a-f0-9]{32}\.(pdf|dwg|png|jpg|jpeg|bmp|txt|md|csv)\z") Then
                 msg_error.Add("Thông tin tệp đính kèm trong lịch sử chưa hợp lệ.")
                 Return False
             End If
@@ -134,8 +135,10 @@ Friend NotInheritable Class ChatAttachmentStore
                         entry("text") = New String(buffer, 0, Math.Min(count, 24000))
                         entry("truncated") = count > 24000
                     End Using
+                ElseIf attachment.ContentType = "image/vnd.dwg" Then
+                    entry("reading") = "Giao mã tài liệu này cho Nhân viên Rà soát bản vẽ để đọc DWG."
                 Else
-                    entry("reading") = "Đọc PDF qua Nhân viên Phân tích hồ sơ bằng mã tài liệu này."
+                    entry("reading") = "Dùng mã tài liệu này khi giao đọc hồ sơ hoặc rà soát bản vẽ PDF."
                 End If
             Catch ex As Exception
                 entry("unavailable") = "Không đọc được tệp này. Hãy yêu cầu đính kèm lại tệp còn mở được."

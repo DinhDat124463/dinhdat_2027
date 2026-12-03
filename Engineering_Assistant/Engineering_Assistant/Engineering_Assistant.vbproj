@@ -69,6 +69,8 @@
     <PackageReference Include="System.Memory" Version="4.6.3" />
     <!-- Windows OCR and PDF rendering (WinRT), taken from the metadata that ships with Windows 10/11. -->
     <Reference Include="System.Runtime" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Runtime.WindowsRuntime" />
     <Reference Include="Windows.Foundation">
       <HintPath>$(SystemRoot)\System32\WinMetadata\Windows.Foundation.winmd</HintPath>
       <Private>False</Private>
@@ -126,12 +128,17 @@
     <Compile Include="Models\EmployeeWork.vb" />
     <Compile Include="Agents\EmployeeCatalog.vb" />
     <Compile Include="Agents\DocumentAnalyst.vb" />
+    <Compile Include="Agents\DrawingReviewer.vb" />
+    <Compile Include="Agents\DwgDocumentReader.vb" />
+    <Content Include="Agents\DwgReaderBridge.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Compile Include="Agents\IChatCoordinator.vb" />
     <Compile Include="Agents\TestChatCoordinator.vb" />
     <Compile Include="Agents\CodexAccountClient.vb" />
     <Compile Include="Agents\ChatGptCoordinator.vb" />
     <Compile Include="Agents\ProjectDocumentReader.vb" />
-    <Content Include="Agents\CoordinatorInstructions.md;Agents\route.schema.json;Agents\evidence.schema.json;Agents\compose.schema.json">
+    <Content Include="Agents\CoordinatorInstructions.md;Agents\route.schema.json;Agents\evidence.schema.json;Agents\drawing-review.schema.json;Agents\compose.schema.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Compile Include="Knowledge\KnowledgeLibrary.vb" />

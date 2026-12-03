@@ -1,4 +1,4 @@
-﻿# Tổng hợp chức năng RCB 2026
+# Tổng hợp chức năng RCB 2026
 
 Tệp chạy ứng dụng là `kcs_rcb_app.exe`. Dự án tiếp tục dùng định dạng `.rcb26` và các thiết lập RCB đã lưu.
 
@@ -437,6 +437,7 @@ Có thể đóng bảng thuộc tính bằng dấu ×, phím Esc hoặc chọn v
 1. Mở Hỏi đáp RCB rồi bấm Đăng nhập ChatGPT nếu chưa đăng nhập.
 2. Nhập câu hỏi về thao tác phần mềm và bấm Gửi.
 3. Đọc các bước trả lời và tên mục nguồn trong TONG_HOP_CHUC_NANG.md hiện bên dưới câu trả lời.
+
 ### Neo các lớp thép dưới tại gối
 
 - **Vị trí:** mặt đứng dầm trong phần thiết kế và triển khai bản vẽ.
