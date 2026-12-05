@@ -1,0 +1,14 @@
+﻿$ErrorActionPreference='Stop'
+Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
+$root='D:\kcs-devteam-2027\detailing-softs\rcb\2026'
+$lib=Join-Path $root 'kcs_rcb_app\bin\Debug'
+$folder=$PSScriptRoot
+$refs=@('System.Core.dll')
+foreach($n in @('PresentationFramework','PresentationCore','WindowsBase','System.Xaml')){$refs+=[Reflection.Assembly]::LoadWithPartialName($n).Location}
+foreach($n in @('kcs_common.dll','kcs_drawingvisual.dll')){$refs+=Join-Path $lib $n}
+$refs+=Join-Path $root 'kcs_rcb_core\bin\Debug\kcs_rcb_core.dll'
+$exe=Join-Path $folder 'Sample.exe'
+if(Test-Path $exe){Remove-Item $exe}
+Add-Type -Path (Join-Path $folder 'Sample.cs') -ReferencedAssemblies $refs -OutputAssembly $exe -OutputType ConsoleApplication
+& $exe $lib (Join-Path $root 'kcs_rcb_core\bin\Debug\kcs_rcb_core.dll') $folder
+if($LASTEXITCODE -ne 0){throw 'Sample failed'}
